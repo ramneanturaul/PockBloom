@@ -112,7 +112,7 @@ All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R1
 7. **Weekly actual savings are 0 until M4**, because allocations can only be created once goals exist. The rule and the "Saved" day status are already tested with sample ledger data.
 8. **Very large text (≥150%)**: weekday headers use one letter (M T W …) so they fit; each day still reads its full date and status to TalkBack.
 
-## D10. M4 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M4)
+## D10. M4 implementation choices — Approved 2026-11-23 (with M4)
 
 1. **Setting aside and taking out are dated today.** There is no date picker for them: they describe a decision made now, and the weekly target (R8.2) counts the week it was made in.
 2. **Undo exists for "set aside" entries only** (R7.5). A "take out" is corrected by setting the money aside again.

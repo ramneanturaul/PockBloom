@@ -10,7 +10,7 @@ Each milestone ends with: build, lint and tests run for real; docs updated; a re
 | M1 Android foundation | **Approved by owner** (2026-11-23) | 2026-11-23 |
 | M2 Transactions & budget | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
 | M3 Calendar & weekly planning | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
-| M4 Vision Board | **Done locally, awaiting approval** | 2026-11-23 |
+| M4 Vision Board | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
 | M5 Gamification & "Can I afford it?" | Not started | |
 | M6 Onboarding, settings, stabilization | Not started | |
 
@@ -63,7 +63,7 @@ Acceptance: statuses match R9 for prepared data; month/year transitions (Dec→J
 
 **Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 161 unit tests (52 new for R8/R9, the calendar use case and month navigation), 34 emulator tests (U6 and the weekly target flow included), manual screenshots at normal and 200% font size. Weekly actual savings stay at 0 until goals and allocations arrive in M4; the rule itself is tested with sample ledger data. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D9. Details: TEST_REPORT.md.
 
-## M4 — Vision Board ✅ (awaiting approval)
+## M4 — Vision Board ✅ (approved 2026-11-23)
 
 Tasks: goal CRUD; photo picker + GoalImageStore (copy, downscale, missing-file placeholder); allocate / withdraw / reverse with transactional validation (R7); savings history; progress + "brighter image" effect + completion animation (respects reduced motion); free balance on dashboard; weekly actual savings now fed by allocations.
 
