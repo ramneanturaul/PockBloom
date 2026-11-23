@@ -12,7 +12,7 @@ PockBloom is a native Android budgeting and savings app for teens and young adul
 
 Some files that MASTER_PROMPT names do not exist yet: `docs/PRODUCT_PLAN.md`, `docs/BRAND_GUIDELINES.md`, `docs/DECISIONS.md` and `design/`. Their content currently lives in `docs/PockBloom_Product_Plan.md` and the PNGs. If something is missing, say so; never claim to have reviewed a file that isn't there.
 
-The next step is **M0, the planning phase.** Before writing any Android code, create `docs/ARCHITECTURE.md`, `DATA_MODEL.md`, `FINANCIAL_RULES.md`, `IMPLEMENTATION_PLAN.md`, `TEST_PLAN.md` and `DECISIONS.md`. Then stop and wait for approval before M1. After every milestone, stop, report, and wait for approval.
+**M0 (planning) is approved (2026-11-23). Its documents:** `docs/FINANCIAL_RULES.md` (rules R1–R13, the contract for all money logic), `DATA_MODEL.md`, `ARCHITECTURE.md`, `DECISIONS.md` (versions, conflicts, open questions Q1–Q10), `IMPLEMENTATION_PLAN.md`, `TEST_PLAN.md`, `TEST_REPORT.md`, `CHANGELOG.md`. Next is M1 (Android foundation). After every milestone, stop, report, and wait for approval.
 
 ## Working with the project owner
 

@@ -1,0 +1,89 @@
+# PockBloom — Implementation Plan (V1)
+
+Each milestone ends with: build, lint and tests run for real; docs updated; a report to the owner in Romanian; then a **stop for approval**. Work happens on a feature branch per milestone (`m1-foundation`, `m2-transactions`, ...), merged into `main` only when its checks pass.
+
+## Status
+
+| Milestone | Status | Date |
+| --- | --- | --- |
+| M0 Requirements & architecture | **Done, approved** | 2026-11-23 |
+| M1 Android foundation | Not started | |
+| M2 Transactions & budget | Not started | |
+| M3 Calendar & weekly planning | Not started | |
+| M4 Vision Board | Not started | |
+| M5 Gamification & "Can I afford it?" | Not started | |
+| M6 Onboarding, settings, stabilization | Not started | |
+
+Dependencies: M1 → M2 → (M3, M4) → M5 → M6. M3 and M4 both need M2. M5 needs M4 (goal rewards, affordability uses goals).
+
+---
+
+## M0 — Requirements and architecture ✅ (approved 2026-11-23)
+
+Deliverables: [FINANCIAL_RULES.md](FINANCIAL_RULES.md), [DATA_MODEL.md](DATA_MODEL.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), this plan, [TEST_PLAN.md](TEST_PLAN.md), [TEST_REPORT.md](TEST_REPORT.md), [CHANGELOG.md](CHANGELOG.md).
+Acceptance: the owner approves the docs or answers the open questions Q1–Q10.
+
+## M1 — Android foundation
+
+**Prerequisites (owner's machine):** Android Studio installed and opened once (it brings the Android SDK and a JDK). For the agent to build from the terminal, `ANDROID_HOME` and a JDK must be available.
+
+Tasks:
+1. Gradle project with Kotlin DSL, version catalog, wrapper; versions from D3 verified by a real build.
+2. `app` module, package `com.pockbloom.app`, minSdk 26 / compile 37 / target 36.
+3. Design system: colors, typography with bundled Poppins and Nunito Sans (+ OFL license), shapes, base components (PockCard, primary/secondary buttons, progress bar, amount text, empty-state, error-state, loading).
+4. Adaptive app icon (vector redraw of the symbol from `design/PockBloom_Logo.png`, for owner approval) and in-app logo (D1).
+5. Navigation 3 shell: bottom bar (Home, Calendar, Goals, Rewards, Profile), quick-add button, placeholder screens that clearly say "coming in Mx".
+6. Room database v1 with all V1 entities from DATA_MODEL, schema export, seed categories; DataStore preferences.
+7. `domain/money`: `Money`, parser, formatter, validation (R1), with full unit tests (this is foundation code for every later milestone).
+8. `AppContainer`, `Clock` abstraction.
+9. GitHub Actions: `ci.yml` (assembleDebug, testDebugUnitTest, lintDebug, manifest check for no INTERNET permission, upload debug APK + reports); `android-tests.yml` (emulator, instrumented tests, manual trigger + PRs).
+10. `AGENTS.md`, README build/run instructions, `design/` folder, update CLAUDE.md commands.
+
+Acceptance criteria:
+- `./gradlew assembleDebug testDebugUnitTest lintDebug` passes locally, with the real output recorded in TEST_REPORT.
+- The debug APK installs and launches on an emulator; the bottom bar navigates between the 5 tabs.
+- The DAO smoke test and the seed-categories test pass on an emulator.
+- CI workflow file is valid; it runs green once pushed to GitHub (reported as NOT RUN if there is no remote).
+
+## M2 — Transactions and budget
+
+Tasks: Category CRUD + archive rule (R5); add/edit/delete/details transactions (R4) with quick-add sheet; transaction list with filters (type, category, date range); monthly budget storage + carry-forward (R6.2); `BudgetCalculator` (R6); Dashboard with real data, empty state, over-budget state, positive feedback copy; minimal temporary budget setup (until onboarding in M6).
+
+Acceptance: add an expense → dashboard totals change and equal FINANCIAL_RULES calculations; edit/delete update everything; category deletion follows R5.6; data survives app restart; all R1/R4/R5/R6 unit tests pass; DAO tests and the "add expense → dashboard" UI test pass on an emulator.
+
+## M3 — Calendar and weekly planning
+
+Tasks: month grid with navigation; day status (R9) with icon + text + accessibility labels; day details list and daily totals; weekly target set/edit with carry-forward (R8); weekly progress card.
+
+Acceptance: statuses match R9 for prepared data; month/year transitions (Dec→Jan, leap February) tested; weeks spanning months tested; calendar UI test finds a transaction created in M2 flow.
+
+## M4 — Vision Board
+
+Tasks: goal CRUD; photo picker + GoalImageStore (copy, downscale, missing-file placeholder); allocate / withdraw / reverse with transactional validation (R7); savings history; progress + "brighter image" effect + completion animation (respects reduced motion); free balance on dashboard; weekly actual savings now fed by allocations.
+
+Acceptance: conservation test `F + Σ saved = T` passes across random sequences of operations; over-allocation and negative-balance attempts rejected; goal deletion returns money; UI test "create goal → allocate → progress shows" passes.
+
+## M5 — Gamification and "Can I afford it?"
+
+Tasks: activity_days recording from qualifying actions + Daily check-in (R10.1–10.5); streak calculator; reward ledger with unique keys; badges; Rewards screen with coins, streak, badges, kind broken-streak message; AffordabilityCalculator (R12) + screen with "Not now" / "Record this expense".
+
+Acceptance: repeated actions in one day give one activity day and one daily reward; duplicate reward insert is a no-op (DB test); backdated transaction doesn't create past activity; all four affordability outcomes unit-tested; checking affordability creates no transaction (UI test).
+
+## M6 — Onboarding, settings, final stabilization
+
+Tasks: onboarding flow (nickname, currency, budget, optional starting balance, optional first goal, local-storage explanation), shown only once; Settings (nickname, currency change per R11, budget, categories, privacy info, JSON export via file picker, delete all data, demo mode); import only if time allows (D5.12); full UI test pass; accessibility pass (TalkBack labels, 200% font scale, small screen, rotation); manual test checklist run on emulator; real-device instructions; USER_GUIDE.md; final APK; tag `v1.0.0`.
+
+Acceptance: all automated suites pass with results recorded; manual checklist executed with results; no known critical defects; documentation matches the app.
+
+## Risks
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| No Android toolchain installed on the owner's Mac yet (no JDK, no Android SDK) | M1 can't be built or verified locally | Owner installs Android Studio before M1; the agent can also install command-line SDK tools with the owner's approval |
+| Kotlin 2.4 + KSP compatibility unconfirmed | Room won't compile | Verify first thing in M1; fall back to Kotlin 2.3.x |
+| AGP 9 is a newer major version (built-in Kotlin, new DSL) | Older tutorials/examples won't match | Follow official docs only; record surprises in DECISIONS |
+| Emulator tests are slow/flaky in CI | Red builds unrelated to code | Separate workflow, retries, results reported separately from unit tests |
+| Logo only available as raster poster | Blurry icon | Q5; simplified vector recreation for approval |
+| Financial rule misunderstandings | Wrong totals, loss of trust | Rules written first, worked examples as tests, owner approval |
+| Data loss through future schema changes | Unacceptable per Definition of Done | Exported schemas, migration tests, no destructive fallback |
+| Scope creep from the mockup (shop, avatar, social, widgets) | Delays | Explicitly excluded (DECISIONS C2) |

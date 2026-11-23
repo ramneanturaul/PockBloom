@@ -1,0 +1,88 @@
+# PockBloom — Test Plan (V1)
+
+**Status:** Approved (M0, 2026-11-23). No tests exist yet. Actual results go only into [TEST_REPORT.md](TEST_REPORT.md).
+
+## 1. Test levels
+
+| Level | What | Tools | Where it runs | Command (from M1) |
+| --- | --- | --- | --- | --- |
+| Unit (JVM) | Domain: money, calculators, validation, use cases with fake repositories, ViewModels | JUnit 4, kotlinx-coroutines-test | Locally + every CI run | `./gradlew testDebugUnitTest` |
+| Database (instrumented) | Room DAOs, constraints, transactions, migrations | AndroidX Test, in-memory Room, `MigrationTestHelper` | Emulator: locally + separate CI workflow | `./gradlew connectedDebugAndroidTest` |
+| UI (instrumented) | Critical user flows | Compose UI test (`createAndroidComposeRule`), test tags | Emulator: locally + separate CI workflow | `./gradlew connectedDebugAndroidTest` |
+| Static | Lint, manifest permission check | Android Lint, script | Every CI run | `./gradlew lintDebug` |
+| Manual | Visual quality, real-device behavior, accessibility | Checklist below | Owner / agent on emulator and phone | — |
+
+Rules: tests use a fixed `Clock` and fixed time zone (also run a subset in a non-UTC zone such as `Pacific/Kiritimati` and `America/Los_Angeles` to catch date bugs). No test depends on the real current date. Results are reported per level; "build passed" never means "UI tests passed".
+
+## 2. Unit test scenarios (by rule)
+
+| Area | Key cases |
+| --- | --- |
+| Money (R1) | Parse `12`, `12.5`, `12,50`, `0.01`, max `1000000.00`; reject `0`, `-1`, `12.505`, `1000000.01`, `abc`, `""`, `1.2.3`, whitespace; formatting; sum of many max values doesn't overflow |
+| Budget (R6) | Worked example from FINANCIAL_RULES; no budget set; carry-forward across months and across years; R negative (over budget); starting balance excluded from monthly income but included in T; S = min(R, F) with each side smaller; daily guide on the last day of month, in February 28/29 |
+| Transactions (R4) | Backdating allowed; future rejected; date before 2000 rejected; editing moves the amount between months; deletion effect on totals |
+| Categories (R5) | Duplicate name (case-insensitive) rejected; delete unused → removed; delete used → archived; protected categories can't be removed |
+| Goals (R7) | Progress floor + cap; allocate > F rejected; allocate beyond target rejected; withdraw > saved rejected; reversal; conservation `F + Σ saved = T` after random operation sequences (property-style loop with a fixed seed); completion first time only; target lowered below saved; goal deletion returns money |
+| Weekly (R8) | Week Mon–Sun; week spanning Dec→Jan; target carry-forward; negative actual → 0%; reached exactly at target |
+| Calendar (R9) | Each status; boundaries at exactly 85% and exactly 100%; no budget; future days; saved overrides pace |
+| Streak (R10) | Same-day duplicates; gap of one day breaks; today not yet active keeps yesterday's streak; across month/year; backdated transactions don't create activity; longest streak |
+| Rewards (R10) | Each reward key granted once; milestone 3/7/30; editing/deleting does not remove coins |
+| Affordability (R12) | All four outcomes with boundaries (`p = S`, `p = R`, `p = F`, `R − p = B/10`); weekly target effect; no side effects |
+| Currency (R11) | Totals exclude other-currency records; switching back includes them again; no amount ever changes |
+
+## 3. Database test scenarios
+
+Insert/read each entity; transaction persists after closing and reopening a file-based database (the "app restart" test); update changes only the target row; delete affects only the intended row; `RESTRICT` blocks deleting a used category; `CASCADE` removes a goal's allocations; unique `rewardKey` ignores duplicates; unique `reversesAllocationId`; allocation limit check inside `withTransaction` under two concurrent attempts; seed categories present exactly once; migration tests from M1's v1 onward whenever the schema changes.
+
+## 4. UI test flows (Compose)
+
+| # | Flow | Milestone |
+| --- | --- | --- |
+| U1 | App opens; bottom-bar navigation works | M1 |
+| U2 | Complete onboarding; restart → onboarding not shown again | M6 |
+| U3 | Add an expense via quick-add | M2 |
+| U4 | Dashboard totals update after U3 | M2 |
+| U5 | Validation: empty/zero/too-large amount shows inline error | M2 |
+| U6 | Calendar: navigate to the day, find the transaction from U3 | M3 |
+| U7 | Create a savings goal | M4 |
+| U8 | Allocate to the goal; progress text updates | M4 |
+| U9 | Edit a transaction, then delete it with confirmation | M2 |
+| U10 | Can I afford it? → "Not now" creates no transaction | M5 |
+| U11 | Daily check-in twice → streak increases once | M5 |
+| U12 | Rotation keeps entered form data | M2 |
+
+## 5. Manual test checklist (for a non-developer)
+
+Each item will be expanded in M2–M6 with the format below. Example:
+
+> **MT-03 Add an expense**
+> **Start:** app installed, onboarding finished, budget 500 RON, no transactions.
+> **Do:** tap the round **+** button → type `12.50` → choose **Food 🍔** → tap **Save expense**.
+> **Expect:** you return to Home; "Expenses this month" shows 12.50 RON; "Available to spend" dropped by 12.50.
+> **Failure looks like:** the numbers don't change, the app closes, or a different amount appears.
+
+Planned items: MT-01 install & open, MT-02 onboarding, MT-03 add expense, MT-04 add income, MT-05 edit/delete, MT-06 categories, MT-07 over budget message, MT-08 calendar & day details, MT-09 weekly target, MT-10 create goal with photo, MT-11 photo deleted from gallery afterwards, MT-12 allocate/withdraw, MT-13 goal completion animation (and with "Remove animations" on), MT-14 streak & check-in, MT-15 Can I afford it, MT-16 currency change, MT-17 export, MT-18 delete all data, MT-19 demo mode, MT-20 rotation, MT-21 largest font size, MT-22 small screen, MT-23 TalkBack reads statuses, MT-24 restart keeps data.
+
+## 6. Error-handling coverage (from MASTER_PROMPT §11.E)
+
+| Case | Covered by |
+| --- | --- |
+| Empty input, invalid amount, very large amount | Money unit tests, U5, MT-03 |
+| No transaction history / no goals | Empty-state UI checks, MT-01 |
+| Missing or inaccessible image | GoalImageStore test, MT-11 |
+| App restart | DB restart test, U2, MT-24 |
+| Device rotation | U12, MT-20 |
+| Small screen, large font | MT-21, MT-22, Compose tests at font scale 2.0 |
+| Changing calendar months | Calendar unit tests, U6 |
+| Permission denial | Photo picker needs no permission; picker cancel tested in MT-10 |
+
+## 7. Verification per milestone
+
+| Milestone | Must pass before reporting done |
+| --- | --- |
+| M1 | assembleDebug, lintDebug, Money unit tests, DB smoke + seed test, U1, APK launches on emulator |
+| M2 | M1 + R4/R5/R6 unit tests, transaction & category DB tests, U3–U5, U9, U12 |
+| M3 | M2 + R8/R9 tests, U6 |
+| M4 | M3 + R7 tests incl. conservation, goal DB tests, U7–U8 |
+| M5 | M4 + R10/R12 tests, reward DB tests, U10–U11 |
+| M6 | Everything + U2, R11 tests, full manual checklist on emulator |
