@@ -136,7 +136,7 @@ All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R1
 7. **"Record this expense"** closes the check and opens the add-expense form with the price and the product name (as description) filled in. No category is chosen and nothing is saved until the user taps **Save expense**.
 8. **No change to the database schema** (still version 1): the three gamification tables were already created in M1.
 
-## D12. M6 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M6)
+## D12. M6 implementation choices — Approved 2026-11-23 (with M6)
 
 1. **Onboarding** has four steps: welcome with the "your data stays on this phone" explanation; nickname (optional, up to 20 characters) and currency; monthly budget and starting balance (both optional); first goal (optional, "Skip for now"). Nothing is saved until **Finish**; onboarding is marked complete last, so if anything fails it shows again. The starting balance is not a streak action and doesn't earn "First Step" (it isn't something the user logged in the app).
 2. **Databases stay open.** The real and the demo database are each opened once and stay open while the app runs. "Delete all data" and turning demo mode off **empty** the tables (Room also compacts the file) instead of deleting the files. Found during M6 testing: closing an old connection after a file had been deleted and recreated could remove the new file's journal and lose data saved right after a reset. A regression test covers it.

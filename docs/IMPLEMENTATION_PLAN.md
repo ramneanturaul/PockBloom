@@ -12,7 +12,7 @@ Each milestone ends with: build, lint and tests run for real; docs updated; a re
 | M3 Calendar & weekly planning | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
 | M4 Vision Board | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
 | M5 Gamification & "Can I afford it?" | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
-| M6 Onboarding, settings, stabilization | **Done locally, awaiting approval** | 2026-11-23 |
+| M6 Onboarding, settings, stabilization | **Approved by owner** (2026-11-23), merged into `main`, tagged `v1.0.0` | 2026-11-23 |
 
 Dependencies: M1 → M2 → (M3, M4) → M5 → M6. M3 and M4 both need M2. M5 needs M4 (goal rewards, affordability uses goals).
 
@@ -79,13 +79,13 @@ Acceptance: repeated actions in one day give one activity day and one daily rewa
 
 **Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 263 unit tests (53 new for R10/R12, the gamification hooks and the new ViewModels), 60 emulator tests (incl. duplicate reward key ignored by the database, ten simultaneous same-day actions giving one daily reward, U10 and U11), and a manual run on the emulator at normal and 200% font size. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D11. Details: TEST_REPORT.md.
 
-## M6 — Onboarding, settings, final stabilization ✅ (awaiting approval)
+## M6 — Onboarding, settings, final stabilization ✅ (approved 2026-11-23)
 
 Tasks: onboarding flow (nickname, currency, budget, optional starting balance, optional first goal, local-storage explanation), shown only once; Settings (nickname, currency change per R11, budget, categories, privacy info, JSON export via file picker, delete all data, demo mode); import only if time allows (D5.12); full UI test pass; accessibility pass (TalkBack labels, 200% font scale, small screen, rotation); manual test checklist run on emulator; real-device instructions; USER_GUIDE.md; final APK; tag `v1.0.0`.
 
 Acceptance: all automated suites pass with results recorded; manual checklist executed with results; no known critical defects; documentation matches the app.
 
-**Result (2026-11-23):** build, lint, permission check, 283 unit tests and 73 emulator tests pass (U2 and every flow U1–U12 included), and a manual run on the emulator: fresh install and onboarding, Profile, demo mode on and off, JSON export through Android's file picker, landscape, a small 720×1280 screen. Version set to 1.0.0. One real defect was found and fixed during M6 (a database could lose fresh data after "Delete all data"; DECISIONS D12.2). Import was not built (stretch goal, D5.12). Not yet run: GitHub CI for this branch, a real phone, TalkBack. The `v1.0.0` tag is created only after the owner approves M6. Details: TEST_REPORT.md.
+**Result (2026-11-23):** build, lint, permission check, 283 unit tests and 73 emulator tests pass (U2 and every flow U1–U12 included), and a manual run on the emulator: fresh install and onboarding, Profile, demo mode on and off, JSON export through Android's file picker, landscape, a small 720×1280 screen. Version set to 1.0.0. One real defect was found and fixed during M6 (a database could lose fresh data after "Delete all data"; DECISIONS D12.2). Import was not built (stretch goal, D5.12). Not yet run: GitHub CI for this branch, a real phone, TalkBack. Approved by the owner on 2026-11-23 and tagged `v1.0.0`. Details: TEST_REPORT.md.
 
 ## Risks
 

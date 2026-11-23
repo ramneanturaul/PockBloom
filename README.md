@@ -6,7 +6,7 @@ PockBloom is an Android budgeting and saving app for teens and young adults. It 
 
 ![PockBloom brand guidelines: logo, app icon, color palette and brand feel](design/brand_guideline_poster.png)
 
-> **Status: milestone M6 (onboarding, settings and final stabilization, version 1.0.0) built and tested locally, awaiting owner approval.** All V1 features are in: onboarding, income and expenses with categories, a monthly budget and a dashboard calculated from your own records, a monthly calendar, weekly savings targets, goals with photos, streaks, virtual coins and badges, "Can I afford it?", currency choice, privacy information, JSON export, demo mode and "Delete all data". How to use it: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+> **Status: version 1.0.0 — all milestones M0–M6 approved by the owner.** All V1 features are in: onboarding, income and expenses with categories, a monthly budget and a dashboard calculated from your own records, a monthly calendar, weekly savings targets, goals with photos, streaks, virtual coins and badges, "Can I afford it?", currency choice, privacy information, JSON export, demo mode and "Delete all data". How to use it: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ---
 
@@ -152,7 +152,7 @@ The prototype will be tested with **10–15 teens**, with proper consent and pro
 - [x] **M3:** monthly calendar and weekly savings targets
 - [x] **M4:** Vision Board: goals, images and savings allocations
 - [x] **M5:** streaks, badges, virtual rewards and "Can I afford it?"
-- [ ] **M6:** onboarding and settings polish, accessibility and privacy checks, final debug APK *(built and tested locally, awaiting approval)*
+- [x] **M6:** onboarding and settings polish, accessibility and privacy checks, final debug APK (`v1.0.0`)
 - [ ] Usability tests with teens and legal checks before publishing
 
 ## Build and run

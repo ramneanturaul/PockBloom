@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] — 2026-11-23
+
+First complete V1 build (debug APK, not signed for Google Play). Milestones M1–M6 below.
 
 ### M6 — Onboarding, settings and final stabilization, version 1.0.0 (2026-11-23)
 - Onboarding on first launch only: welcome with "Your data stays on this phone", nickname (optional) and currency, monthly budget and starting balance (optional), first goal (optional). Rotation keeps what you typed.
