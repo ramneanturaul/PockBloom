@@ -6,7 +6,7 @@ PockBloom is an Android budgeting and saving app for teens and young adults. It 
 
 ![PockBloom brand guidelines: logo, app icon, color palette and brand feel](design/brand_guideline_poster.png)
 
-> **Status: milestone M5 (streaks, rewards and "Can I afford it?") built and tested locally, awaiting owner approval.** You can log income and expenses, manage categories, set a monthly budget, see a dashboard calculated from your own records, browse a monthly calendar with day statuses, set a weekly savings target, create goals with photos and set money aside for them, keep a daily streak, earn virtual coins and badges, and check whether a purchase fits your plan. Onboarding and full settings are honest placeholders until M6. How to use it: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+> **Status: milestone M5 (streaks, rewards and "Can I afford it?") approved by the owner.** You can log income and expenses, manage categories, set a monthly budget, see a dashboard calculated from your own records, browse a monthly calendar with day statuses, set a weekly savings target, create goals with photos and set money aside for them, keep a daily streak, earn virtual coins and badges, and check whether a purchase fits your plan. Onboarding and full settings are honest placeholders until M6. How to use it: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ---
 
@@ -151,7 +151,7 @@ The prototype will be tested with **10–15 teens**, with proper consent and pro
 - [x] **M2:** transactions, categories, budget calculations and dashboard
 - [x] **M3:** monthly calendar and weekly savings targets
 - [x] **M4:** Vision Board: goals, images and savings allocations
-- [ ] **M5:** streaks, badges, virtual rewards and "Can I afford it?" *(built and tested locally, awaiting approval)*
+- [x] **M5:** streaks, badges, virtual rewards and "Can I afford it?"
 - [ ] **M6:** onboarding and settings polish, accessibility and privacy checks, final debug APK
 - [ ] Usability tests with teens and legal checks before publishing
 

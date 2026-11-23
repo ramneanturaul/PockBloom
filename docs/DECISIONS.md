@@ -125,7 +125,7 @@ All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R1
 9. **Editing a target date:** an existing date that is now in the past may be kept; a newly picked date must be today or later (R7.1).
 10. **Large text (≥150%):** the Vision Board shows one goal per row.
 
-## D11. M5 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M5)
+## D11. M5 implementation choices — Approved 2026-11-23 (with M5)
 
 1. **Rewards are written after the money, in their own database transaction.** A transaction or allocation is saved first; then the activity day, coins and badges are saved together. If the reward step fails, the money record stays saved and nothing is shown to the user (ARCHITECTURE §5). This replaces the earlier idea of one shared transaction, which could have rolled back a financial write.
 2. **What counts for each reward:** adding or editing a transaction, setting money aside, taking it out and undoing qualify the day (R10.1). Creating or editing a goal, setting a weekly target and deleting a transaction don't. The first goal, a goal completed by lowering its target, and reaching the weekly target by changing it still earn their one-time rewards.
