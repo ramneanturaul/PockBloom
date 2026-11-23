@@ -1,6 +1,6 @@
 # PockBloom — User Guide
 
-**Applies to:** the current development build (milestone M2). Features from later milestones are marked as coming.
+**Applies to:** the current development build (milestone M5). Features from later milestones are marked as coming.
 
 PockBloom helps you plan your money. Everything you see is based only on what you log yourself. The app never connects to a bank and never moves real money.
 
@@ -98,7 +98,30 @@ Tap **Goals** in the bottom bar.
 - Setting money aside is a plan inside PockBloom. No real money moves anywhere.
 - Home shows your free balance, how much you've set aside in total and your first active goal.
 
+## Your streak and daily check-in
+
+Home and the **Rewards** tab show **Your streak**: how many days in a row you've looked after your money.
+- A day counts when you log or edit a transaction, set money aside for a goal (or take it out), or tap **Daily check-in** ("I reviewed my budget today"). Just opening the app doesn't count.
+- Each day counts once, no matter how many things you do. It counts on the day you do it: logging last week's expense today counts for today.
+- Your streak stays alive until the end of today, so you have all day to keep it going.
+- Days without income never count against you.
+- If you miss a day, the streak starts again. Your coins, badges and longest streak stay: "A fresh start is always possible. Your progress still counts."
+
+## Rewards: coins and badges
+
+Tap **Rewards** in the bottom bar.
+- **Coins** are just for fun points. They have no real-money value and can't be bought, sold, exchanged or spent.
+- You earn: 5 coins for your first activity each day, 10 for your first transaction, 10 for your first goal, 50 when a goal is completed, 15 when you reach your weekly savings target, and 20 / 50 / 150 for 3-, 7- and 30-day streaks. Each reward is given only once.
+- **Badges**: First Step, Dreamer, 3-Day Sprout, 7-Day Bloom, 30-Day Garden, Goal Getter and Weekly Saver. Each shows **Earned** or **Not yet** and how to earn it.
+- **Recent rewards** lists what you earned and when. Rewards are never taken away, even if you later delete a transaction or goal.
+
+## Can I afford it?
+
+On Home, tap **Can I afford it?**. Type the price (and, if you like, what it is), then tap **Check**.
+- PockBloom compares the price with what's left in your monthly plan and your free balance, and tells you whether it fits comfortably, fits but is tight, would put you over your monthly plan, or is more than your free balance right now (and how much more you'd need to save).
+- It also shows your free balance after the purchase and whether you'd still reach this week's savings target.
+- It's guidance, not a rule. Nothing is recorded. **Not now** closes it. **Record this expense** opens the add-expense form with the price and name filled in; pick a category and tap **Save expense** if you bought it.
+
 ## Coming in later updates
 
-- Streaks, badges and "Can I afford it?" (M5)
 - Onboarding, nickname, currency, privacy, export, delete all data and demo mode (M6)

@@ -29,6 +29,7 @@ import com.pockbloom.app.feature.goals.GoalMoneyScreen
 import com.pockbloom.app.feature.goals.GoalsScreen
 import com.pockbloom.app.feature.rewards.RewardsScreen
 import com.pockbloom.app.feature.settings.ProfileScreen
+import com.pockbloom.app.feature.budget.AffordabilityScreen
 import com.pockbloom.app.feature.budget.BudgetScreen
 import com.pockbloom.app.feature.transactions.AddEditTransactionScreen
 import com.pockbloom.app.feature.transactions.CategoriesScreen
@@ -83,6 +84,7 @@ fun PockBloomApp() {
                         onOpenGoal = { backStack.add(GoalDetailsRoute(it)) },
                         onCreateGoal = { backStack.add(GoalEditorRoute()) },
                         onSeeGoals = { backStack.navigateToTab(TopLevelDestination.GOALS) },
+                        onCanIAffordIt = { backStack.add(AffordabilityRoute) },
                     )
                 }
                 entry<CalendarRoute> {
@@ -105,7 +107,25 @@ fun PockBloomApp() {
                         onTransactions = { backStack.add(TransactionListRoute) },
                     )
                 }
-                entry<AddTransactionRoute> { key -> AddEditTransactionScreen(transactionId = key.transactionId, startAsIncome = key.startAsIncome, onClose = back) }
+                entry<AddTransactionRoute> { key ->
+                    AddEditTransactionScreen(
+                        transactionId = key.transactionId,
+                        startAsIncome = key.startAsIncome,
+                        prefillAmount = key.prefillAmount,
+                        prefillDescription = key.prefillDescription,
+                        onClose = back,
+                    )
+                }
+                entry<AffordabilityRoute> {
+                    AffordabilityScreen(
+                        onRecordExpense = { amount, description ->
+                            // Replace the check with the form, so saving returns to Home.
+                            backStack.removeLastOrNull()
+                            backStack.add(AddTransactionRoute(prefillAmount = amount, prefillDescription = description))
+                        },
+                        onClose = back,
+                    )
+                }
                 entry<TransactionDetailsRoute> { key ->
                     TransactionDetailsScreen(
                         transactionId = key.transactionId,

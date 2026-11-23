@@ -280,8 +280,98 @@
     <string name="profile_transactions">All transactions</string>
     <string name="profile_transactions_subtitle">Search by type, category and period</string>
 
+    <!-- Streaks and rewards (M5, FINANCIAL_RULES R10) -->
+    <string name="streak_title">Your streak</string>
+    <string name="streak_days">%1$d-day streak</string>
+    <plurals name="streak_days_a11y">
+        <item quantity="one">Current streak: %1$d day</item>
+        <item quantity="other">Current streak: %1$d days</item>
+    </plurals>
+    <plurals name="streak_longest">
+        <item quantity="one">Longest streak: %1$d day</item>
+        <item quantity="other">Longest streak: %1$d days</item>
+    </plurals>
+    <string name="streak_zero">No streak yet</string>
+    <string name="streak_how">A day counts when you log a transaction, set money aside for a goal or do a daily check-in. Days without income never count against you.</string>
+    <string name="streak_keep_going">Check in today to keep your streak growing. 🌱</string>
+    <string name="streak_broken">A fresh start is always possible. Your progress still counts.</string>
+    <string name="checkin_action">Daily check-in</string>
+    <string name="checkin_hint">I reviewed my budget today</string>
+    <string name="checkin_done">Checked in today ✓</string>
+    <string name="checkin_done_a11y">Today already counts for your streak</string>
+    <plurals name="checkin_success">
+        <item quantity="one">Nice! Today counts for your streak. +%1$d coin 🪙</item>
+        <item quantity="other">Nice! Today counts for your streak. +%1$d coins 🪙</item>
+    </plurals>
+    <string name="checkin_failed">The check-in couldn\'t be saved. Please try again.</string>
+    <string name="rewards_title">Rewards</string>
+    <string name="rewards_coins">%1$s coins</string>
+    <string name="rewards_coins_label">Your coins</string>
+    <string name="rewards_coins_note">Coins are just for fun. They have no real-money value and can\'t be bought, sold or exchanged.</string>
+    <string name="rewards_badges">Badges</string>
+    <string name="rewards_badge_earned">Earned</string>
+    <string name="rewards_badge_locked">Not yet</string>
+    <string name="rewards_badge_a11y_earned">%1$s badge, earned. %2$s</string>
+    <string name="rewards_badge_a11y_locked">%1$s badge, not earned yet. %2$s</string>
+    <string name="rewards_history">Recent rewards</string>
+    <string name="rewards_history_empty">Your first rewards will show up here. Log a transaction or check in to start.</string>
+    <plurals name="rewards_entry">
+        <item quantity="one">+%1$d coin</item>
+        <item quantity="other">+%1$d coins</item>
+    </plurals>
+    <string name="badge_first_step">First Step</string>
+    <string name="badge_first_step_desc">Log your first transaction</string>
+    <string name="badge_dreamer">Dreamer</string>
+    <string name="badge_dreamer_desc">Create your first goal</string>
+    <string name="badge_streak_3">3-Day Sprout</string>
+    <string name="badge_streak_3_desc">Reach a 3-day streak</string>
+    <string name="badge_streak_7">7-Day Bloom</string>
+    <string name="badge_streak_7_desc">Reach a 7-day streak</string>
+    <string name="badge_streak_30">30-Day Garden</string>
+    <string name="badge_streak_30_desc">Reach a 30-day streak</string>
+    <string name="badge_goal_getter">Goal Getter</string>
+    <string name="badge_goal_getter_desc">Complete a goal</string>
+    <string name="badge_weekly_saver">Weekly Saver</string>
+    <string name="badge_weekly_saver_desc">Reach a weekly savings target</string>
+    <string name="reward_daily">Daily activity</string>
+    <string name="reward_streak">%1$d-day streak</string>
+    <string name="reward_first_transaction">First transaction</string>
+    <string name="reward_first_goal">First goal</string>
+    <string name="reward_goal_completed">Goal completed</string>
+    <string name="reward_weekly_target">Weekly target reached</string>
+    <string name="reward_other">Reward</string>
+
+    <!-- Can I afford it? (M5, FINANCIAL_RULES R12) -->
+    <string name="afford_title">Can I afford it?</string>
+    <string name="afford_entry_message">Thinking about buying something? See how it fits your plan before you decide.</string>
+    <string name="afford_intro">Type a price to see how it would fit your plan. Nothing is recorded.</string>
+    <string name="afford_name">What is it? (optional)</string>
+    <string name="afford_price">Price</string>
+    <string name="afford_check">Check</string>
+    <string name="afford_comfortable_title">This fits in your plan.</string>
+    <string name="afford_comfortable">You\'d still have %1$s left this month.</string>
+    <string name="afford_tight_title">It fits, but it\'s tight.</string>
+    <string name="afford_tight">It would leave only %1$s for the rest of the month.</string>
+    <string name="afford_over_title">Here\'s how this purchase could affect your goals.</string>
+    <string name="afford_over">It would put you %1$s over your monthly plan.</string>
+    <string name="afford_more_title">This is more than your free balance right now.</string>
+    <string name="afford_more">Saving %1$s more would get you there.</string>
+    <string name="afford_no_budget_title">You haven\'t set a monthly budget yet.</string>
+    <string name="afford_no_budget">It fits in your free balance. Set a budget to see how it would fit your monthly plan.</string>
+    <string name="afford_free_after">Free balance after this purchase: %1$s</string>
+    <string name="afford_weekly_ok">You\'d still have enough to reach this week\'s savings target (%1$s to go).</string>
+    <string name="afford_weekly_hard">This could make it harder to reach this week\'s savings target (%1$s to go).</string>
+    <string name="afford_guidance">This is guidance, not a rule. You decide.</string>
+    <string name="afford_not_now">Not now</string>
+    <string name="afford_record">Record this expense</string>
+    <string name="afford_status_ok">Fits</string>
+    <string name="afford_status_tight">Tight</string>
+    <string name="afford_status_over">Over plan</string>
+    <string name="afford_status_more">More than free balance</string>
+    <string name="afford_status_no_budget">No budget</string>
+    <string name="afford_failed">Something went wrong while checking. Please try again.</string>
+
     <!-- Placeholders for later milestones -->
     <string name="vision_board_title">Vision Board</string>
-    <string name="coming_soon_rewards">Streaks, badges and rewards are coming in M5.</string>
     <string name="coming_soon_profile_more">Nickname, currency, privacy, data export and demo mode are coming in M6.</string>
 </resources>

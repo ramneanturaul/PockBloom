@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.pockbloom.app.data.local.dao.CategoryDao
+import com.pockbloom.app.data.local.dao.GamificationDao
 import com.pockbloom.app.data.local.dao.GoalAllocationDao
 import com.pockbloom.app.data.local.dao.GoalDao
 import com.pockbloom.app.data.local.dao.MonthlyBudgetDao
@@ -49,6 +50,7 @@ abstract class PockBloomDatabase : RoomDatabase() {
     abstract fun goalDao(): GoalDao
     abstract fun goalAllocationDao(): GoalAllocationDao
     abstract fun weeklySavingsTargetDao(): WeeklySavingsTargetDao
+    abstract fun gamificationDao(): GamificationDao
 
     companion object {
         const val FILE_NAME = "pockbloom.db"

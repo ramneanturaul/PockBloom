@@ -37,7 +37,7 @@ class SaveTransactionUseCaseTest {
     )
     private val settings = FakeUserSettingsRepository(UserSettings(activeCurrency = SupportedCurrency.EUR))
     private var nextId = 0
-    private val useCase = SaveTransactionUseCase(transactions, categories, settings, clock) { "t${++nextId}" }
+    private val useCase = SaveTransactionUseCase(transactions, categories, settings, clock, newId = { "t${++nextId}" })
 
     private fun input(amount: String = "12.50", category: Long? = 1, date: LocalDate = today, description: String = "") =
         TransactionInput(amount, category, date, description)

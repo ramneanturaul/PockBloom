@@ -25,6 +25,7 @@ class SetWeeklyTargetUseCase(
     private val targets: WeeklyTargetRepository,
     private val settings: UserSettingsRepository,
     private val clock: Clock,
+    private val progress: ProgressRecorder = ProgressRecorder.None,
 ) {
     suspend operator fun invoke(amountText: String): SetWeeklyTargetResult =
         when (val parsed = MoneyParser.parse(amountText)) {
@@ -47,5 +48,6 @@ class SetWeeklyTargetUseCase(
                 updatedAt = clock.millis(),
             ),
         )
+        progress.weeklyTargetChanged()
     }
 }

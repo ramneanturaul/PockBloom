@@ -46,6 +46,7 @@ import com.pockbloom.app.core.designsystem.component.PockCard
 import com.pockbloom.app.core.designsystem.component.PockPrimaryButton
 import com.pockbloom.app.core.designsystem.component.PockProgressBar
 import com.pockbloom.app.core.designsystem.component.PockSaveButton
+import com.pockbloom.app.core.designsystem.component.PockSecondaryButton
 import com.pockbloom.app.core.util.MoneyFormatter
 import com.pockbloom.app.di.appContainer
 import com.pockbloom.app.domain.calculation.MonthSummary
@@ -53,6 +54,9 @@ import com.pockbloom.app.domain.money.Money
 import com.pockbloom.app.domain.money.SupportedCurrency
 import com.pockbloom.app.domain.usecase.Dashboard
 import com.pockbloom.app.feature.goals.GoalImage
+import com.pockbloom.app.feature.rewards.RewardsUiState
+import com.pockbloom.app.feature.rewards.RewardsViewModel
+import com.pockbloom.app.feature.rewards.StreakCard
 import com.pockbloom.app.feature.goals.goalProgressText
 import com.pockbloom.app.feature.transactions.TransactionRow
 
@@ -66,11 +70,16 @@ fun HomeScreen(
     onOpenGoal: (String) -> Unit,
     onCreateGoal: () -> Unit,
     onSeeGoals: () -> Unit,
+    onCanIAffordIt: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val container = appContainer()
     val viewModel: HomeViewModel = viewModel { HomeViewModel(container.observeDashboard) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    // The streak card shares the Rewards logic (R10): current streak plus the daily check-in.
+    val rewardsViewModel: RewardsViewModel = viewModel { RewardsViewModel(container.observeRewards, container.gamification) }
+    val rewards by rewardsViewModel.uiState.collectAsStateWithLifecycle()
+    val checkIn by rewardsViewModel.checkIn.collectAsStateWithLifecycle()
 
     Column(
         modifier = modifier
@@ -95,7 +104,21 @@ fun HomeScreen(
         when (val s = state) {
             HomeUiState.Loading -> LoadingState(Modifier.height(240.dp))
             HomeUiState.Error -> ErrorState(stringResource(R.string.state_error_message), onRetry = viewModel::retry)
-            is HomeUiState.Content -> DashboardContent(s.dashboard, onSetBudget, onAddIncome, onOpenTransaction, onSeeAll, onOpenGoal, onCreateGoal, onSeeGoals)
+            is HomeUiState.Content -> DashboardContent(
+                dashboard = s.dashboard,
+                onSetBudget = onSetBudget,
+                onAddIncome = onAddIncome,
+                onOpenTransaction = onOpenTransaction,
+                onSeeAll = onSeeAll,
+                onOpenGoal = onOpenGoal,
+                onCreateGoal = onCreateGoal,
+                onSeeGoals = onSeeGoals,
+                onCanIAffordIt = onCanIAffordIt,
+                streakCard = {
+                    // Gamification is optional on Home: if it can't load, the money figures still show.
+                    (rewards as? RewardsUiState.Content)?.let { StreakCard(it.overview.streak, checkIn, rewardsViewModel::checkIn) }
+                },
+            )
         }
     }
 }
@@ -110,6 +133,8 @@ private fun DashboardContent(
     onOpenGoal: (String) -> Unit,
     onCreateGoal: () -> Unit,
     onSeeGoals: () -> Unit,
+    onCanIAffordIt: () -> Unit,
+    streakCard: @Composable () -> Unit,
 ) {
     val summary = dashboard.summary
     val currency = dashboard.currency
@@ -118,6 +143,19 @@ private fun DashboardContent(
     Row(horizontalArrangement = Arrangement.spacedBy(PockSpacing.md), modifier = Modifier.fillMaxWidth()) {
         StatCard(stringResource(R.string.home_income_month), money(summary.incomeThisMonth, currency), "income_month", Modifier.weight(1f))
         StatCard(stringResource(R.string.home_expenses_month), money(summary.expensesThisMonth, currency), "expenses_month", Modifier.weight(1f))
+    }
+
+    streakCard()
+
+    PockCard(Modifier.fillMaxWidth().testTag("afford_card")) {
+        Text(stringResource(R.string.afford_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+        Text(stringResource(R.string.afford_entry_message), style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(PockSpacing.sm))
+        PockSecondaryButton(
+            text = stringResource(R.string.afford_title),
+            onClick = onCanIAffordIt,
+            modifier = Modifier.fillMaxWidth().testTag("afford_open"),
+        )
     }
 
     PockCard(Modifier.fillMaxWidth()) {

@@ -72,6 +72,9 @@ class AddEditTransactionViewModel(
     private val clock: Clock,
     /** Type of a new transaction; ignored when editing. */
     private val initialType: TransactionType = TransactionType.EXPENSE,
+    /** R12.2: "Record this expense" opens the form prefilled; the user still has to save. Ignored when editing. */
+    private val prefillAmount: String = "",
+    private val prefillDescription: String = "",
 ) : ViewModel() {
 
     private val fields = MutableStateFlow(FormFields(date = LocalDate.now(clock)))
@@ -115,6 +118,8 @@ class AddEditTransactionViewModel(
                 it.copy(
                     isLoading = false,
                     type = initialType,
+                    amountText = prefillAmount.take(MAX_AMOUNT_INPUT),
+                    description = prefillDescription.take(TransactionValidator.MAX_DESCRIPTION_LENGTH),
                     categoryId = remembered,
                     currencyCode = userSettings.activeCurrency.code,
                 )

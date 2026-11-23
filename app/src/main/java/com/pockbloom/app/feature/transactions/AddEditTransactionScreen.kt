@@ -64,7 +64,13 @@ import java.time.ZoneOffset
 
 /** Quick-add and edit form (product plan §4 "Add Expense"; FINANCIAL_RULES R4). */
 @Composable
-fun AddEditTransactionScreen(transactionId: String?, onClose: () -> Unit, startAsIncome: Boolean = false) {
+fun AddEditTransactionScreen(
+    transactionId: String?,
+    onClose: () -> Unit,
+    startAsIncome: Boolean = false,
+    prefillAmount: String = "",
+    prefillDescription: String = "",
+) {
     val container = appContainer()
     val viewModel: AddEditTransactionViewModel = viewModel {
         AddEditTransactionViewModel(
@@ -75,6 +81,8 @@ fun AddEditTransactionScreen(transactionId: String?, onClose: () -> Unit, startA
             categories = container.categoryRepository,
             settings = container.userSettingsRepository,
             clock = container.clock.clock,
+            prefillAmount = prefillAmount,
+            prefillDescription = prefillDescription,
         )
     }
     val state by viewModel.uiState.collectAsStateWithLifecycle()

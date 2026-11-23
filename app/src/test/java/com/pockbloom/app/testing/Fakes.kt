@@ -1,6 +1,13 @@
 package com.pockbloom.app.testing
 
+import com.pockbloom.app.domain.model.ActivityDay
+import com.pockbloom.app.domain.model.ActivityType
 import com.pockbloom.app.domain.model.AllocationKind
+import com.pockbloom.app.domain.model.EarnedBadge
+import com.pockbloom.app.domain.model.Reward
+import com.pockbloom.app.domain.model.RewardGrant
+import com.pockbloom.app.domain.repository.GamificationRepository
+import com.pockbloom.app.domain.repository.RecordOutcome
 import com.pockbloom.app.domain.calculation.BudgetCalculator
 import com.pockbloom.app.domain.calculation.LedgerDecision
 import com.pockbloom.app.domain.calculation.LedgerError
@@ -218,4 +225,39 @@ class FakeUserSettingsRepository(initial: UserSettings = UserSettings()) : UserS
             TransactionType.INCOME -> it.copy(lastIncomeCategoryId = categoryId)
         }
     }
+}
+
+/** In-memory streaks, rewards and badges with the same insert-or-ignore behavior as Room (R10.2, R10.9). */
+class FakeGamificationRepository : GamificationRepository {
+    val days = MutableStateFlow<Map<LocalDate, ActivityType>>(emptyMap())
+    val rewards = MutableStateFlow<List<Reward>>(emptyList())
+    val badges = MutableStateFlow<List<EarnedBadge>>(emptyList())
+
+    /** When true, every write throws, to prove gamification can't break a financial write. */
+    var failing = false
+    private val lock = Mutex()
+
+    override fun observeActivityDays(): Flow<List<LocalDate>> = days.map { it.keys.sorted() }
+    override fun observeRewards(): Flow<List<Reward>> = rewards.map { it.sortedByDescending { r -> r.earnedAt } }
+    override fun observeBadges(): Flow<List<EarnedBadge>> = badges
+
+    override suspend fun record(
+        activity: ActivityDay?,
+        now: Long,
+        grants: (days: Set<LocalDate>) -> List<RewardGrant>,
+    ): RecordOutcome = lock.withLock {
+        if (failing) error("Simulated database failure")
+        val isNew = activity != null && activity.date !in days.value
+        if (isNew) days.update { it + (activity!!.date to activity.firstActivityType) }
+        val granted = grants(days.value.keys).filter { grant ->
+            val inserted = rewards.value.none { it.key == grant.key }
+            if (inserted) rewards.update { it + Reward(grant.key, grant.coins, now) }
+            grant.badge?.let { b -> if (badges.value.none { it.badge == b }) badges.update { it + EarnedBadge(b, now) } }
+            inserted
+        }
+        RecordOutcome(isNew, granted)
+    }
+
+    val coins: Long get() = rewards.value.sumOf { it.coins.toLong() }
+    fun keys(): List<String> = rewards.value.map { it.key }
 }

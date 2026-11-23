@@ -133,6 +133,24 @@ Each item will be expanded in M2–M6 with the format below. Example:
 
 > **MT-13 Goal completion** — add exactly what is still needed. **Expect:** after **Done**, a mint card "You did it! Your goal is officially blooming! 🎉" with a gently growing 🌼; **Yay!** closes it; the goal shows "Completed 🌼" and **Add to goal** is greyed out. Repeat with Android Settings → Accessibility → **Remove animations** on: the card appears without motion. Then delete the goal (bin icon): the dialog says how much goes back to your free balance, and Goals shows it there.
 
+### M5 manual checks (written 2026-11-23)
+
+> **MT-14 Streak and daily check-in**
+> **Start:** fresh install, nothing logged today. **Do:** on Home, find **Your streak**. Tap **Daily check-in**.
+> **Expect:** before: "No streak yet" and a green **Daily check-in** button. After: "🌱 1-day streak", "Longest streak: 1 day", "Checked in today ✓" and "Nice! Today counts for your streak. +5 coins 🪙". Open **Rewards**: the same streak, "🪙 5 coins", "Daily activity … +5 coins" under Recent rewards, every badge "Not yet".
+> **Then:** add an expense (MT-03). **Expect:** Rewards shows 15 coins and **First Step: Earned**; the streak is still 1 day (one day counts once).
+> **Then:** add an expense dated last week. **Expect:** the streak doesn't grow; last week doesn't become a streak day.
+> **Next days (optional):** check in on three days in a row. **Expect:** day 3 shows "3-day streak", +20 coins and **3-Day Sprout: Earned**. Skip a day: Home shows "A fresh start is always possible. Your progress still counts."; coins, badges and the longest streak stay.
+> **Failure looks like:** the streak grows twice in one day, coins appear twice for the same thing, or a badge disappears.
+
+> **MT-15 Can I afford it?**
+> **Start:** budget 500 RON, income 600 RON, no expenses and nothing set aside this month. **Do:** on Home tap **Can I afford it?** (the outlined button) → name `Sneakers`, price `100` → **Check**.
+> **Expect:** "Fits · This fits in your plan. You'd still have 400.00 RON left this month." and "Free balance after this purchase: 500.00 RON". Then change the price and tap **Check** each time:
+> `470` → "Tight · It would leave only 30.00 RON for the rest of the month." `550` → "Over plan · It would put you 50.00 RON over your monthly plan." `700` → "More than free balance · Saving 100.00 RON more would get you there." With a weekly target set (MT-09), a line says whether this week's target is still reachable.
+> **Then:** tap **Not now**. **Expect:** back on Home; no new transaction.
+> **Then:** check `100` again and tap **Record this expense**. **Expect:** the add form opens with 100.00 and "Sneakers" filled in; nothing is saved until you choose a category and tap **Save expense**.
+> **Failure looks like:** a transaction appears without pressing Save, the message sounds like a verdict ("you can't afford this"), or the numbers don't match Home.
+
 Planned items: MT-01 install & open, MT-02 onboarding, MT-03 add expense, MT-04 add income, MT-05 edit/delete, MT-06 categories, MT-07 over budget message, MT-08 calendar & day details, MT-09 weekly target, MT-10 create goal with photo, MT-11 photo deleted from gallery afterwards, MT-12 allocate/withdraw, MT-13 goal completion animation (and with "Remove animations" on), MT-14 streak & check-in, MT-15 Can I afford it, MT-16 currency change, MT-17 export, MT-18 delete all data, MT-19 demo mode, MT-20 rotation, MT-21 largest font size, MT-22 small screen, MT-23 TalkBack reads statuses, MT-24 restart keeps data.
 
 ## 6. Error-handling coverage (from MASTER_PROMPT §11.E)

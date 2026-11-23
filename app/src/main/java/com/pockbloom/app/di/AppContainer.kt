@@ -11,18 +11,23 @@ import com.pockbloom.app.data.preferences.UserPreferencesDataSource
 import com.pockbloom.app.data.repository.DataStoreUserSettingsRepository
 import com.pockbloom.app.data.repository.RoomBudgetRepository
 import com.pockbloom.app.data.repository.RoomCategoryRepository
+import com.pockbloom.app.data.repository.RoomGamificationRepository
 import com.pockbloom.app.data.repository.RoomGoalLedgerRepository
 import com.pockbloom.app.data.repository.RoomGoalRepository
 import com.pockbloom.app.data.repository.RoomTransactionRepository
 import com.pockbloom.app.data.repository.RoomWeeklyTargetRepository
 import com.pockbloom.app.domain.repository.BudgetRepository
 import com.pockbloom.app.domain.repository.CategoryRepository
+import com.pockbloom.app.domain.repository.GamificationRepository
 import com.pockbloom.app.domain.repository.GoalLedgerRepository
 import com.pockbloom.app.domain.repository.GoalRepository
 import com.pockbloom.app.domain.repository.TransactionRepository
 import com.pockbloom.app.domain.repository.UserSettingsRepository
 import com.pockbloom.app.domain.repository.WeeklyTargetRepository
+import com.pockbloom.app.domain.usecase.CheckAffordabilityUseCase
 import com.pockbloom.app.domain.usecase.DeleteGoalUseCase
+import com.pockbloom.app.domain.usecase.GamificationUseCase
+import com.pockbloom.app.domain.usecase.ObserveRewardsUseCase
 import com.pockbloom.app.domain.usecase.GoalMoneyUseCase
 import com.pockbloom.app.domain.usecase.ObserveCalendarUseCase
 import com.pockbloom.app.domain.usecase.ObserveGoalsUseCase
@@ -49,17 +54,24 @@ class AppContainer(context: Context) {
     val goalImageStore: FileGoalImageStore by lazy { FileGoalImageStore(context) }
     val weeklyTargetRepository: WeeklyTargetRepository by lazy { RoomWeeklyTargetRepository(database) }
     val userSettingsRepository: UserSettingsRepository by lazy { DataStoreUserSettingsRepository(userPreferences) }
+    val gamificationRepository: GamificationRepository by lazy { RoomGamificationRepository(database) }
+
+    /** Streaks, coins and badges (R10); also the hook financial use cases call after a write. */
+    val gamification by lazy {
+        GamificationUseCase(gamificationRepository, weeklyTargetRepository, goalLedgerRepository, userSettingsRepository, clock.clock)
+    }
+    val observeRewards by lazy { ObserveRewardsUseCase(gamificationRepository, clock.clock) }
 
     val saveTransaction by lazy {
-        SaveTransactionUseCase(transactionRepository, categoryRepository, userSettingsRepository, clock.clock)
+        SaveTransactionUseCase(transactionRepository, categoryRepository, userSettingsRepository, clock.clock, progress = gamification)
     }
     val saveCategory by lazy { SaveCategoryUseCase(categoryRepository, clock.clock) }
     val setMonthlyBudget by lazy { SetMonthlyBudgetUseCase(budgetRepository, userSettingsRepository, clock.clock) }
     val observeGoals by lazy { ObserveGoalsUseCase(goalRepository, goalLedgerRepository, transactionRepository, userSettingsRepository) }
-    val saveGoal by lazy { SaveGoalUseCase(goalRepository, goalLedgerRepository, goalImageStore, userSettingsRepository, clock.clock) }
-    val goalMoney by lazy { GoalMoneyUseCase(goalRepository, userSettingsRepository, clock.clock) }
+    val saveGoal by lazy { SaveGoalUseCase(goalRepository, goalLedgerRepository, goalImageStore, userSettingsRepository, clock.clock, progress = gamification) }
+    val goalMoney by lazy { GoalMoneyUseCase(goalRepository, userSettingsRepository, clock.clock, progress = gamification) }
     val deleteGoal by lazy { DeleteGoalUseCase(goalRepository, goalImageStore) }
-    val setWeeklyTarget by lazy { SetWeeklyTargetUseCase(weeklyTargetRepository, userSettingsRepository, clock.clock) }
+    val setWeeklyTarget by lazy { SetWeeklyTargetUseCase(weeklyTargetRepository, userSettingsRepository, clock.clock, progress = gamification) }
     val observeCalendar by lazy {
         ObserveCalendarUseCase(
             transactionRepository, categoryRepository, budgetRepository,
@@ -72,6 +84,7 @@ class AppContainer(context: Context) {
             goalLedgerRepository, goalRepository, userSettingsRepository, clock.clock,
         )
     }
+    val checkAffordability by lazy { CheckAffordabilityUseCase(observeDashboard, weeklyTargetRepository, goalLedgerRepository, clock.clock) }
 }
 
 /** The app-wide container, for creating ViewModels in navigation entries. */

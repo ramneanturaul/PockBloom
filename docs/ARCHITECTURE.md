@@ -95,8 +95,8 @@ Deviation from the MASTER_PROMPT sketch: `data/model` is replaced by `data/local
 - **Screen states:** each `UiState` models `Loading`, `Empty`, `Content` and `Error` explicitly. Every screen has all four.
 - **Strings:** all user-facing text lives in `res/values/strings.xml`. Domain code returns typed results (e.g. `AffordabilityResult.Tight(left)`), and the UI maps them to string resources. This keeps the domain testable and the app ready for translation.
 - **Accessibility:** content descriptions on icons, status always icon + text, minimum 48 dp touch targets, font sizes in `sp`, and layouts that scroll at large font scales. Animations check the system "remove animations" setting and are skipped when it's on.
-- **Atomic multi-step writes** (allocation + reward + activity day) run inside one `RoomDatabase.withTransaction` block.
-- **Gamification hook:** use cases that perform qualifying actions call `RecordActivityUseCase` after a successful write. Gamification never blocks or rolls back a financial write: if granting a reward failed, the transaction still stays saved.
+- **Atomic multi-step writes** run inside one `RoomDatabase.withTransaction` block: the allocation limit check and insert (R7.3), and, separately, the activity day + rewards + badges (R10).
+- **Gamification hook:** use cases that perform qualifying actions call a `ProgressRecorder` (implemented by `GamificationUseCase`) after a successful write. Gamification never blocks or rolls back a financial write: if granting a reward failed, the transaction still stays saved (DECISIONS D11.1).
 - **Privacy:** no `INTERNET` permission in V1 (verified by a manifest check in CI). No analytics, ads or crash-reporting SDKs. `android:allowBackup` is set to `false` in V1 so financial data isn't copied to cloud backups without the user knowing. Export is the user-controlled way to back up.
 
 ## 6. Navigation map

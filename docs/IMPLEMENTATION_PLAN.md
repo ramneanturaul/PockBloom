@@ -11,7 +11,7 @@ Each milestone ends with: build, lint and tests run for real; docs updated; a re
 | M2 Transactions & budget | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
 | M3 Calendar & weekly planning | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
 | M4 Vision Board | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
-| M5 Gamification & "Can I afford it?" | Not started | |
+| M5 Gamification & "Can I afford it?" | **Done locally, awaiting approval** | 2026-11-23 |
 | M6 Onboarding, settings, stabilization | Not started | |
 
 Dependencies: M1 → M2 → (M3, M4) → M5 → M6. M3 and M4 both need M2. M5 needs M4 (goal rewards, affordability uses goals).
@@ -71,11 +71,13 @@ Acceptance: conservation test `F + Σ saved = T` passes across random sequences 
 
 **Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 210 unit tests (incl. conservation over 500 random operations), 50 emulator tests (incl. conservation on the real database, two simultaneous allocations, U7, U8), and a manual run on the emulator with a photo chosen in the system picker and then deleted from the gallery. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D10. Details: TEST_REPORT.md.
 
-## M5 — Gamification and "Can I afford it?"
+## M5 — Gamification and "Can I afford it?" ✅ (awaiting approval)
 
 Tasks: activity_days recording from qualifying actions + Daily check-in (R10.1–10.5); streak calculator; reward ledger with unique keys; badges; Rewards screen with coins, streak, badges, kind broken-streak message; AffordabilityCalculator (R12) + screen with "Not now" / "Record this expense".
 
 Acceptance: repeated actions in one day give one activity day and one daily reward; duplicate reward insert is a no-op (DB test); backdated transaction doesn't create past activity; all four affordability outcomes unit-tested; checking affordability creates no transaction (UI test).
+
+**Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 263 unit tests (53 new for R10/R12, the gamification hooks and the new ViewModels), 60 emulator tests (incl. duplicate reward key ignored by the database, ten simultaneous same-day actions giving one daily reward, U10 and U11), and a manual run on the emulator at normal and 200% font size. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D11. Details: TEST_REPORT.md.
 
 ## M6 — Onboarding, settings, final stabilization
 

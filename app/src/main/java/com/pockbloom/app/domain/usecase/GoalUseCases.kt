@@ -108,6 +108,7 @@ class SaveGoalUseCase(
     private val settings: UserSettingsRepository,
     private val clock: Clock,
     private val newId: () -> String = { UUID.randomUUID().toString() },
+    private val progress: ProgressRecorder = ProgressRecorder.None,
 ) {
     /**
      * @param goalId null to create a new goal.
@@ -136,14 +137,17 @@ class SaveGoalUseCase(
                 updatedAt = now,
             )
             goals.insert(goal)
+            progress.goalCreated()
             return SaveGoalResult.Saved(goal.id)
         }
 
         // R7.9: lowering the target below the saved amount completes the goal.
         val saved = GoalCalculator.saved(existing.id, ledger.observeAllocations().first())
         val edited = existing.copy(title = title, target = target, imagePath = imagePath, targetDate = input.targetDate, updatedAt = now)
-        goals.update(edited.copy(firstCompletedAt = existing.firstCompletedAt ?: GoalLedgerRules.completedAt(edited, saved, now)))
+        val completedNow = if (existing.firstCompletedAt == null) GoalLedgerRules.completedAt(edited, saved, now) else null
+        goals.update(edited.copy(firstCompletedAt = existing.firstCompletedAt ?: completedNow))
         if (existing.imagePath != null && existing.imagePath != imagePath) images.delete(existing.imagePath)
+        if (completedNow != null) progress.goalCompleted(existing.id)
         return SaveGoalResult.Saved(existing.id)
     }
 }
@@ -160,6 +164,7 @@ class GoalMoneyUseCase(
     private val settings: UserSettingsRepository,
     private val clock: Clock,
     private val newId: () -> String = { UUID.randomUUID().toString() },
+    private val progress: ProgressRecorder = ProgressRecorder.None,
 ) {
     suspend fun allocate(goalId: String, amountText: String, note: String?): GoalMoneyResult =
         withAmount(amountText) { amount ->
@@ -187,7 +192,10 @@ class GoalMoneyUseCase(
         val currency = settings.settings.first().activeCurrency.code
         val request = LedgerRequest(id = newId(), now = clock.millis(), today = LocalDate.now(clock), note = null)
         return when (val decision = goals.appendToLedger(goalId, currency) { state -> rule(state, request) }) {
-            is LedgerDecision.Accept -> GoalMoneyResult.Done(decision.entry.amount)
+            is LedgerDecision.Accept -> {
+                progress.goalMoneyMoved(completedGoalId = if (decision.completedAt != null) goalId else null)
+                GoalMoneyResult.Done(decision.entry.amount)
+            }
             is LedgerDecision.Reject -> GoalMoneyResult.Refused(decision.error)
         }
     }

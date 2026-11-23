@@ -1,6 +1,6 @@
 # PockBloom — Financial Rules (V1)
 
-**Status:** Approved by the owner on 2026-11-23 (M0). Implemented and tested: R1–R9 (M1–M4) and the R11 currency filters used by them. R10, R12, R13 and currency switching (R11.5) are still to come (M5–M6).
+**Status:** Approved by the owner on 2026-11-23 (M0). Implemented and tested: R1–R10 and R12 (M1–M5) and the R11 currency filters used by them. R13 and currency switching (R11.5) are still to come (M6).
 **Applies to:** every amount the app calculates or displays.
 
 These rules are the contract between the product and the code. Every rule below gets JVM unit tests in the milestone that implements it (see [TEST_PLAN.md](TEST_PLAN.md)). If code and this document disagree, the code is wrong until this document is changed and approved.

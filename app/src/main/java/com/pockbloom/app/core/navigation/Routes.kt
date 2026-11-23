@@ -11,7 +11,13 @@ import kotlinx.serialization.Serializable
 @Serializable data object ProfileRoute : NavKey
 
 /** Add a new transaction (as income when [startAsIncome]), or edit one when [transactionId] is set. */
-@Serializable data class AddTransactionRoute(val transactionId: String? = null, val startAsIncome: Boolean = false) : NavKey
+@Serializable data class AddTransactionRoute(
+    val transactionId: String? = null,
+    val startAsIncome: Boolean = false,
+    /** R12.2: prefill from "Can I afford it?"; only for a new expense. */
+    val prefillAmount: String = "",
+    val prefillDescription: String = "",
+) : NavKey
 @Serializable data class TransactionDetailsRoute(val transactionId: String) : NavKey
 @Serializable data object TransactionListRoute : NavKey
 @Serializable data object CategoriesRoute : NavKey
@@ -23,3 +29,6 @@ import kotlinx.serialization.Serializable
 @Serializable data class GoalDetailsRoute(val goalId: String) : NavKey
 /** "Add to goal", or "Take out" when [withdraw]. */
 @Serializable data class GoalMoneyRoute(val goalId: String, val withdraw: Boolean = false) : NavKey
+
+/** "Can I afford it?" (R12). */
+@Serializable data object AffordabilityRoute : NavKey

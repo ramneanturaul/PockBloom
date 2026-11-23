@@ -2,16 +2,21 @@ package com.pockbloom.app.domain.repository
 
 import com.pockbloom.app.domain.calculation.LedgerDecision
 import com.pockbloom.app.domain.calculation.LedgerState
+import com.pockbloom.app.domain.model.ActivityDay
 import com.pockbloom.app.domain.model.Category
+import com.pockbloom.app.domain.model.EarnedBadge
 import com.pockbloom.app.domain.model.Goal
 import com.pockbloom.app.domain.model.GoalAllocation
 import com.pockbloom.app.domain.model.MonthlyBudget
+import com.pockbloom.app.domain.model.Reward
+import com.pockbloom.app.domain.model.RewardGrant
 import com.pockbloom.app.domain.model.Transaction
 import com.pockbloom.app.domain.model.TransactionType
 import com.pockbloom.app.domain.model.UserSettings
 import com.pockbloom.app.domain.model.WeeklySavingsTarget
 import com.pockbloom.app.domain.money.Money
 import kotlinx.coroutines.flow.Flow
+import java.time.LocalDate
 
 /** Repository interfaces. Implementations live in `data/repository` (ARCHITECTURE §2). */
 interface TransactionRepository {
@@ -106,4 +111,32 @@ interface GoalImageStore {
 
     /** Deletes a stored image; missing files are ignored. */
     fun delete(path: String)
+}
+
+/** What [GamificationRepository.record] actually wrote. */
+data class RecordOutcome(
+    /** The activity day didn't exist yet (R10.2). */
+    val isNewActivityDay: Boolean,
+    /** Only the rewards that were new; repeated keys are ignored (R10.9). */
+    val granted: List<RewardGrant>,
+)
+
+/** Streaks, coins and badges (R10). Independent of the money tables (DATA_MODEL principle 5). */
+interface GamificationRepository {
+    fun observeActivityDays(): Flow<List<LocalDate>>
+
+    /** The reward ledger, newest first. Coin balance = sum of it (R10.12). */
+    fun observeRewards(): Flow<List<Reward>>
+    fun observeBadges(): Flow<List<EarnedBadge>>
+
+    /**
+     * In **one database transaction**: inserts [activity] if its day isn't recorded yet (insert-or-ignore),
+     * reads every qualifying day, asks [grants] what to grant, and inserts those rewards and badges,
+     * ignoring keys that already exist (R10.2, R10.9, R10.10).
+     */
+    suspend fun record(
+        activity: ActivityDay?,
+        now: Long,
+        grants: (days: Set<LocalDate>) -> List<RewardGrant>,
+    ): RecordOutcome
 }

@@ -37,6 +37,8 @@ class SaveTransactionUseCase(
     private val settings: UserSettingsRepository,
     private val clock: Clock,
     private val newId: () -> String = { UUID.randomUUID().toString() },
+    /** R10.1: called after a successful save; never fails the save. */
+    private val progress: ProgressRecorder = ProgressRecorder.None,
 ) {
     suspend operator fun invoke(
         type: TransactionType,
@@ -89,6 +91,7 @@ class SaveTransactionUseCase(
             existing.id
         }
         settings.setLastCategory(type, categoryId)
+        progress.transactionSaved(isNew = existing == null)
         return SaveTransactionResult.Saved(id)
     }
 

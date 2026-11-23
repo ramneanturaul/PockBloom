@@ -282,3 +282,63 @@ The top **+** on the Vision Board looked the same as the round "add transaction"
 | Picking a photo inside an automated UI test | NOT RUN | The system picker is outside the app; covered by the manual MT-10 and by `GoalImageStoreTest` |
 
 **Known issue (not new in M4):** text buttons such as "See all", "Undo" and "Remove photo" use Bloom Lilac on a light background, which is below the recommended contrast for small text. Planned for the M6 accessibility pass.
+
+## M5 — 2026-11-23
+
+**Environment:** same as M4 (macOS arm64, Android Studio JDK 25.0.4, Gradle 9.9.2, AGP 9.5.2, Kotlin 2.4.21). Emulator `Medium_Phone_API_37.0` (Android 17). Branch `m5-gamification` (M4 was merged into `main` and pushed before starting).
+**Final run:** `./gradlew clean assembleDebug testDebugUnitTest lintDebug connectedDebugAndroidTest` and `./scripts/check-permissions.sh`, finished 20:01 EET.
+
+### Build, lint and static checks
+
+| Test | Result | Status |
+| --- | --- | --- |
+| `assembleDebug` | `app-debug.apk` produced | PASS |
+| `lintDebug` | 0 errors; 1 warning `OldTargetApi` (intentional, D4). Two `PluralsCandidate` warnings ("+5 coins") found during M5 were fixed with plural strings | PASS |
+| `check-permissions.sh` | No Android permissions | PASS |
+| Room schema | Unchanged (version 1); no migration needed | PASS |
+
+### JVM unit tests: 263 run, 263 passed, 0 failed
+
+| Suite | Tests | Covers | Status |
+| --- | --- | --- | --- |
+| `StreakCalculatorTest` | 8 | R10.3 streak ending today; today not yet qualified keeps yesterday's streak; one-day gap breaks it; only the latest run counts; Dec→Jan and leap February; R10.4 longest streak; broken streak keeps the longest | PASS |
+| `RewardRulesTest` | 6 | R10.9 keys and coins for every reward; milestones 3/7/30 keyed by the run's start; same streak → same keys on later days; a new run → new keys | PASS |
+| `AffordabilityCalculatorTest` | 12 | All four R12 outcomes; boundaries `p = S`, `p = R`, `p = F`, `R − p = B/10` (and one bani past each); already over budget; free balance below zero; no budget (D11.5); R12.1 free balance after and weekly target covered/not covered, no weekly effect without a target or when reached, negative weekly actual | PASS |
+| `GamificationUseCasesTest` | 17 | Through the real use cases: repeated actions on one day → one activity day and one daily reward; **U11 logic: check-in twice → streak 1, 5 coins**; backdated transaction counts for today only (R10.5); edit qualifies, delete doesn't; allocate / take out qualify; refused allocation and goal creation don't; first transaction once (edit, delete and new ones don't repeat it); first goal and goal completion once (also via lowered target); weekly target once per week, also when lowering the target; milestones at days 3 and 7 with coins 105 after 7 days; broken streak keeps coins, badges and longest; days without income not penalized; **a failing reward store never breaks saving a transaction, allocation or weekly target**; a failing check-in is reported | PASS |
+| `CheckAffordabilityUseCaseTest` | 5 | Worked example (R 350, F 250): comfortable, `p = S`, more than free; tight and over plan with more income; weekly effect from real targets and allocations; invalid prices; **R12.2: transactions, allocations and goals unchanged after checking** | PASS |
+| `RewardsAndAffordabilityViewModelsTest` | 5 | Check-in message once, streak updates; failed check-in shows an error and can be retried; result + prefill ("120.50", trimmed name), currency shown before the first check, nothing recorded; changing the price hides the old answer; invalid price; name limited to 40 | PASS |
+| M1–M4 suites | 210 | unchanged (one test now passes its ID generator by name) | PASS |
+
+### Instrumented tests on emulator: 60 run, 60 passed, 0 failed
+
+| Suite | Tests | Covers | Status |
+| --- | --- | --- | --- |
+| `GamificationRepositoryTest` (in-memory Room) | 6 | Same day stored once, first activity type kept; **duplicate reward key is a no-op**, also for a direct insert (unique index); badge stored once with its first date; grants see the day just recorded (3-day streak); **ten simultaneous same-day actions → one activity day, one daily reward**; rewards survive closing and reopening a file database | PASS |
+| `RewardsFlowTest` (real app) | 4 | **U11** check-in on Home → "1-day streak", "Checked in today", second check-in changes nothing, Rewards shows 5 coins and only `daily:<today>`; Rewards badges after the first income (First Step earned, Dreamer not yet, 15 coins); **U10** "Can I afford it?" → **Not now** creates no transaction; **Record this expense** opens the form with 25.00 and "Book", still unsaved | PASS |
+| M1–M4 suites | 50 | unchanged | PASS |
+
+**Failures found and fixed during M5:**
+1. A unit test called the expense helper with today's date while the clock was set two days earlier, which the app correctly refuses as a future date. The helper now uses the date of the clock it runs on.
+2. The streak's accessibility text said "1 days"; streak and coin texts now use proper singular/plural strings.
+
+### Manual checks on emulator (performed by the agent, via screenshots)
+
+| Check | Result | Status |
+| --- | --- | --- |
+| Home, fresh install | "Your streak · No streak yet" with **Daily check-in**; "Can I afford it?" card below | PASS |
+| MT-14 check-in | "🌱 1-day streak", "Longest streak: 1 day", "Checked in today ✓", "+5 coins 🪙" | PASS |
+| Rewards tab | 1-day streak, "🪙 5 coins" with the no-real-money note, seven badges "Not yet", "Daily activity · +5 coins" | PASS |
+| MT-15 with no income | Sneakers, 150 → "More than free balance · Saving 150.00 RON more would get you there.", free balance after −150.00 RON | PASS |
+| Record this expense | Add form opens with 150.00 RON and "Sneakers"; nothing saved | PASS |
+| Font size 200% | Home streak and afford cards, Rewards screen: all text readable, scrolls | PASS |
+
+The price field at first showed the currency only after the first check; it now shows it from the start.
+
+### Not run
+
+| Test | Status | Reason |
+| --- | --- | --- |
+| GitHub Actions for `m5-gamification` | NOT RUN | Branch not pushed yet (pushed on approval, as for M1–M4) |
+| Real phone, TalkBack | NOT RUN | No device connected; TalkBack is planned for M6 (MT-23). Labels are checked by UI tests through their content descriptions |
+| Streaks over several real days, 7/30-day milestones in the app | NOT RUN manually | Covered by unit tests with a fixed clock; the emulator run covered day 1 only |
+| MT-15 "fits"/"tight"/"over plan" on the emulator | NOT RUN manually | Covered by unit tests and the worked example; on the emulator only "more than free balance" and "no budget" (UI test) were seen |

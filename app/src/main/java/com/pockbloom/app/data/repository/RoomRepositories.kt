@@ -5,7 +5,15 @@ import com.pockbloom.app.data.local.PockBloomDatabase
 import com.pockbloom.app.domain.calculation.LedgerDecision
 import com.pockbloom.app.domain.calculation.LedgerError
 import com.pockbloom.app.domain.calculation.LedgerState
+import com.pockbloom.app.data.local.entity.AchievementEntity
+import com.pockbloom.app.data.local.entity.ActivityDayEntity
+import com.pockbloom.app.data.local.entity.RewardLedgerEntity
+import com.pockbloom.app.domain.model.ActivityDay
+import com.pockbloom.app.domain.model.Badge
 import com.pockbloom.app.domain.model.Category
+import com.pockbloom.app.domain.model.EarnedBadge
+import com.pockbloom.app.domain.model.Reward
+import com.pockbloom.app.domain.model.RewardGrant
 import com.pockbloom.app.domain.model.Goal
 import com.pockbloom.app.domain.model.GoalAllocation
 import com.pockbloom.app.domain.model.MonthlyBudget
@@ -15,6 +23,8 @@ import com.pockbloom.app.domain.money.Money
 import com.pockbloom.app.domain.repository.BudgetRepository
 import com.pockbloom.app.domain.repository.CategoryRemoval
 import com.pockbloom.app.domain.repository.CategoryRepository
+import com.pockbloom.app.domain.repository.GamificationRepository
+import com.pockbloom.app.domain.repository.RecordOutcome
 import com.pockbloom.app.domain.repository.GoalLedgerRepository
 import com.pockbloom.app.domain.repository.GoalRepository
 import com.pockbloom.app.domain.repository.TransactionRepository
@@ -24,6 +34,7 @@ import com.pockbloom.app.domain.validation.CategoryRemovalPolicy
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.Clock
+import java.time.LocalDate
 
 class RoomTransactionRepository(private val db: PockBloomDatabase) : TransactionRepository {
     private val dao = db.transactionDao()
@@ -130,5 +141,33 @@ class RoomGoalRepository(private val db: PockBloomDatabase) : GoalRepository {
             decision.completedAt?.let { dao.markFirstCompleted(goalId, it) }
         }
         decision
+    }
+}
+
+class RoomGamificationRepository(private val db: PockBloomDatabase) : GamificationRepository {
+    private val dao = db.gamificationDao()
+
+    override fun observeActivityDays(): Flow<List<LocalDate>> = dao.observeActivityDates()
+
+    override fun observeRewards(): Flow<List<Reward>> =
+        dao.observeRewards().map { list -> list.map { Reward(it.rewardKey, it.coins, it.earnedAt) } }
+
+    /** Unknown badge ids (none in V1) are skipped rather than crashing the screen. */
+    override fun observeBadges(): Flow<List<EarnedBadge>> =
+        dao.observeAchievements().map { list -> list.mapNotNull { e -> Badge.fromId(e.badgeId)?.let { EarnedBadge(it, e.earnedAt) } } }
+
+    override suspend fun record(
+        activity: ActivityDay?,
+        now: Long,
+        grants: (days: Set<LocalDate>) -> List<RewardGrant>,
+    ): RecordOutcome = db.withTransaction {
+        val isNewDay = activity != null &&
+            dao.insertActivityDay(ActivityDayEntity(activity.date, activity.firstActivityType, now)) != -1L
+        val granted = grants(dao.activityDates().toSet()).filter { grant ->
+            val inserted = dao.insertReward(RewardLedgerEntity(rewardKey = grant.key, coins = grant.coins, earnedAt = now)) != -1L
+            grant.badge?.let { dao.insertAchievement(AchievementEntity(it.id, now)) }
+            inserted
+        }
+        RecordOutcome(isNewDay, granted)
     }
 }

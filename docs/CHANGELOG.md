@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### M5 — Streaks, rewards and "Can I afford it?" (2026-11-23)
+- Rewards tab: current and longest streak, daily check-in, virtual coin total with a "no real-money value" note, the seven V1 badges (earned / not yet, as text) and the 15 most recent rewards.
+- Home: "Your streak" card with **Daily check-in** ("I reviewed my budget today"); once the day counts it shows "Checked in today ✓". A broken streak shows "A fresh start is always possible. Your progress still counts." (R10.7).
+- A day counts when you add or edit a transaction, set money aside, take it out or check in (R10.1). It is recorded once per day, on the day you do it, so backdated entries can't fake a past streak (R10.2, R10.5).
+- Coins and badges with unique keys, so nothing is granted twice (R10.9, R10.10): daily 5, first transaction 10, first goal 10, goal completed 50, weekly target 15, streaks of 3/7/30 days 20/50/150. Never taken away (R10.11).
+- "Can I afford it?" from Home: optional name and price; shows "fits comfortably", "fits, but tight", "over your monthly plan" or "more than your free balance" with icon + text, the free balance after the purchase and the effect on this week's savings target (R12). It records nothing: **Not now** closes, **Record this expense** opens a prefilled expense form that still has to be saved.
+- Domain: `StreakCalculator`, `RewardRules`, `AffordabilityCalculator`, `GamificationUseCase` (`ProgressRecorder` hook), `ObserveRewardsUseCase`, `CheckAffordabilityUseCase`. Data: `GamificationDao`, `RoomGamificationRepository`. No schema change (still version 1).
+- Tests: 263 JVM unit tests, 60 emulator tests.
+- Docs: DECISIONS D11; TEST_PLAN M5 manual checks (MT-14, MT-15); ARCHITECTURE §5 updated.
+
 ### M4 — Vision Board (2026-11-23)
 - Goals tab (Vision Board): photo tiles with title, "X of Y", progress bar with percentage and a "Completed 🌼" label; free balance and total set aside at the top; empty state with "Create a goal".
 - Create and edit goals: name (1–40), target amount, optional target date (today or later), optional photo from the system photo picker (no permission). The photo is copied into the app, downscaled to 1080 px and survives being deleted from the gallery; a missing file shows a placeholder.

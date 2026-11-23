@@ -125,6 +125,17 @@ All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R1
 9. **Editing a target date:** an existing date that is now in the past may be kept; a newly picked date must be today or later (R7.1).
 10. **Large text (≥150%):** the Vision Board shows one goal per row.
 
+## D11. M5 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M5)
+
+1. **Rewards are written after the money, in their own database transaction.** A transaction or allocation is saved first; then the activity day, coins and badges are saved together. If the reward step fails, the money record stays saved and nothing is shown to the user (ARCHITECTURE §5). This replaces the earlier idea of one shared transaction, which could have rolled back a financial write.
+2. **What counts for each reward:** adding or editing a transaction, setting money aside, taking it out and undoing qualify the day (R10.1). Creating or editing a goal, setting a weekly target and deleting a transaction don't. The first goal, a goal completed by lowering its target, and reaching the weekly target by changing it still earn their one-time rewards.
+3. **Streak milestones** are granted for every milestone the current run has reached, keyed by the run's start date (R10.9). After a break, a new run can earn the 20/50/150 coins again; each badge stays earned only once.
+4. **"Daily check-in"** is on Home and on Rewards (same card). After checking in, the button is replaced by "Checked in today ✓". Logging a transaction or setting money aside also marks the day, so the button disappears then too.
+5. **"Can I afford it?" without a budget:** R12 needs the monthly budget. If none was ever set, the result only compares with the free balance: "You haven't set a monthly budget yet. It fits in your free balance." (or the "more than your free balance" message). This is a fifth outcome, not in R12.
+6. **Order of the R12 outcomes:** "more than your free balance" is checked first, so a price above both the plan and the free balance gets that message. If already over budget, "over your monthly plan by X" includes what was already over.
+7. **"Record this expense"** closes the check and opens the add-expense form with the price and the product name (as description) filled in. No category is chosen and nothing is saved until the user taps **Save expense**.
+8. **No change to the database schema** (still version 1): the three gamification tables were already created in M1.
+
 ## Open questions for the owner
 
 All questions are settled: Q1, Q5, Q6 and Q10 were answered by the owner; the others use their default, accepted with the M0 approval on 2026-11-23.
