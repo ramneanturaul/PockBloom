@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.pockbloom.app.data.local.dao.CategoryDao
 import com.pockbloom.app.data.local.dao.GoalAllocationDao
+import com.pockbloom.app.data.local.dao.GoalDao
 import com.pockbloom.app.data.local.dao.MonthlyBudgetDao
 import com.pockbloom.app.data.local.dao.TransactionDao
 import com.pockbloom.app.data.local.dao.WeeklySavingsTargetDao
@@ -45,6 +46,7 @@ abstract class PockBloomDatabase : RoomDatabase() {
     abstract fun categoryDao(): CategoryDao
     abstract fun transactionDao(): TransactionDao
     abstract fun monthlyBudgetDao(): MonthlyBudgetDao
+    abstract fun goalDao(): GoalDao
     abstract fun goalAllocationDao(): GoalAllocationDao
     abstract fun weeklySavingsTargetDao(): WeeklySavingsTargetDao
 

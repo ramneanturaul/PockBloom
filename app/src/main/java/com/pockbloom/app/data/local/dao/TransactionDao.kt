@@ -34,4 +34,13 @@ interface TransactionDao {
 
     @Query("SELECT COUNT(*) FROM transactions")
     suspend fun count(): Int
+
+    /** T = I_all − E_all for one currency (R6.3), read inside the allocation transaction (R7.3). */
+    @Query(
+        """
+        SELECT COALESCE(SUM(CASE type WHEN 'INCOME' THEN amountMinor ELSE -amountMinor END), 0)
+        FROM transactions WHERE currencyCode = :currencyCode
+        """,
+    )
+    suspend fun trackedBalance(currencyCode: String): Long
 }

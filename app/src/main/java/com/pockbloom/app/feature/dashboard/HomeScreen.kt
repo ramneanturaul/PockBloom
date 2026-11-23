@@ -9,7 +9,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -49,6 +52,8 @@ import com.pockbloom.app.domain.calculation.MonthSummary
 import com.pockbloom.app.domain.money.Money
 import com.pockbloom.app.domain.money.SupportedCurrency
 import com.pockbloom.app.domain.usecase.Dashboard
+import com.pockbloom.app.feature.goals.GoalImage
+import com.pockbloom.app.feature.goals.goalProgressText
 import com.pockbloom.app.feature.transactions.TransactionRow
 
 /** Dashboard (FINANCIAL_RULES R6). Every number comes from [MonthSummary], derived from persisted records. */
@@ -58,6 +63,9 @@ fun HomeScreen(
     onAddIncome: () -> Unit,
     onOpenTransaction: (String) -> Unit,
     onSeeAll: () -> Unit,
+    onOpenGoal: (String) -> Unit,
+    onCreateGoal: () -> Unit,
+    onSeeGoals: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val container = appContainer()
@@ -87,7 +95,7 @@ fun HomeScreen(
         when (val s = state) {
             HomeUiState.Loading -> LoadingState(Modifier.height(240.dp))
             HomeUiState.Error -> ErrorState(stringResource(R.string.state_error_message), onRetry = viewModel::retry)
-            is HomeUiState.Content -> DashboardContent(s.dashboard, onSetBudget, onAddIncome, onOpenTransaction, onSeeAll)
+            is HomeUiState.Content -> DashboardContent(s.dashboard, onSetBudget, onAddIncome, onOpenTransaction, onSeeAll, onOpenGoal, onCreateGoal, onSeeGoals)
         }
     }
 }
@@ -99,6 +107,9 @@ private fun DashboardContent(
     onAddIncome: () -> Unit,
     onOpenTransaction: (String) -> Unit,
     onSeeAll: () -> Unit,
+    onOpenGoal: (String) -> Unit,
+    onCreateGoal: () -> Unit,
+    onSeeGoals: () -> Unit,
 ) {
     val summary = dashboard.summary
     val currency = dashboard.currency
@@ -121,11 +132,18 @@ private fun DashboardContent(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Text(
+            stringResource(R.string.home_free_balance, money(summary.freeBalance, currency)),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.testTag("free_balance"),
+        )
         if (summary.isFreeBalanceNegative) {
             Spacer(Modifier.height(PockSpacing.sm))
             IconLine(Icons.Outlined.Info, stringResource(R.string.home_negative_balance_hint), tag = "negative_balance_hint")
         }
     }
+
+    GoalsCard(dashboard, onOpenGoal, onCreateGoal, onSeeGoals)
 
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Text(
@@ -213,6 +231,55 @@ private fun BudgetCard(summary: MonthSummary, currency: SupportedCurrency, onAdd
                 iconDescription = stringResource(R.string.home_status_icon_ok),
             )
             Text(stringResource(R.string.home_on_track), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** Savings progress and the highlighted goal (MASTER_PROMPT dashboard, R7.7). */
+@Composable
+private fun GoalsCard(dashboard: Dashboard, onOpenGoal: (String) -> Unit, onCreateGoal: () -> Unit, onSeeGoals: () -> Unit) {
+    PockCard(Modifier.fillMaxWidth().testTag("home_goals_card"), containerColor = PockColors.MintSoft) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                stringResource(R.string.home_goals_title),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f).semantics { heading() },
+            )
+            if (dashboard.goals.isNotEmpty()) {
+                TextButton(onClick = onSeeGoals, modifier = Modifier.testTag("see_all_goals")) { Text(stringResource(R.string.action_see_all)) }
+            }
+        }
+        Text(
+            stringResource(R.string.home_goals_saved, money(dashboard.totalSaved, dashboard.currency)),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.testTag("home_total_saved"),
+        )
+        val goal = dashboard.highlightedGoal
+        if (goal == null) {
+            Text(stringResource(R.string.home_goals_empty), style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(PockSpacing.sm))
+            PockSaveButton(
+                text = stringResource(R.string.action_create_goal),
+                onClick = onCreateGoal,
+                modifier = Modifier.fillMaxWidth().testTag("home_create_goal"),
+            )
+        } else {
+            Spacer(Modifier.height(PockSpacing.sm))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(PockSpacing.md),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(MaterialTheme.shapes.medium)
+                    .clickable { onOpenGoal(goal.goal.id) }
+                    .testTag("home_goal_${goal.goal.id}"),
+            ) {
+                GoalImage(goal.goal.imagePath, goal.goal.title, goal.percent, height = 64.dp, modifier = Modifier.width(64.dp), maxSidePx = 256)
+                Column(Modifier.weight(1f)) {
+                    Text(goal.goal.title, style = MaterialTheme.typography.titleSmall)
+                    PockProgressBar(percent = goal.percent, label = stringResource(R.string.goal_progress_label), valueText = goalProgressText(goal))
+                }
+            }
         }
     }
 }

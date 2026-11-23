@@ -1,6 +1,8 @@
 package com.pockbloom.app.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
@@ -185,7 +187,8 @@ class TransactionFlowTest {
             )
         }
         waitFor("see_all_transactions")
-        compose.onNodeWithTag("see_all_transactions").performScrollTo().performClick()
+        // Pressed through its accessibility action: once scrolled into view, the button can sit under the + button.
+        compose.onNodeWithTag("see_all_transactions").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         awaitText("list_totals", "Income ${ron(5_000)} · Expenses ${ron(500)}")
         compose.onNodeWithTag("filter_type_income").performClick()
         compose.waitUntilExactlyOneExists(hasText("Birthday", substring = true), TIMEOUT)

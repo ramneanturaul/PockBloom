@@ -1,6 +1,8 @@
 package com.pockbloom.app.domain.usecase
 
 import com.pockbloom.app.domain.calculation.BudgetCalculator
+import com.pockbloom.app.domain.calculation.GoalCalculator
+import com.pockbloom.app.domain.calculation.GoalProgress
 import com.pockbloom.app.domain.calculation.MonthSummary
 import com.pockbloom.app.domain.model.SystemCategories
 import com.pockbloom.app.domain.model.TransactionWithCategory
@@ -8,6 +10,7 @@ import com.pockbloom.app.domain.money.SupportedCurrency
 import com.pockbloom.app.domain.repository.BudgetRepository
 import com.pockbloom.app.domain.repository.CategoryRepository
 import com.pockbloom.app.domain.repository.GoalLedgerRepository
+import com.pockbloom.app.domain.repository.GoalRepository
 import com.pockbloom.app.domain.repository.TransactionRepository
 import com.pockbloom.app.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -22,7 +25,15 @@ data class Dashboard(
     val summary: MonthSummary,
     val recent: List<TransactionWithCategory>,
     val hasAnyTransaction: Boolean,
-)
+    /** Vision Board order: active goals first (R7). */
+    val goals: List<GoalProgress> = emptyList(),
+) {
+    /** A_all = T − F: everything set aside for goals in the active currency. */
+    val totalSaved get() = summary.trackedBalance - summary.freeBalance
+
+    /** The goal the dashboard highlights: the first active one, else the first completed one. */
+    val highlightedGoal: GoalProgress? get() = goals.firstOrNull()
+}
 
 /** Everything the dashboard shows, recalculated from persisted records on every change (core invariant). */
 class ObserveDashboardUseCase(
@@ -30,6 +41,7 @@ class ObserveDashboardUseCase(
     private val categories: CategoryRepository,
     private val budgets: BudgetRepository,
     private val goalLedger: GoalLedgerRepository,
+    private val goals: GoalRepository,
     private val settings: UserSettingsRepository,
     private val clock: Clock,
 ) {
@@ -42,7 +54,8 @@ class ObserveDashboardUseCase(
                 categories.observeAll(),
                 budgets.observeAll(),
                 goalLedger.observeNetSetAside(currency.code),
-            ) { allTransactions, allCategories, allBudgets, setAside ->
+                combine(goals.observeAll(), goalLedger.observeAllocations()) { g, rows -> GoalCalculator.board(g, rows) },
+            ) { allTransactions, allCategories, allBudgets, setAside, board ->
                 val byId = allCategories.associateBy { it.id }
                 Dashboard(
                     currency = currency,
@@ -57,6 +70,7 @@ class ObserveDashboardUseCase(
                     ),
                     recent = allTransactions.take(recentCount).map { TransactionWithCategory(it, byId[it.categoryId]) },
                     hasAnyTransaction = allTransactions.isNotEmpty(),
+                    goals = board,
                 )
             }
         }

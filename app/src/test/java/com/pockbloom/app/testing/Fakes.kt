@@ -1,7 +1,12 @@
 package com.pockbloom.app.testing
 
 import com.pockbloom.app.domain.model.AllocationKind
+import com.pockbloom.app.domain.calculation.BudgetCalculator
+import com.pockbloom.app.domain.calculation.LedgerDecision
+import com.pockbloom.app.domain.calculation.LedgerError
+import com.pockbloom.app.domain.calculation.LedgerState
 import com.pockbloom.app.domain.model.Category
+import com.pockbloom.app.domain.model.Goal
 import com.pockbloom.app.domain.model.GoalAllocation
 import com.pockbloom.app.domain.model.MonthlyBudget
 import com.pockbloom.app.domain.model.Transaction
@@ -12,7 +17,9 @@ import com.pockbloom.app.domain.money.Money
 import com.pockbloom.app.domain.repository.BudgetRepository
 import com.pockbloom.app.domain.repository.CategoryRemoval
 import com.pockbloom.app.domain.repository.CategoryRepository
+import com.pockbloom.app.domain.repository.GoalImageStore
 import com.pockbloom.app.domain.repository.GoalLedgerRepository
+import com.pockbloom.app.domain.repository.GoalRepository
 import com.pockbloom.app.domain.repository.TransactionRepository
 import com.pockbloom.app.domain.repository.UserSettingsRepository
 import com.pockbloom.app.domain.repository.WeeklyTargetRepository
@@ -20,6 +27,9 @@ import com.pockbloom.app.domain.validation.CategoryRemovalDecision
 import com.pockbloom.app.domain.validation.CategoryRemovalPolicy
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import java.time.Clock
@@ -98,13 +108,83 @@ class FakeBudgetRepository(initial: List<MonthlyBudget> = emptyList()) : BudgetR
         items.update { list -> list.filterNot { it.yearMonth == budget.yearMonth } + budget }
 }
 
+/**
+ * [net] is an extra amount for tests that only need A_all; real rows go into [allocations] and are
+ * added on top, so A_all always matches the ledger.
+ */
 class FakeGoalLedgerRepository(
     var net: MutableStateFlow<Money> = MutableStateFlow(Money.ZERO),
     val allocations: MutableStateFlow<List<GoalAllocation>> = MutableStateFlow(emptyList()),
 ) : GoalLedgerRepository {
-    override fun observeNetSetAside(currencyCode: String): Flow<Money> = net
+    override fun observeNetSetAside(currencyCode: String): Flow<Money> = combine(net, allocations) { n, rows ->
+        rows.filter { it.currencyCode == currencyCode }.fold(n) { acc, r -> acc + r.signedAmount }
+    }
     override fun observeAllocations(): Flow<List<GoalAllocation>> = allocations
 }
+
+/** In-memory goals sharing the ledger and transactions of the other fakes. Ledger writes are serialized like Room's. */
+class FakeGoalRepository(
+    private val ledger: FakeGoalLedgerRepository,
+    private val transactions: FakeTransactionRepository,
+    initial: List<Goal> = emptyList(),
+) : GoalRepository {
+    val items = MutableStateFlow(initial)
+    private val lock = Mutex()
+
+    override fun observeAll(): Flow<List<Goal>> = items.map { list -> list.sortedWith(compareBy<Goal> { it.sortOrder }.thenBy { it.createdAt }) }
+    override fun observeById(id: String): Flow<Goal?> = items.map { list -> list.firstOrNull { it.id == id } }
+    override suspend fun getById(id: String): Goal? = items.value.firstOrNull { it.id == id }
+    override suspend fun insert(goal: Goal) = items.update { it + goal }
+    override suspend fun update(goal: Goal) = items.update { list -> list.map { if (it.id == goal.id) goal else it } }
+    override suspend fun nextSortOrder(): Int = (items.value.maxOfOrNull { it.sortOrder } ?: -1) + 1
+    override suspend fun delete(id: String): Boolean {
+        val existed = items.value.any { it.id == id }
+        items.update { list -> list.filterNot { it.id == id } }
+        ledger.allocations.update { rows -> rows.filterNot { it.goalId == id } } // ON DELETE CASCADE
+        return existed
+    }
+
+    override suspend fun appendToLedger(
+        goalId: String,
+        activeCurrency: String,
+        decide: (LedgerState) -> LedgerDecision,
+    ): LedgerDecision = lock.withLock {
+        val goal = getById(goalId) ?: return LedgerDecision.Reject(LedgerError.GOAL_NOT_FOUND)
+        val rows = ledger.allocations.value
+        val state = LedgerState(
+            goal = goal,
+            goalEntries = rows.filter { it.goalId == goalId },
+            trackedBalance = BudgetCalculator.trackedBalance(transactions.items.value, activeCurrency),
+            netSetAside = rows.filter { it.currencyCode == activeCurrency }.fold(Money.ZERO) { acc, r -> acc + r.signedAmount },
+            activeCurrency = activeCurrency,
+        )
+        val decision = decide(state)
+        if (decision is LedgerDecision.Accept) {
+            ledger.allocations.update { it + decision.entry }
+            decision.completedAt?.let { at -> items.update { list -> list.map { if (it.id == goalId && it.firstCompletedAt == null) it.copy(firstCompletedAt = at) else it } } }
+        }
+        decision
+    }
+}
+
+class FakeGoalImageStore : GoalImageStore {
+    val deleted = mutableListOf<String>()
+    var nextImport: String? = "goal_images/new.jpg"
+    override suspend fun import(sourceUri: String): String? = nextImport
+    override fun delete(path: String) {
+        deleted += path
+    }
+}
+
+fun goal(
+    id: String,
+    targetMinor: Long,
+    title: String = "Goal $id",
+    currency: String = "RON",
+    imagePath: String? = null,
+    sortOrder: Int = 0,
+    firstCompletedAt: Long? = null,
+) = Goal(id, title, Money(targetMinor), currency, imagePath, null, firstCompletedAt, sortOrder, 0, 0)
 
 fun allocation(
     id: String,

@@ -113,6 +113,26 @@ Each item will be expanded in M2–M6 with the format below. Example:
 
 > **MT-21 (M3) Largest font** — with the largest font size, the Calendar shows one-letter weekday names, every day number fits its circle and markers stay visible.
 
+### M4 manual checks (written 2026-11-23)
+
+> **MT-10 Create a goal with a photo**
+> **Start:** a few photos in the phone's gallery; income of 350 RON logged (MT-04). **Do:** tap **Goals** → **New goal** → name `Headphones`, amount `200` → **Choose a photo** → pick a photo (tap **Done** if your phone shows it) → **Save goal**.
+> **Expect:** no permission question; the goal opens with your photo, "0.00 RON of 200.00 RON", 0% and "200.00 RON to go". Back on Goals the tile shows the photo, slightly faded. Also try **Save goal** with no name: "Give your goal a name."
+> **Failure looks like:** a permission request, the app closes, the photo is missing or another photo appears.
+
+> **MT-11 Photo deleted from the gallery** — after MT-10, delete that photo in the Photos/Gallery app, then reopen PockBloom. **Expect:** the goal still shows the photo.
+
+> **MT-12 Add to goal, undo and take out**
+> **Start:** MT-10 done (income 350 RON, goal Headphones 200 RON, nothing saved).
+> 1. Open Headphones → **Add to goal** → type `250` → **Set aside**. **Expect:** "That's more than this goal still needs." and nothing saved.
+> 2. Change it to `100` → **Set aside**. **Expect:** "Your dream just got a little closer! 🌱". Tap **Done**: "100.00 RON of 200.00 RON", 50%, "100.00 RON to go". Goals shows "Free to set aside: 250.00 RON"; Home shows "Set aside for goals: 100.00 RON" and the tracked balance is still 350.00 RON.
+> 3. In **Savings history** tap **Undo** next to "+100.00 RON" → **Undo**. **Expect:** saved goes back to 0.00 RON; the history keeps "+100.00 RON … Undone" and adds "−100.00 RON · Undo of an earlier amount".
+> 4. **Add to goal** `100` again, then **Take out** → `120` → **Take out**. **Expect:** "That's more than is saved in this goal." Change it to `20`: "Done! 20.00 RON went back to your free balance."; the goal shows 80.00 RON, Goals shows free 270.00 RON.
+> 5. Open **Calendar**: today shows 🌱 "Saved", and the weekly card counts the money set aside today.
+> **Failure looks like:** free balance + all goals not equal to the tracked balance on Home, money set aside beyond the free balance, or an entry disappearing from the history.
+
+> **MT-13 Goal completion** — add exactly what is still needed. **Expect:** after **Done**, a mint card "You did it! Your goal is officially blooming! 🎉" with a gently growing 🌼; **Yay!** closes it; the goal shows "Completed 🌼" and **Add to goal** is greyed out. Repeat with Android Settings → Accessibility → **Remove animations** on: the card appears without motion. Then delete the goal (bin icon): the dialog says how much goes back to your free balance, and Goals shows it there.
+
 Planned items: MT-01 install & open, MT-02 onboarding, MT-03 add expense, MT-04 add income, MT-05 edit/delete, MT-06 categories, MT-07 over budget message, MT-08 calendar & day details, MT-09 weekly target, MT-10 create goal with photo, MT-11 photo deleted from gallery afterwards, MT-12 allocate/withdraw, MT-13 goal completion animation (and with "Remove animations" on), MT-14 streak & check-in, MT-15 Can I afford it, MT-16 currency change, MT-17 export, MT-18 delete all data, MT-19 demo mode, MT-20 rotation, MT-21 largest font size, MT-22 small screen, MT-23 TalkBack reads statuses, MT-24 restart keeps data.
 
 ## 6. Error-handling coverage (from MASTER_PROMPT §11.E)

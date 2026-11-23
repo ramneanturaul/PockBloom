@@ -71,7 +71,7 @@ class CalendarFlowTest {
         waitFor("category_chip_${categoryId("Food")}")
         compose.onNodeWithTag("category_chip_${categoryId("Food")}").performClick()
         compose.onNodeWithTag("save_transaction").performScrollTo().performClick()
-        compose.onNodeWithTag(TestTags.screen("home")).assertIsDisplayed()
+        waitFor(TestTags.screen("home")) // saving runs on a background thread, then the form closes
 
         openCalendar()
         compose.onNodeWithTag(CalendarTags.day(today)).performClick()

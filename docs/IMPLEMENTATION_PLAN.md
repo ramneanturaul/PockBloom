@@ -10,7 +10,7 @@ Each milestone ends with: build, lint and tests run for real; docs updated; a re
 | M1 Android foundation | **Approved by owner** (2026-11-23) | 2026-11-23 |
 | M2 Transactions & budget | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
 | M3 Calendar & weekly planning | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
-| M4 Vision Board | Not started | |
+| M4 Vision Board | **Done locally, awaiting approval** | 2026-11-23 |
 | M5 Gamification & "Can I afford it?" | Not started | |
 | M6 Onboarding, settings, stabilization | Not started | |
 
@@ -63,11 +63,13 @@ Acceptance: statuses match R9 for prepared data; month/year transitions (Dec→J
 
 **Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 161 unit tests (52 new for R8/R9, the calendar use case and month navigation), 34 emulator tests (U6 and the weekly target flow included), manual screenshots at normal and 200% font size. Weekly actual savings stay at 0 until goals and allocations arrive in M4; the rule itself is tested with sample ledger data. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D9. Details: TEST_REPORT.md.
 
-## M4 — Vision Board
+## M4 — Vision Board ✅ (awaiting approval)
 
 Tasks: goal CRUD; photo picker + GoalImageStore (copy, downscale, missing-file placeholder); allocate / withdraw / reverse with transactional validation (R7); savings history; progress + "brighter image" effect + completion animation (respects reduced motion); free balance on dashboard; weekly actual savings now fed by allocations.
 
 Acceptance: conservation test `F + Σ saved = T` passes across random sequences of operations; over-allocation and negative-balance attempts rejected; goal deletion returns money; UI test "create goal → allocate → progress shows" passes.
+
+**Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 210 unit tests (incl. conservation over 500 random operations), 50 emulator tests (incl. conservation on the real database, two simultaneous allocations, U7, U8), and a manual run on the emulator with a photo chosen in the system picker and then deleted from the gallery. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D10. Details: TEST_REPORT.md.
 
 ## M5 — Gamification and "Can I afford it?"
 

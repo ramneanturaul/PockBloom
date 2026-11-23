@@ -2,7 +2,11 @@ package com.pockbloom.app.data.repository
 
 import androidx.room.withTransaction
 import com.pockbloom.app.data.local.PockBloomDatabase
+import com.pockbloom.app.domain.calculation.LedgerDecision
+import com.pockbloom.app.domain.calculation.LedgerError
+import com.pockbloom.app.domain.calculation.LedgerState
 import com.pockbloom.app.domain.model.Category
+import com.pockbloom.app.domain.model.Goal
 import com.pockbloom.app.domain.model.GoalAllocation
 import com.pockbloom.app.domain.model.MonthlyBudget
 import com.pockbloom.app.domain.model.Transaction
@@ -12,6 +16,7 @@ import com.pockbloom.app.domain.repository.BudgetRepository
 import com.pockbloom.app.domain.repository.CategoryRemoval
 import com.pockbloom.app.domain.repository.CategoryRepository
 import com.pockbloom.app.domain.repository.GoalLedgerRepository
+import com.pockbloom.app.domain.repository.GoalRepository
 import com.pockbloom.app.domain.repository.TransactionRepository
 import com.pockbloom.app.domain.repository.WeeklyTargetRepository
 import com.pockbloom.app.domain.validation.CategoryRemovalDecision
@@ -86,4 +91,44 @@ class RoomWeeklyTargetRepository(db: PockBloomDatabase) : WeeklyTargetRepository
 
     override fun observeAll(): Flow<List<WeeklySavingsTarget>> = dao.observeAll().map { list -> list.map { it.toDomain() } }
     override suspend fun setTarget(target: WeeklySavingsTarget) = dao.upsert(target.toEntity())
+}
+
+class RoomGoalRepository(private val db: PockBloomDatabase) : GoalRepository {
+    private val dao = db.goalDao()
+    private val ledger = db.goalAllocationDao()
+
+    override fun observeAll(): Flow<List<Goal>> = dao.observeAll().map { list -> list.map { it.toDomain() } }
+    override fun observeById(id: String): Flow<Goal?> = dao.observeById(id).map { it?.toDomain() }
+    override suspend fun getById(id: String): Goal? = dao.getById(id)?.toDomain()
+    override suspend fun insert(goal: Goal) = dao.insert(goal.toEntity())
+    override suspend fun update(goal: Goal) {
+        dao.update(goal.toEntity())
+    }
+    override suspend fun nextSortOrder(): Int = dao.maxSortOrder() + 1
+    override suspend fun delete(id: String): Boolean = dao.deleteById(id) > 0
+
+    /**
+     * Read, decide and write in one SQLite transaction (R7.3). Room runs `withTransaction` blocks one at a
+     * time, so a second tap sees the first tap's row and is checked against the reduced free balance.
+     */
+    override suspend fun appendToLedger(
+        goalId: String,
+        activeCurrency: String,
+        decide: (LedgerState) -> LedgerDecision,
+    ): LedgerDecision = db.withTransaction {
+        val goal = dao.getById(goalId)?.toDomain() ?: return@withTransaction LedgerDecision.Reject(LedgerError.GOAL_NOT_FOUND)
+        val state = LedgerState(
+            goal = goal,
+            goalEntries = ledger.getByGoal(goalId).map { it.toDomain() },
+            trackedBalance = Money(db.transactionDao().trackedBalance(activeCurrency)),
+            netSetAside = Money(ledger.netSetAside(activeCurrency)),
+            activeCurrency = activeCurrency,
+        )
+        val decision = decide(state)
+        if (decision is LedgerDecision.Accept) {
+            ledger.insert(decision.entry.toEntity())
+            decision.completedAt?.let { dao.markFirstCompleted(goalId, it) }
+        }
+        decision
+    }
 }

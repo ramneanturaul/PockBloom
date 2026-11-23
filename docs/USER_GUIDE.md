@@ -72,7 +72,7 @@ Tap **Calendar** in the bottom bar.
   - ✓ **On track**: you've spent up to 85% of the plan for that point of the month.
   - **!** **Near your limit**: between 85% and 100%.
   - ↑ **Over plan**: above the plan so far. You can still adjust!
-  - 🌱 **Saved**: you set money aside for a goal that day (from M4).
+  - 🌱 **Saved**: you set money aside for a goal that day.
   - • **Activity**: something was logged, but no monthly budget is set.
 - Days with nothing logged and days that haven't happened yet have no marker. "What the markers mean" at the bottom repeats this in the app.
 
@@ -81,11 +81,24 @@ Tap **Calendar** in the bottom bar.
 On the Calendar, the green card shows the savings target for the week (Monday to Sunday) of the day you selected.
 - Tap **Set a weekly target**, type an amount and tap **Save target**. It applies to this week and the next ones; past weeks keep the target they had.
 - **Edit target** changes it, **Remove target** turns it off from this week on.
-- Progress counts the money you set aside for your goals during that week. Setting money aside arrives with goals in M4, so until then progress stays at 0%.
+- Progress counts the money you set aside for your goals during that week (see Goals below).
 - A target is a plan, not money moving anywhere.
+
+## Goals (Vision Board)
+
+Tap **Goals** in the bottom bar.
+- **New goal**: type what you're saving for and the target amount. Optionally pick a target date and **Choose a photo** (Android's photo picker opens; PockBloom only sees the photo you pick). Tap **Save goal**.
+- The photo is copied into PockBloom, so it stays even if you delete it from your gallery. It looks a bit faded at first and gets more colorful as the goal fills up.
+- Tap a goal to open it:
+  - **Add to goal**: set money aside. You can set aside up to your **free balance** (money you've logged that isn't set aside yet) and up to what the goal still needs.
+  - **Take out**: put money back into your free balance, up to what is saved in the goal.
+  - **Undo** next to an entry in the savings history puts that amount back. Both entries stay in the history.
+  - The pencil edits the goal; the bin deletes it. The money saved in it goes back to your free balance.
+- When a goal reaches its target you'll see "You did it! Your goal is officially blooming! 🎉". Want to buy it? Take the money out, then record the expense with **+**.
+- Setting money aside is a plan inside PockBloom. No real money moves anywhere.
+- Home shows your free balance, how much you've set aside in total and your first active goal.
 
 ## Coming in later updates
 
-- Goals with photos and setting money aside (M4)
 - Streaks, badges and "Can I afford it?" (M5)
 - Onboarding, nickname, currency, privacy, export, delete all data and demo mode (M6)

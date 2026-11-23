@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+### M4 — Vision Board (2026-11-23)
+- Goals tab (Vision Board): photo tiles with title, "X of Y", progress bar with percentage and a "Completed 🌼" label; free balance and total set aside at the top; empty state with "Create a goal".
+- Create and edit goals: name (1–40), target amount, optional target date (today or later), optional photo from the system photo picker (no permission). The photo is copied into the app, downscaled to 1080 px and survives being deleted from the gallery; a missing file shows a placeholder.
+- Goal details: large photo that gets more colorful as the goal fills up, progress, amount to go, target date, savings history (newest first) with notes and "Undo".
+- Add to goal / Take out with the limits shown up front and friendly inline refusals (R7.3, R7.4). Undo creates a linked withdrawal; nothing is ever edited or deleted (R7.5).
+- Every ledger write is checked and saved in one database transaction, so two quick taps can't both pass (R7.3). Money is conserved: free balance + all goals = tracked balance (R7.6).
+- Completion: recorded once, gentle celebration "You did it! Your goal is officially blooming! 🎉" (no motion when "Remove animations" is on). Lowering the target below the saved amount also completes it (R7.9).
+- Delete a goal with a confirmation that says how much goes back to the free balance (R7.10); its history and photo are removed.
+- Home: free balance line and a "Your goals" card with the total set aside and the first active goal.
+- The weekly savings target and the calendar's 🌱 "Saved" days now fill from real allocations (R8.2, R9).
+- Domain: `GoalCalculator`, `GoalLedgerRules`, `GoalValidator`, goal use cases. Data: `GoalDao`, `RoomGoalRepository.appendToLedger`, `FileGoalImageStore`. No schema change (still version 1).
+- Tests: 210 JVM unit tests, 50 emulator tests.
+- Docs: DECISIONS D10; TEST_PLAN M4 manual checks (MT-10 to MT-13).
+
 ### M3 — Calendar and weekly planning (2026-11-23)
 - Calendar tab: Monday-first month grid with previous/next month (January 2000 up to the current month) and a "Today" shortcut. Today is outlined, the selected day is filled.
 - Day status per R9: On track ✓ (mint), Near your limit ! (lilac), Over plan ↑ (coral), Saved 🌱, Activity dot when no budget is set. Every marker has an icon and a spoken label, and a legend explains them in words.

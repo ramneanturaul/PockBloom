@@ -56,6 +56,10 @@
     <string name="home_no_transactions_message">Tap the + button to log your first income or expense. It only takes a few seconds.</string>
     <string name="home_status_icon_over">Over budget</string>
     <string name="home_status_icon_ok">Within budget</string>
+    <string name="home_free_balance">Free balance (not set aside): %1$s</string>
+    <string name="home_goals_title">Your goals</string>
+    <string name="home_goals_saved">Set aside for goals: %1$s</string>
+    <string name="home_goals_empty">Create a goal to start saving for something you love.</string>
 
     <!-- Add / edit transaction (R4) -->
     <string name="add_transaction_title">Add transaction</string>
@@ -184,6 +188,89 @@
     <string name="action_save_target">Save target</string>
     <string name="action_remove_target">Remove target</string>
 
+    <!-- Vision Board and goals (FINANCIAL_RULES R7) -->
+    <string name="goals_subtitle">Your dreams are growing! 🌱</string>
+    <string name="goals_free_balance">Free to set aside: %1$s</string>
+    <string name="goals_total_saved">Set aside for goals: %1$s</string>
+    <string name="goals_planning_note">Setting money aside is a plan in PockBloom. No real money moves.</string>
+    <string name="goals_empty_title">No goals yet</string>
+    <string name="goals_empty_message">What are you dreaming of? Headphones, a trip, new sneakers… Add a goal and watch it bloom.</string>
+    <string name="action_new_goal">New goal</string>
+    <string name="action_create_goal">Create a goal</string>
+    <string name="goal_progress">%1$s of %2$s</string>
+    <string name="goal_progress_label">Saved</string>
+    <string name="goal_status_completed">Completed 🌼</string>
+    <string name="goal_status_icon_completed">Completed</string>
+    <string name="goal_image_description">Photo for %1$s</string>
+    <string name="goal_image_missing">The photo for %1$s is no longer available</string>
+    <string name="goal_image_none">No photo for %1$s</string>
+    <string name="goal_remaining">%1$s to go</string>
+    <string name="goal_target_date">Target date: %1$s</string>
+    <string name="goal_created">Created %1$s</string>
+    <string name="goal_not_found">This goal no longer exists.</string>
+    <string name="goal_read_only">This goal is in %1$s. Switch back to %1$s to add or take out money.</string>
+    <string name="goal_completed_note">Want to buy it? Take the money out first, then record the expense.</string>
+    <string name="goal_celebration_title">You did it! Your goal is officially blooming! 🎉</string>
+    <string name="goal_celebration_message">%1$s is fully saved. Be proud of yourself!</string>
+    <string name="action_yay">Yay!</string>
+
+    <string name="goal_new_title">New goal</string>
+    <string name="goal_edit_title">Edit goal</string>
+    <string name="field_goal_title">What are you saving for?</string>
+    <string name="field_goal_target">Target amount</string>
+    <string name="field_goal_date">Target date (optional)</string>
+    <string name="goal_no_date">No target date</string>
+    <string name="action_set_date">Pick a date</string>
+    <string name="action_remove_date">Remove date</string>
+    <string name="goal_photo_label">Photo (optional)</string>
+    <string name="goal_photo_note">The photo is copied into PockBloom and stays on this phone.</string>
+    <string name="goal_photo_loading">Adding your photo…</string>
+    <string name="goal_photo_failed">We couldn\'t use this photo. Please try another one.</string>
+    <string name="action_choose_photo">Choose a photo</string>
+    <string name="action_change_photo">Change photo</string>
+    <string name="action_remove_photo">Remove photo</string>
+    <string name="action_save_goal">Save goal</string>
+    <string name="error_goal_title_empty">Give your goal a name.</string>
+    <string name="error_goal_title_too_long">Please keep the name to 40 characters or fewer.</string>
+    <string name="error_goal_date_past">Please pick today or a later date.</string>
+
+    <string name="action_add_to_goal">Add to goal</string>
+    <string name="action_take_out">Take out</string>
+    <string name="goal_history_title">Savings history</string>
+    <string name="goal_history_empty">Nothing set aside yet. Tap “Add to goal” when you\'re ready.</string>
+    <string name="goal_history_allocate">Set aside</string>
+    <string name="goal_history_withdraw">Taken out</string>
+    <string name="goal_history_reversal">Undo of an earlier amount</string>
+    <string name="goal_history_reversed">Undone</string>
+    <string name="action_undo">Undo</string>
+    <string name="goal_undo_cd">Undo %1$s</string>
+    <string name="goal_undo_title">Undo this amount?</string>
+    <string name="goal_undo_message">%1$s will go back to your free balance. The history keeps both entries.</string>
+    <string name="goal_delete_title">Delete “%1$s”?</string>
+    <string name="goal_delete_message">%1$s will go back to your free balance. The goal\'s savings history will be deleted too.</string>
+    <string name="goal_delete_message_empty">The goal will be deleted. Nothing is saved in it yet.</string>
+
+    <string name="goal_money_free">Free to set aside: %1$s</string>
+    <string name="goal_money_remaining">Still needed for this goal: %1$s</string>
+    <string name="goal_money_saved">Saved in this goal: %1$s</string>
+    <string name="field_note">Note (optional)</string>
+    <string name="action_set_aside">Set aside</string>
+    <string name="goal_money_done_add">Your dream just got a little closer! 🌱</string>
+    <string name="goal_money_done_add_detail">%1$s set aside for %2$s.</string>
+    <string name="goal_money_done_take">Done! %1$s went back to your free balance.</string>
+    <string name="action_done">Done</string>
+    <string name="error_ledger_not_found">This goal no longer exists.</string>
+    <string name="error_ledger_currency">This goal uses another currency, so its money can\'t change right now.</string>
+    <string name="error_ledger_no_free">There\'s nothing free to set aside right now. Log the money you have (income) first.</string>
+    <string name="error_ledger_more_than_free">That\'s more than you have free to set aside.</string>
+    <string name="error_ledger_complete">This goal is already complete. 🌼</string>
+    <string name="error_ledger_more_than_remaining">That\'s more than this goal still needs.</string>
+    <string name="error_ledger_nothing_saved">Nothing is saved in this goal yet.</string>
+    <string name="error_ledger_more_than_saved">That\'s more than is saved in this goal.</string>
+    <string name="error_ledger_not_reversible">This entry can\'t be undone.</string>
+    <string name="error_ledger_already_reversed">This entry was already undone.</string>
+    <string name="error_ledger_reversal_too_big">This can\'t be undone because less is saved in the goal now.</string>
+
     <!-- Profile (temporary until M6) -->
     <string name="profile_title">Profile</string>
     <string name="profile_budget">Monthly budget</string>
@@ -195,7 +282,6 @@
 
     <!-- Placeholders for later milestones -->
     <string name="vision_board_title">Vision Board</string>
-    <string name="coming_soon_goals">Your goals with photos and progress are coming in M4.</string>
     <string name="coming_soon_rewards">Streaks, badges and rewards are coming in M5.</string>
     <string name="coming_soon_profile_more">Nickname, currency, privacy, data export and demo mode are coming in M6.</string>
 </resources>

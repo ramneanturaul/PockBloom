@@ -23,6 +23,9 @@ import com.pockbloom.app.core.common.TestTags
 import com.pockbloom.app.feature.calendar.CalendarScreen
 import com.pockbloom.app.feature.calendar.WeeklyTargetScreen
 import com.pockbloom.app.feature.dashboard.HomeScreen
+import com.pockbloom.app.feature.goals.GoalDetailsScreen
+import com.pockbloom.app.feature.goals.GoalEditorScreen
+import com.pockbloom.app.feature.goals.GoalMoneyScreen
 import com.pockbloom.app.feature.goals.GoalsScreen
 import com.pockbloom.app.feature.rewards.RewardsScreen
 import com.pockbloom.app.feature.settings.ProfileScreen
@@ -77,6 +80,9 @@ fun PockBloomApp() {
                         onAddIncome = { backStack.add(AddTransactionRoute(startAsIncome = true)) },
                         onOpenTransaction = { backStack.add(TransactionDetailsRoute(it)) },
                         onSeeAll = { backStack.add(TransactionListRoute) },
+                        onOpenGoal = { backStack.add(GoalDetailsRoute(it)) },
+                        onCreateGoal = { backStack.add(GoalEditorRoute()) },
+                        onSeeGoals = { backStack.navigateToTab(TopLevelDestination.GOALS) },
                     )
                 }
                 entry<CalendarRoute> {
@@ -85,7 +91,12 @@ fun PockBloomApp() {
                         onEditWeeklyTarget = { backStack.add(WeeklyTargetRoute) },
                     )
                 }
-                entry<GoalsRoute> { GoalsScreen() }
+                entry<GoalsRoute> {
+                    GoalsScreen(
+                        onCreateGoal = { backStack.add(GoalEditorRoute()) },
+                        onOpenGoal = { backStack.add(GoalDetailsRoute(it)) },
+                    )
+                }
                 entry<RewardsRoute> { RewardsScreen() }
                 entry<ProfileRoute> {
                     ProfileScreen(
@@ -106,6 +117,27 @@ fun PockBloomApp() {
                 entry<CategoriesRoute> { CategoriesScreen(onClose = back) }
                 entry<BudgetRoute> { BudgetScreen(onClose = back) }
                 entry<WeeklyTargetRoute> { WeeklyTargetScreen(onClose = back) }
+                entry<GoalEditorRoute> { key ->
+                    GoalEditorScreen(
+                        goalId = key.goalId,
+                        onSaved = { id ->
+                            backStack.removeLastOrNull()
+                            // A new goal opens its details; an edited one returns to them.
+                            if (key.goalId == null) backStack.add(GoalDetailsRoute(id))
+                        },
+                        onClose = back,
+                    )
+                }
+                entry<GoalDetailsRoute> { key ->
+                    GoalDetailsScreen(
+                        goalId = key.goalId,
+                        onAddMoney = { backStack.add(GoalMoneyRoute(key.goalId)) },
+                        onTakeOut = { backStack.add(GoalMoneyRoute(key.goalId, withdraw = true)) },
+                        onEdit = { backStack.add(GoalEditorRoute(key.goalId)) },
+                        onClose = back,
+                    )
+                }
+                entry<GoalMoneyRoute> { key -> GoalMoneyScreen(goalId = key.goalId, withdraw = key.withdraw, onClose = back) }
             },
         )
     }

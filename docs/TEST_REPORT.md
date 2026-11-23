@@ -213,3 +213,72 @@ The weekly card first showed "Weekly savings target" twice (card title and bar l
 | GitHub Actions for `m3-calendar` | NOT RUN | Branch not pushed yet (needs owner's OK) |
 | Real phone, TalkBack | NOT RUN | No device connected; TalkBack is planned for M6 (MT-23). Day labels are checked by UI tests through their content descriptions |
 | Saving into goals from the app | NOT RUN | Arrives in M4; the weekly progress and "Saved" status were checked only with sample ledger data |
+
+## M4 — 2026-11-23
+
+**Environment:** same as M3 (macOS arm64, Android Studio JDK 25.0.4, Gradle 9.9.2, AGP 9.5.2, Kotlin 2.4.21). Emulator `Medium_Phone_API_37.0` (Android 17), headless. Branch `m4-goals` (M3 was merged into `main` and pushed before starting).
+**Final run:** `./gradlew clean assembleDebug testDebugUnitTest lintDebug connectedDebugAndroidTest` and `./scripts/check-permissions.sh`, finished 19:33 EET. Before that, the instrumented suite ran twice in a row with 50/50 both times.
+
+### Build, lint and static checks
+
+| Test | Result | Status |
+| --- | --- | --- |
+| `assembleDebug` | `app-debug.apk` produced (≈23 MB) | PASS |
+| `lintDebug` | 0 errors; 1 warning `OldTargetApi` (intentional, D4) | PASS |
+| `check-permissions.sh` | No Android permissions (the photo picker needs none) | PASS |
+| Room schema | Unchanged (version 1); no migration needed | PASS |
+
+### JVM unit tests: 210 run, 210 passed, 0 failed
+
+| Suite | Tests | Covers | Status |
+| --- | --- | --- | --- |
+| `GoalLedgerRulesTest` | 19 | R7.3 worked example (F 250, saved 100 of 200); exactly F and exactly the remaining target accepted, one bani more refused; F = 0 and F < 0; other goals reduce F; completed goal; R11.6 other currency; note trimming; R7.4 limits and withdrawal with negative F; R7.5 linked reversal, only once, not for withdrawals, not beyond saved; R7.8 first completion only; R7.9 | PASS |
+| `GoalCalculatorTest` | 5 | R7.2 saved per goal; R7.7 floor and cap ("720 of 1,200 · 60%"); R7.8 completed / active again; board order; history order and undo availability | PASS |
+| `GoalValidatorTest` | 5 | R7.1 title 1–40, amount rules, date today or later, an existing past date kept when editing | PASS |
+| `GoalUseCasesTest` | 14 | Create/edit (currency, order, photo replaced → old file deleted); R7.9; allocation changes F and saved but never T, income, expenses or remaining budget (R7.6); refusals store nothing; take out; undo keeps the original row; completion recorded once; R7.10 delete returns money and removes history and photo; R11.6 read-only; weekly target and 🌱 day fed by allocations; dashboard highlighted goal; **R7.6 conservation: F + Σ saved = T and saved ≥ 0 after each of 500 random operations** (fixed seed) | PASS |
+| `GoalViewModelsTest` | 6 | Celebration once on completion, not when opening an already completed goal; undo/delete from details; unsaved photo copies deleted when the editor closes, saved one kept, unreadable photo message; money screen refusal and single write after success | PASS |
+| M1–M3 suites | 161 | unchanged (dashboard test now also wires goals) | PASS |
+
+### Instrumented tests on emulator: 50 run, 50 passed, 0 failed
+
+| Suite | Tests | Covers | Status |
+| --- | --- | --- | --- |
+| `GoalRepositoryTest` (in-memory Room) | 7 | Goal stored and edited; allocation checked and inserted in one transaction; **two simultaneous allocations of 60 with F = 100: exactly one succeeds**, F never below 0; first completion recorded once; reversal linked and the unique index refuses a second one; CASCADE deletes the history; **conservation on the real database over 150 random operations** | PASS |
+| `GoalImageStoreTest` | 4 | 3000×2000 photo stored as 1080×720 JPEG; still loads after the original file is deleted (MT-11); small photos not enlarged; deleted/missing file → placeholder; unreadable files refused; stored paths can't point outside the image folder | PASS |
+| `GoalFlowTest` (real app) | 5 | **U7** create a goal from the empty board, name required; **U8** add to goal: refusal above what the goal needs, success message, progress "100.00 of 200.00, 50%", board and Home totals; completion celebration, button disabled, undo makes it active again; delete returns 120.00 to the free balance; take out limited to the saved amount | PASS |
+| M1–M3 suites | 34 | see below | PASS |
+
+**Failures found and fixed during M4:**
+1. The conservation test at first reported only 15 accepted operations: goals were created and deleted equally often, so there was often no goal to use. Money was conserved at every step; the test was changed to create goals more often than it deletes them (now well over 50 accepted writes).
+2. The first emulator run failed 10 new tests because they looked up categories "without a system key", but the default categories have keys. Fixed by looking them up by name.
+3. Goal UI tests didn't find the error text because it sits inside the amount field; they now search the unmerged UI tree.
+4. M2 `transactionListFiltersByType` failed: the new goals card pushes **See all** down so that, scrolled into view, it sits under the round **+** button and the test tap hit **+**. A user can scroll further, so the test now presses the button through its accessibility action.
+5. M3 `u6` failed once because it checked for Home right after tapping save; it now waits for Home to appear.
+
+### Manual checks on emulator (performed by the agent, via screenshots)
+
+Sample data (budget 500, income 1,000, a 12.50 expense, three goals with money set aside, weekly target 70) was loaded with a temporary script that was deleted afterwards.
+
+| Check | Result | Status |
+| --- | --- | --- |
+| Home | Available 117.50 = free balance (987.50 tracked − 870.00 set aside); "About 14.68 RON per day"; "Your goals" card with total and Trip to Paris 60% | PASS |
+| Vision Board | Tiles with placeholders, "720.00 RON of 1,200.00 RON", 60%, "Completed 🌼" with icon | PASS |
+| MT-10 photo picker | Android's picker opened with no permission request ("PockBloom will only have access to the photos you select"); after **Done** the photo was copied (97 KB JPEG in app storage) and previewed; saved on the goal | PASS |
+| MT-11 photo deleted from the gallery | Original deleted and the app restarted: the goal still shows the photo | PASS |
+| Add to goal | Empty amount → "Please enter an amount."; 60 → "Your dream just got a little closer! 🌱 · 60.00 RON set aside for New sneakers." | PASS |
+| MT-13 completion | Celebration card shown once after **Done** | PASS (after fix: "Yay!" was faint lilac on mint, now Deep Plum) |
+| Font size 200% | Vision Board switches to one goal per row; all text readable | PASS |
+
+The top **+** on the Vision Board looked the same as the round "add transaction" **+**; it is now a labelled "+ New goal" button.
+
+### Not run
+
+| Test | Status | Reason |
+| --- | --- | --- |
+| GitHub Actions for `m4-goals` | NOT RUN | Branch not pushed yet (needs owner's OK) |
+| Real phone, TalkBack | NOT RUN | No device connected; TalkBack is planned for M6 (MT-23) |
+| "Remove animations" on | NOT RUN | The setting is read (as in M1) but the celebration wasn't checked with it turned on |
+| Android 8.0–8.1 photo rotation | NOT RUN | No such emulator; see D10.5 |
+| Picking a photo inside an automated UI test | NOT RUN | The system picker is outside the app; covered by the manual MT-10 and by `GoalImageStoreTest` |
+
+**Known issue (not new in M4):** text buttons such as "See all", "Undo" and "Remove photo" use Bloom Lilac on a light background, which is below the recommended contrast for small text. Planned for the M6 accessibility pass.

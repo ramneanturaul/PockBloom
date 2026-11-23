@@ -1,6 +1,9 @@
 package com.pockbloom.app.domain.repository
 
+import com.pockbloom.app.domain.calculation.LedgerDecision
+import com.pockbloom.app.domain.calculation.LedgerState
 import com.pockbloom.app.domain.model.Category
+import com.pockbloom.app.domain.model.Goal
 import com.pockbloom.app.domain.model.GoalAllocation
 import com.pockbloom.app.domain.model.MonthlyBudget
 import com.pockbloom.app.domain.model.Transaction
@@ -53,7 +56,31 @@ interface WeeklyTargetRepository {
     suspend fun setTarget(target: WeeklySavingsTarget)
 }
 
-/** The goal ledger, read-only until goals arrive in M4. */
+/** Goals and every write to the goal ledger (FINANCIAL_RULES R7). */
+interface GoalRepository {
+    fun observeAll(): Flow<List<Goal>>
+    fun observeById(id: String): Flow<Goal?>
+    suspend fun getById(id: String): Goal?
+    suspend fun insert(goal: Goal)
+    suspend fun update(goal: Goal)
+    suspend fun nextSortOrder(): Int
+
+    /** R7.10: deletes the goal and, through the foreign key, its whole history. @return false if it was gone. */
+    suspend fun delete(id: String): Boolean
+
+    /**
+     * R7.3: reads the ledger state of [goalId] in [activeCurrency], lets [decide] apply the rules and
+     * inserts the accepted row (and `firstCompletedAt`, R7.8), all inside **one database transaction**,
+     * so two quick taps can't both pass the limit check.
+     */
+    suspend fun appendToLedger(
+        goalId: String,
+        activeCurrency: String,
+        decide: (LedgerState) -> LedgerDecision,
+    ): LedgerDecision
+}
+
+/** Reading the goal ledger. Writes go through [GoalRepository.appendToLedger]. */
 interface GoalLedgerRepository {
     /** Net amount set aside into goals (allocations − withdrawals), A_all in R6. */
     fun observeNetSetAside(currencyCode: String): Flow<Money>
@@ -67,4 +94,16 @@ interface UserSettingsRepository {
 
     /** R4.4: remember the last used category per type. */
     suspend fun setLastCategory(type: TransactionType, categoryId: Long)
+}
+
+/** Goal photos in app-private storage (DATA_MODEL "Files", DECISIONS D5.7). */
+interface GoalImageStore {
+    /**
+     * Copies the picked image (a content URI as text) into app files, downscaled and re-encoded.
+     * @return the relative path to store on the goal, or null if the image couldn't be read.
+     */
+    suspend fun import(sourceUri: String): String?
+
+    /** Deletes a stored image; missing files are ignored. */
+    fun delete(path: String)
 }

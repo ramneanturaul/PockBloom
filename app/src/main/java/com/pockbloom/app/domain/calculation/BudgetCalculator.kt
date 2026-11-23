@@ -53,6 +53,14 @@ data class MonthSummary(
 
 object BudgetCalculator {
 
+    /** R6.3: T = I_all − E_all, only records in [activeCurrency]. Can be negative. */
+    fun trackedBalance(transactions: List<Transaction>, activeCurrency: String): Money {
+        val counted = transactions.filter { it.currencyCode == activeCurrency }
+        val income = counted.filter { it.type == TransactionType.INCOME }.map { it.amount }.sum()
+        val expenses = counted.filter { it.type == TransactionType.EXPENSE }.map { it.amount }.sum()
+        return income - expenses
+    }
+
     /** Keeps an uncapped percentage readable; anything beyond this is shown as this value. */
     private const val MAX_PERCENT = 999L
 
@@ -74,14 +82,12 @@ object BudgetCalculator {
         val counted = transactions.filter { it.currencyCode == activeCurrency }
         val inMonth = counted.filter { YearMonth.from(it.occurredDate) == month }
 
-        val incomeAll = counted.filter { it.type == TransactionType.INCOME }.map { it.amount }.sum()
-        val expensesAll = counted.filter { it.type == TransactionType.EXPENSE }.map { it.amount }.sum()
         val incomeMonth = inMonth
             .filter { it.type == TransactionType.INCOME && it.categoryId != startingBalanceCategoryId }
             .map { it.amount }.sum()
         val expensesMonth = inMonth.filter { it.type == TransactionType.EXPENSE }.map { it.amount }.sum()
 
-        val tracked = incomeAll - expensesAll
+        val tracked = trackedBalance(transactions, activeCurrency)
         val free = tracked - netSetAside
         val budget = BudgetResolver.budgetFor(month, budgets, activeCurrency)
         val daysLeft = month.lengthOfMonth() - today.dayOfMonth + 1

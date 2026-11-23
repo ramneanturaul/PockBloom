@@ -112,6 +112,19 @@ All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R1
 7. **Weekly actual savings are 0 until M4**, because allocations can only be created once goals exist. The rule and the "Saved" day status are already tested with sample ledger data.
 8. **Very large text (≥150%)**: weekday headers use one letter (M T W …) so they fit; each day still reads its full date and status to TalkBack.
 
+## D10. M4 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M4)
+
+1. **Setting aside and taking out are dated today.** There is no date picker for them: they describe a decision made now, and the weekly target (R8.2) counts the week it was made in.
+2. **Undo exists for "set aside" entries only** (R7.5). A "take out" is corrected by setting the money aside again.
+3. **Order of refusals** when adding to a goal: nothing free (F ≤ 0), goal already complete, more than free, more than the goal still needs. Each has its own friendly message.
+4. **The photo is copied as soon as it is picked**, so it can be previewed. If the editor is closed without saving, the copy is deleted. (If Android kills the app at that exact moment, one unused file can remain; M6's "Delete all data" removes the whole folder.)
+5. **Photo rotation:** on Android 9 and later the photo's orientation is applied. On Android 8.0–8.1 a sideways photo may show sideways (no extra library added for it).
+6. **"Brighter" effect:** at 0% the photo is shown at 35% color and 80% brightness, rising evenly to the original at 100%. The percentage is always also written as text.
+7. **Celebration** plays when a goal first reaches its target while its details screen is open or underneath (after "Add to goal" or "Edit goal"). In V1 those are the only ways to complete a goal.
+8. **Home highlights the first active goal** in Vision Board order (oldest first); if all are completed, the first completed one.
+9. **Editing a target date:** an existing date that is now in the past may be kept; a newly picked date must be today or later (R7.1).
+10. **Large text (≥150%):** the Vision Board shows one goal per row.
+
 ## Open questions for the owner
 
 All questions are settled: Q1, Q5, Q6 and Q10 were answered by the owner; the others use their default, accepted with the M0 approval on 2026-11-23.

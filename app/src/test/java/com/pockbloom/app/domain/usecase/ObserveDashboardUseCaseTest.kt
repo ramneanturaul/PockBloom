@@ -8,6 +8,7 @@ import com.pockbloom.app.domain.money.Money
 import com.pockbloom.app.testing.FakeBudgetRepository
 import com.pockbloom.app.testing.FakeCategoryRepository
 import com.pockbloom.app.testing.FakeGoalLedgerRepository
+import com.pockbloom.app.testing.FakeGoalRepository
 import com.pockbloom.app.testing.FakeTransactionRepository
 import com.pockbloom.app.testing.FakeUserSettingsRepository
 import com.pockbloom.app.testing.category
@@ -29,6 +30,7 @@ class ObserveDashboardUseCaseTest {
         FakeCategoryRepository(listOf(category(1), category(9, INCOME, systemKey = SystemCategories.STARTING_BALANCE))),
         FakeBudgetRepository(listOf(MonthlyBudget(YearMonth.of(2026, 11), Money(50_000), "RON", 0))),
         FakeGoalLedgerRepository(),
+        FakeGoalRepository(FakeGoalLedgerRepository(), FakeTransactionRepository()),
         FakeUserSettingsRepository(),
         fixedClock(),
     )

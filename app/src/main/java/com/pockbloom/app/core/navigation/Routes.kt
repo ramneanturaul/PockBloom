@@ -17,3 +17,9 @@ import kotlinx.serialization.Serializable
 @Serializable data object CategoriesRoute : NavKey
 @Serializable data object BudgetRoute : NavKey
 @Serializable data object WeeklyTargetRoute : NavKey
+
+/** Create a goal, or edit one when [goalId] is set. */
+@Serializable data class GoalEditorRoute(val goalId: String? = null) : NavKey
+@Serializable data class GoalDetailsRoute(val goalId: String) : NavKey
+/** "Add to goal", or "Take out" when [withdraw]. */
+@Serializable data class GoalMoneyRoute(val goalId: String, val withdraw: Boolean = false) : NavKey
