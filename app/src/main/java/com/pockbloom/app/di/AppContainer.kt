@@ -1,16 +1,54 @@
 package com.pockbloom.app.di
 
 import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import com.pockbloom.app.PockBloomApplication
 import com.pockbloom.app.core.common.AppClock
 import com.pockbloom.app.data.local.PockBloomDatabase
 import com.pockbloom.app.data.preferences.UserPreferencesDataSource
+import com.pockbloom.app.data.repository.DataStoreUserSettingsRepository
+import com.pockbloom.app.data.repository.RoomBudgetRepository
+import com.pockbloom.app.data.repository.RoomCategoryRepository
+import com.pockbloom.app.data.repository.RoomGoalLedgerRepository
+import com.pockbloom.app.data.repository.RoomTransactionRepository
+import com.pockbloom.app.domain.repository.BudgetRepository
+import com.pockbloom.app.domain.repository.CategoryRepository
+import com.pockbloom.app.domain.repository.GoalLedgerRepository
+import com.pockbloom.app.domain.repository.TransactionRepository
+import com.pockbloom.app.domain.repository.UserSettingsRepository
+import com.pockbloom.app.domain.usecase.ObserveDashboardUseCase
+import com.pockbloom.app.domain.usecase.SaveCategoryUseCase
+import com.pockbloom.app.domain.usecase.SaveTransactionUseCase
+import com.pockbloom.app.domain.usecase.SetMonthlyBudgetUseCase
 
 /**
- * Manual dependency wiring (DECISIONS D5.2). Created once by [com.pockbloom.app.PockBloomApplication].
- * Repositories are added here as features arrive in M2–M6.
+ * Manual dependency wiring (DECISIONS D5.2). Created once by [PockBloomApplication].
  */
 class AppContainer(context: Context) {
     val clock: AppClock = AppClock()
     val database: PockBloomDatabase by lazy { PockBloomDatabase.build(context) }
     val userPreferences: UserPreferencesDataSource by lazy { UserPreferencesDataSource(context) }
+
+    val transactionRepository: TransactionRepository by lazy { RoomTransactionRepository(database) }
+    val categoryRepository: CategoryRepository by lazy { RoomCategoryRepository(database, clock.clock) }
+    val budgetRepository: BudgetRepository by lazy { RoomBudgetRepository(database) }
+    val goalLedgerRepository: GoalLedgerRepository by lazy { RoomGoalLedgerRepository(database) }
+    val userSettingsRepository: UserSettingsRepository by lazy { DataStoreUserSettingsRepository(userPreferences) }
+
+    val saveTransaction by lazy {
+        SaveTransactionUseCase(transactionRepository, categoryRepository, userSettingsRepository, clock.clock)
+    }
+    val saveCategory by lazy { SaveCategoryUseCase(categoryRepository, clock.clock) }
+    val setMonthlyBudget by lazy { SetMonthlyBudgetUseCase(budgetRepository, userSettingsRepository, clock.clock) }
+    val observeDashboard by lazy {
+        ObserveDashboardUseCase(
+            transactionRepository, categoryRepository, budgetRepository,
+            goalLedgerRepository, userSettingsRepository, clock.clock,
+        )
+    }
 }
+
+/** The app-wide container, for creating ViewModels in navigation entries. */
+@Composable
+fun appContainer(): AppContainer = (LocalContext.current.applicationContext as PockBloomApplication).container

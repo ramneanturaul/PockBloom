@@ -2,7 +2,6 @@
 <resources>
     <!-- All user-facing text lives here, ready for translation. Tone: friendly, never shaming. -->
     <string name="app_name">PockBloom</string>
-    <string name="tagline_secondary">Budget. Save. Grow.</string>
 
     <!-- Navigation -->
     <string name="nav_home">Home</string>
@@ -15,21 +14,143 @@
     <string name="action_add_transaction">Add transaction</string>
     <string name="action_back">Back</string>
     <string name="action_try_again">Try again</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_see_all">See all</string>
 
     <!-- States -->
     <string name="state_loading">Loading…</string>
     <string name="state_error_title">Something went wrong</string>
+    <string name="state_error_message">We couldn\'t load your data. Your records are safe. Please try again.</string>
+    <string name="error_save_failed">We couldn\'t save that. Please try again.</string>
 
-    <!-- Home (M1 placeholder) -->
-    <string name="home_placeholder_title">Your dashboard is growing</string>
-    <string name="home_placeholder_message">Soon you\'ll see your budget, spending and savings here. Coming in the next update (M2).</string>
+    <!-- Transaction types -->
+    <string name="type_expense">Expense</string>
+    <string name="type_income">Income</string>
+    <string name="type_all">All</string>
+
+    <!-- Home / dashboard (FINANCIAL_RULES R6) -->
+    <string name="home_greeting">Hi there! 👋</string>
+    <string name="home_available_to_spend">Available to spend</string>
+    <string name="home_daily_guide">About %1$s per day for the rest of the month</string>
+    <string name="home_budget_label">Monthly budget</string>
+    <string name="home_budget_spent">Spent %1$s of %2$s</string>
+    <string name="home_remaining">%1$s left in your monthly plan</string>
+    <string name="home_on_track">Nice! You\'re within your plan this month. 🌱</string>
+    <string name="home_over_budget_by">Over budget by %1$s</string>
+    <string name="home_over_budget_message">You\'re a little over budget. Let\'s make a plan!</string>
+    <string name="home_log_income_hint">Log the money you have (income) to see how much you can spend.</string>
+    <string name="home_log_income_action">Add income</string>
+    <string name="home_income_month">Income this month</string>
+    <string name="home_expenses_month">Expenses this month</string>
+    <string name="home_tracked_balance">Tracked balance</string>
+    <string name="home_tracked_balance_note">Based only on what you\'ve logged. It\'s a plan, not a bank balance.</string>
+    <string name="home_negative_balance_hint">Your tracked balance is below zero. Maybe some income isn\'t logged yet?</string>
+    <string name="home_set_budget_title">Set your monthly budget</string>
+    <string name="home_set_budget_message">Choose how much you plan to spend this month. We\'ll show what\'s left and a daily guide.</string>
+    <string name="home_set_budget_action">Set budget</string>
+    <string name="home_recent">Recent transactions</string>
+    <string name="home_no_transactions_title">No transactions yet</string>
+    <string name="home_no_transactions_message">Tap the + button to log your first income or expense. It only takes a few seconds.</string>
+    <string name="home_status_icon_over">Over budget</string>
+    <string name="home_status_icon_ok">Within budget</string>
+
+    <!-- Add / edit transaction (R4) -->
+    <string name="add_transaction_title">Add transaction</string>
+    <string name="edit_transaction_title">Edit transaction</string>
+    <string name="field_amount">Amount</string>
+    <string name="field_category">Category</string>
+    <string name="field_date">Date</string>
+    <string name="field_description">Description (optional)</string>
+    <string name="action_save_expense">Save expense</string>
+    <string name="action_save_income">Save income</string>
+    <string name="action_pick_date">Change date</string>
+    <string name="date_today">Today</string>
+    <string name="transaction_not_found">This transaction no longer exists.</string>
+    <string name="transaction_category_archived">%1$s (archived)</string>
+    <string name="no_categories_for_type">No categories available. Add one in Profile → Categories.</string>
+
+    <!-- Validation messages (R1, R4, R5) -->
+    <string name="error_amount_empty">Please enter an amount.</string>
+    <string name="error_amount_format">Use numbers only, like 12 or 12.50.</string>
+    <string name="error_amount_decimals">Use at most 2 decimals, like 12.50.</string>
+    <string name="error_amount_not_positive">The amount needs to be more than 0.</string>
+    <string name="error_amount_too_large">That\'s more than 1,000,000. Please check the amount.</string>
+    <string name="error_category_missing">Please choose a category.</string>
+    <string name="error_date_future">Future dates aren\'t supported yet. Please pick today or an earlier day.</string>
+    <string name="error_date_too_early">Please pick a date from 2000 onwards.</string>
+    <string name="error_description_too_long">Please keep the description under 120 characters.</string>
+    <string name="error_category_name_empty">Please enter a name.</string>
+    <string name="error_category_name_too_long">Please keep the name under 30 characters.</string>
+    <string name="error_category_name_duplicate">You already have a category with this name.</string>
+    <string name="error_category_emoji_empty">Please choose an emoji.</string>
+    <string name="error_category_emoji_invalid">Please use a single emoji.</string>
+
+    <!-- Transaction details and delete (R4.6) -->
+    <string name="transaction_details_title">Transaction details</string>
+    <string name="details_type">Type</string>
+    <string name="details_description">Description</string>
+    <string name="details_created">Added</string>
+    <string name="details_updated">Last changed</string>
+    <string name="details_no_description">No description</string>
+    <string name="delete_transaction_title">Delete this transaction?</string>
+    <string name="delete_transaction_message">%1$s will be removed. Your totals will update right away.</string>
+    <string name="amount_expense">−%1$s</string>
+    <string name="amount_income">+%1$s</string>
+
+    <!-- Transaction list and filters -->
+    <string name="transactions_title">All transactions</string>
+    <string name="filter_type">Type</string>
+    <string name="filter_category">Category</string>
+    <string name="filter_period">Period</string>
+    <string name="filter_all_categories">All categories</string>
+    <string name="period_this_month">This month</string>
+    <string name="period_last_month">Last month</string>
+    <string name="period_this_year">This year</string>
+    <string name="period_all_time">All time</string>
+    <string name="transactions_empty_title">Nothing here yet</string>
+    <string name="transactions_empty_message">No transactions match these filters.</string>
+    <string name="transactions_totals">Income %1$s · Expenses %2$s</string>
+    <string name="not_in_totals">%1$s · not included in totals</string>
+
+    <!-- Monthly budget (R6.2) -->
+    <string name="budget_title">Monthly budget</string>
+    <string name="budget_explanation">How much do you plan to spend this month? This is a plan, not money in the app. Changing it updates this month and the months after it; past months keep their budget.</string>
+    <string name="budget_current">Budget for %1$s: %2$s</string>
+    <string name="budget_none">No budget set yet</string>
+    <string name="action_save_budget">Save budget</string>
+
+    <!-- Categories (R5) -->
+    <string name="categories_title">Categories</string>
+    <string name="categories_archived">Archived (kept for past transactions)</string>
+    <string name="category_add">Add category</string>
+    <string name="category_edit">Edit category</string>
+    <string name="category_name">Name</string>
+    <string name="category_emoji">Emoji</string>
+    <string name="category_protected">Always available</string>
+    <string name="category_delete_title">Remove %1$s?</string>
+    <string name="category_delete_message">If it\'s used by transactions, it will be archived: hidden for new entries, while past transactions keep it. Otherwise it will be deleted.</string>
+    <string name="category_deleted">Category deleted</string>
+    <string name="category_archived">Category archived. Past transactions keep it.</string>
+    <string name="category_protected_message">This category is always available, so it can\'t be removed.</string>
+    <string name="category_edit_cd">Edit %1$s</string>
+    <string name="category_delete_cd">Remove %1$s</string>
+
+    <!-- Profile (temporary until M6) -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_budget">Monthly budget</string>
+    <string name="profile_budget_subtitle">How much you plan to spend this month</string>
+    <string name="profile_categories">Categories</string>
+    <string name="profile_categories_subtitle">Add, rename or remove categories</string>
+    <string name="profile_transactions">All transactions</string>
+    <string name="profile_transactions_subtitle">Search by type, category and period</string>
 
     <!-- Placeholders for later milestones -->
     <string name="vision_board_title">Vision Board</string>
-    <string name="add_transaction_title">Add transaction</string>
     <string name="coming_soon_calendar">Your monthly money calendar and weekly savings target are coming in M3.</string>
     <string name="coming_soon_goals">Your goals with photos and progress are coming in M4.</string>
     <string name="coming_soon_rewards">Streaks, badges and rewards are coming in M5.</string>
-    <string name="coming_soon_profile">Settings, currency, privacy and data export are coming in M6.</string>
-    <string name="coming_soon_add_transaction">Adding income and expenses is coming in M2.</string>
+    <string name="coming_soon_profile_more">Nickname, currency, privacy, data export and demo mode are coming in M6.</string>
 </resources>

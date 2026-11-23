@@ -6,7 +6,7 @@ PockBloom is an Android budgeting and saving app for teens and young adults. It 
 
 ![PockBloom brand guidelines: logo, app icon, color palette and brand feel](design/brand_guideline_poster.png)
 
-> **Status: milestone M1 (Android foundation) approved; M2 (transactions and budget) is next.** The app opens, shows the PockBloom brand and navigates between its five tabs. Feature screens are honest placeholders until M2–M6. Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+> **Status: milestone M2 (transactions and budget) built and tested locally, awaiting owner approval.** You can log income and expenses, manage categories, set a monthly budget and see a dashboard calculated from your own records. Calendar, goals, rewards and full settings are honest placeholders until M3–M6. How to use it: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ---
 

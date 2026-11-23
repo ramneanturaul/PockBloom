@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### M2 — Transactions and budget (2026-11-23)
+- Add, edit, view and delete income and expenses (delete asks for confirmation). Quick-add form with a large amount field, Expense/Income switch, emoji category chips, date picker limited to 2000-01-01…today, optional description and inline validation (R1, R4).
+- The last used category per type is preselected (R4.4). Entered form data survives screen rotation.
+- Transaction list grouped by day, with filters for type, category and period (this month, last month, this year, all time) and the filtered totals.
+- Categories: add, rename (emoji + name), remove. A used category is archived and keeps its past transactions; "Other" and "Starting balance" can't be removed (R5).
+- Monthly budget per month with carry-forward (R6.2), set from the dashboard or Profile.
+- Dashboard with real data: available to spend, daily guide, budget progress with text, remaining or over-budget message with icon, income and expenses this month, tracked balance with the negative-balance hint, recent transactions, empty states (R6).
+- Domain: `BudgetCalculator`, `BudgetResolver`, `TransactionValidator`, `CategoryValidator`, `CategoryRemovalPolicy`, use cases for saving transactions, categories and budgets, and the dashboard.
+- Data: DAOs and Room repositories for transactions, categories, budgets and the goal ledger total. No schema change (still version 1).
+- Owner decision Q11: the daily guide now uses available-to-spend (R6.7 changed), and the dashboard explains a 0.00 "Available to spend" caused by no logged income, with an "Add income" button (new R6.11).
+- Tests: 109 JVM unit tests, 27 emulator tests (database, repositories, navigation and the main transaction, budget and category flows).
+- Docs: USER_GUIDE.md added; DECISIONS D8 and Q11.
+
 ### M1 — Android foundation (2026-11-23)
 - Android project: Gradle 9.9.2 wrapper, version catalog, single `app` module, package `com.pockbloom.app`, minSdk 26, compileSdk 37.1, targetSdk 36.
 - Design system: brand colors, Poppins and Nunito Sans fonts (bundled, SIL OFL), shapes, cards, buttons, progress bar, empty, loading and error states.

@@ -9,4 +9,10 @@ import kotlinx.serialization.Serializable
 @Serializable data object GoalsRoute : NavKey
 @Serializable data object RewardsRoute : NavKey
 @Serializable data object ProfileRoute : NavKey
-@Serializable data object AddTransactionRoute : NavKey
+
+/** Add a new transaction (as income when [startAsIncome]), or edit one when [transactionId] is set. */
+@Serializable data class AddTransactionRoute(val transactionId: String? = null, val startAsIncome: Boolean = false) : NavKey
+@Serializable data class TransactionDetailsRoute(val transactionId: String) : NavKey
+@Serializable data object TransactionListRoute : NavKey
+@Serializable data object CategoriesRoute : NavKey
+@Serializable data object BudgetRoute : NavKey

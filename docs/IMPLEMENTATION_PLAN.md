@@ -8,7 +8,7 @@ Each milestone ends with: build, lint and tests run for real; docs updated; a re
 | --- | --- | --- |
 | M0 Requirements & architecture | **Done, approved** | 2026-11-23 |
 | M1 Android foundation | **Approved by owner** (2026-11-23) | 2026-11-23 |
-| M2 Transactions & budget | Not started | |
+| M2 Transactions & budget | **Done locally, awaiting approval** | 2026-11-23 |
 | M3 Calendar & weekly planning | Not started | |
 | M4 Vision Board | Not started | |
 | M5 Gamification & "Can I afford it?" | Not started | |
@@ -47,11 +47,13 @@ Acceptance criteria:
 - The DAO smoke test and the seed-categories test pass on an emulator.
 - CI workflow file is valid; it runs green once pushed to GitHub (reported as NOT RUN if there is no remote).
 
-## M2 — Transactions and budget
+## M2 — Transactions and budget ✅ (awaiting approval)
 
 Tasks: Category CRUD + archive rule (R5); add/edit/delete/details transactions (R4) with quick-add sheet; transaction list with filters (type, category, date range); monthly budget storage + carry-forward (R6.2); `BudgetCalculator` (R6); Dashboard with real data, empty state, over-budget state, positive feedback copy; minimal temporary budget setup (until onboarding in M6).
 
 Acceptance: add an expense → dashboard totals change and equal FINANCIAL_RULES calculations; edit/delete update everything; category deletion follows R5.6; data survives app restart; all R1/R4/R5/R6 unit tests pass; DAO tests and the "add expense → dashboard" UI test pass on an emulator.
+
+**Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 109 unit tests, 27 emulator tests (U3, U4, U5, U9, U12 included), manual screenshots. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D8; Q11 answered (R6.7 changed, R6.11 added). Details: TEST_REPORT.md.
 
 ## M3 — Calendar and weekly planning
 

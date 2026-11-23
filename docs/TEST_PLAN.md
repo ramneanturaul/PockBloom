@@ -61,6 +61,42 @@ Each item will be expanded in M2–M6 with the format below. Example:
 > **Expect:** you return to Home; "Expenses this month" shows 12.50 RON; "Available to spend" dropped by 12.50.
 > **Failure looks like:** the numbers don't change, the app closes, or a different amount appears.
 
+### M2 manual checks (written 2026-11-23)
+
+> **MT-01 Install and open**
+> **Start:** app not installed. **Do:** install the debug APK (README → "Build and run") and open PockBloom.
+> **Expect:** Home opens with "Hi there! 👋", the logo, a "Set your monthly budget" card, income and expenses 0.00 RON and "No transactions yet".
+> **Failure looks like:** the app closes, a blank screen, or numbers other than 0.00.
+
+> **MT-03 Add an expense**
+> **Start:** budget 500 RON, no transactions. **Do:** tap **+** → type `12.50` → tap **🍔 Food** → tap **Save expense**.
+> **Expect:** back on Home; "Expenses this month" 12.50 RON; "487.50 RON left in your monthly plan"; the bar shows 2%; the transaction is listed under Recent transactions as "−12.50 RON".
+> **Failure looks like:** numbers don't change, a different amount appears, or the app closes.
+
+> **MT-04 Add income**
+> **Do:** tap **+** → **Income** → `200` → **💵 Allowance** → **Save income**.
+> **Expect:** "Income this month" 200.00 RON; "Available to spend" becomes 187.50 RON (200 − 12.50, still within the 487.50 left in the budget).
+
+> **MT-05 Edit and delete**
+> **Do:** tap the Food transaction → **Edit** → change the amount to `20` → **Save expense**. Then **Delete** → **Delete** in the dialog.
+> **Expect:** after editing, details show −20.00 RON and Home totals change; after deleting, the transaction is gone and the totals return to their previous values. Cancel in the dialog keeps it.
+
+> **MT-06 Categories**
+> **Do:** Profile → Categories → **Add category** → name `Snacks`, emoji 🍿 → **Save**. Then add another named `snacks`. Then remove **Beauty** after logging one Beauty expense.
+> **Expect:** Snacks appears; the second one shows "You already have a category with this name."; Beauty moves to "Archived (kept for past transactions)" and the Beauty expense still shows "Beauty (archived)". "Other" has no bin icon.
+
+> **MT-07 Over budget message**
+> **Start:** budget 500 RON and no expenses this month. **Do:** add an expense of `600`.
+> **Expect:** "Over budget by 100.00 RON" with an arrow icon and "You're a little over budget. Let's make a plan!"; available to spend 0.00 RON. The expense is saved anyway.
+
+> **Validation (U5)**
+> **Do:** tap **+** and tap **Save expense** with no amount; then try `0`, `12.505` and `1000001`.
+> **Expect:** a message under the amount for each case and a "Please choose a category." message; nothing is saved.
+
+> **MT-20 Rotation** — type an amount and description, rotate the phone. **Expect:** what you typed is still there.
+> **MT-21 Largest font** — Android Settings → Display → Font size → largest. **Expect:** Home and the add form remain readable and scrollable; nothing is cut off.
+> **MT-24 Restart keeps data** — add a transaction, close the app from Recents, open it again. **Expect:** the transaction and totals are still there.
+
 Planned items: MT-01 install & open, MT-02 onboarding, MT-03 add expense, MT-04 add income, MT-05 edit/delete, MT-06 categories, MT-07 over budget message, MT-08 calendar & day details, MT-09 weekly target, MT-10 create goal with photo, MT-11 photo deleted from gallery afterwards, MT-12 allocate/withdraw, MT-13 goal completion animation (and with "Remove animations" on), MT-14 streak & check-in, MT-15 Can I afford it, MT-16 currency change, MT-17 export, MT-18 delete all data, MT-19 demo mode, MT-20 rotation, MT-21 largest font size, MT-22 small screen, MT-23 TalkBack reads statuses, MT-24 restart keeps data.
 
 ## 6. Error-handling coverage (from MASTER_PROMPT §11.E)

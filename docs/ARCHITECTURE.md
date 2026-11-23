@@ -60,6 +60,7 @@ app/src/main/java/com/pockbloom/app/
 │   ├── calculation/             // BudgetCalculator, GoalCalculator, WeeklySavingsCalculator,
 │   │                            // CalendarStatusCalculator, AffordabilityCalculator, StreakCalculator
 │   ├── repository/              // repository interfaces
+│   ├── validation/              // input validators for R4/R5 (added in M2)
 │   └── usecase/                 // AddTransaction, AllocateToGoal, RecordActivity, GrantRewards...
 └── feature/
     ├── onboarding/

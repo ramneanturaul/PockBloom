@@ -96,10 +96,11 @@ And over all time:
 | R6.4 | **Starting balance (optional):** during onboarding the user may enter how much money they have right now. It is saved as one income transaction in the "Starting balance" category, dated on the onboarding day. It counts toward `T` but is **excluded from `I(M)`** in the dashboard's "income this month" figure, so it isn't mistaken for earnings. |
 | R6.5 | **Free balance** `F = T − A_all`. Can be negative (expenses happened that weren't covered by logged income). |
 | R6.6 | **Available to spend now** `S = max(0, min(R(current month), F))`. The user can't spend beyond their plan or beyond the money they've tracked. This is the dashboard's headline number. |
-| R6.7 | **Daily guide** = `floor(max(R(current), 0) / daysLeftInMonthIncludingToday)`. Shown as "about X per day for the rest of the month". It is guidance, not a rule. |
+| R6.7 | **Daily guide** = `floor(S / daysLeftInMonthIncludingToday)`, using **S** from R6.6, so the guide never suggests more than the user can spend. Shown as "about X per day for the rest of the month" only when it is above 0. It is guidance, not a rule. *(Changed 2026-11-23 by the owner, Q11; previously based on `max(R, 0)`.)* |
 | R6.8 | Dashboard "income this month" = `I(M)` excluding Starting balance. "Expenses this month" = `E(M)`. |
 | R6.9 | **Overspending** (`R(M) < 0`) is shown as "Over budget by `|R(M)|`" with a coral accent **plus** an icon and text, never color alone. Copy: "You're a little over budget. Let's make a plan!" Overspending is never blocked: real spending already happened and must be loggable. |
 | R6.10 | **Negative free balance** (`F < 0`) shows a neutral hint: "Your tracked balance is below zero. Maybe some income isn't logged yet?" Allocations are blocked while `F ≤ 0` (R7.3). |
+| R6.11 | **Spending limited by logged money:** when a budget is set, `R > 0` and `F ≤ 0`, S is 0 because no money is logged, not because the plan is used up. The dashboard then explains this ("Log the money you have (income) to see how much you can spend.") with a button that opens the add-income form. *(Added 2026-11-23, owner request.)* |
 
 ## R7. Goals and allocations
 
@@ -224,7 +225,7 @@ Budget for November: 500.00 RON. Starting balance on Nov 1: 300.00. Nov 3 allowa
 | `A_all` | 100 | 100.00 |
 | `F` | 350 − 100 | 250.00 |
 | `S` | max(0, min(350, 250)) | 250.00 |
-| Daily guide | floor(350.00 / 19 days left incl. today) | 18.42 |
+| Daily guide | floor(250.00 / 19 days left incl. today), from S (R6.7) | 13.15 |
 | Headphones | 100 / 200 | 50% |
 | Conservation | `F + saved = 250 + 100 = 350 = T` | ✔ |
 

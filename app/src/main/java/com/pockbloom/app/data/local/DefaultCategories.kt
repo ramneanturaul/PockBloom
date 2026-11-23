@@ -2,6 +2,7 @@ package com.pockbloom.app.data.local
 
 import com.pockbloom.app.data.local.dao.CategoryDao
 import com.pockbloom.app.data.local.entity.CategoryEntity
+import com.pockbloom.app.domain.model.SystemCategories
 import com.pockbloom.app.domain.model.TransactionType
 
 /**
@@ -12,12 +13,12 @@ import com.pockbloom.app.domain.model.TransactionType
  */
 object DefaultCategories {
 
-    const val KEY_OTHER_EXPENSE = "other_expense"
-    const val KEY_OTHER_INCOME = "other_income"
-    const val KEY_STARTING_BALANCE = "starting_balance"
+    const val KEY_OTHER_EXPENSE = SystemCategories.OTHER_EXPENSE
+    const val KEY_OTHER_INCOME = SystemCategories.OTHER_INCOME
+    const val KEY_STARTING_BALANCE = SystemCategories.STARTING_BALANCE
 
     /** Categories that can never be deleted or archived (R5.7). */
-    val PROTECTED_KEYS = setOf(KEY_OTHER_EXPENSE, KEY_OTHER_INCOME, KEY_STARTING_BALANCE)
+    val PROTECTED_KEYS = SystemCategories.PROTECTED_KEYS
 
     private data class Seed(val key: String, val type: TransactionType, val name: String, val emoji: String)
 

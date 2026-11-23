@@ -91,6 +91,16 @@ GitHub Actions runs in the **same GitHub repository** as the code (`origin`). No
 
 All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R13). Approving that document approves those decisions.
 
+## D8. M2 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M2)
+
+1. **Date, not time, is picked by the user.** New transactions get the current time of day; edits keep the original time. There is no time picker in V1, since grouping uses the local date only (R3.2).
+2. **Totals are calculated in Kotlin from the records**, not with SQL `SUM`. All R6 formulas live in one unit-tested place (`BudgetCalculator`). This is fast enough for the expected volume (thousands of records); revisit if it ever becomes slow.
+3. **Budget carry-forward (R6.2) is resolved in domain code** (`BudgetResolver`); the DAO only returns the stored rows.
+4. **Transaction list period filter** offers This month, Last month, This year and All time. A custom date range is not in M2; single days are covered by the calendar in M3.
+5. **Temporary settings entry points.** Until onboarding and settings arrive in M6, the monthly budget, categories and the full transaction list are reached from the Profile tab and from the dashboard.
+6. **Dashboard items that belong to later milestones** (savings progress, active goal, streak) are not shown yet; they arrive with M4 and M5.
+7. A `domain/validation` package holds the R4/R5 validators (ARCHITECTURE §3 updated).
+
 ## Open questions for the owner
 
 All questions are settled: Q1, Q5, Q6 and Q10 were answered by the owner; the others use their default, accepted with the M0 approval on 2026-11-23.
@@ -107,3 +117,4 @@ All questions are settled: Q1, Q5, Q6 and Q10 were answered by the owner; the ot
 | Q8 | Calendar "on track" threshold: up to 85% of the prorated budget (R9)? | 85% |
 | Q9 | Week starts Monday? | Monday |
 | Q10 | GitHub: is there a remote repository for CI (GitHub Actions)? | ✅ **Answered 2026-11-23:** use this repository's existing GitHub remote (`origin`). Workflows run on GitHub when branches are pushed (see D7) |
+| Q11 | Daily guide when no income is logged: keep R6.7 (remaining budget) or base it on available-to-spend? | ✅ **Answered 2026-11-23:** base it on available-to-spend, `floor(S / days left)` (R6.7 changed). Also added R6.11: when the plan has room but no money is logged, the dashboard explains why S is 0 and offers an "Add income" button |

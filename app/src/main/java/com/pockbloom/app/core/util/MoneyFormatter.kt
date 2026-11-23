@@ -15,7 +15,11 @@ import java.util.Locale
 object MoneyFormatter {
 
     fun format(money: Money, currency: SupportedCurrency, locale: Locale = Locale.getDefault()): String =
-        "${formatNumber(money, locale)} ${currency.code}"
+        format(money, currency.code, locale)
+
+    /** For records whose currency code is stored as text (R11.2). */
+    fun format(money: Money, currencyCode: String, locale: Locale = Locale.getDefault()): String =
+        "${formatNumber(money, locale)} $currencyCode"
 
     fun formatNumber(money: Money, locale: Locale = Locale.getDefault()): String {
         val format = NumberFormat.getNumberInstance(locale).apply {

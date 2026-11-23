@@ -13,7 +13,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.pockbloom.app.R
@@ -23,7 +25,11 @@ import com.pockbloom.app.feature.dashboard.HomeScreen
 import com.pockbloom.app.feature.goals.GoalsScreen
 import com.pockbloom.app.feature.rewards.RewardsScreen
 import com.pockbloom.app.feature.settings.ProfileScreen
-import com.pockbloom.app.feature.transactions.AddTransactionScreen
+import com.pockbloom.app.feature.budget.BudgetScreen
+import com.pockbloom.app.feature.transactions.AddEditTransactionScreen
+import com.pockbloom.app.feature.transactions.CategoriesScreen
+import com.pockbloom.app.feature.transactions.TransactionDetailsScreen
+import com.pockbloom.app.feature.transactions.TransactionListScreen
 
 /** App shell: bottom bar, quick-add button and the Navigation 3 host. */
 @Composable
@@ -42,7 +48,7 @@ fun PockBloomApp() {
         floatingActionButton = {
             if (selectedTab != null) {
                 FloatingActionButton(
-                    onClick = { backStack.add(AddTransactionRoute) },
+                    onClick = { backStack.add(AddTransactionRoute()) },
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
                     shape = MaterialTheme.shapes.extraLarge,
@@ -57,13 +63,42 @@ fun PockBloomApp() {
             backStack = backStack,
             modifier = Modifier.padding(innerPadding),
             onBack = { backStack.removeLastOrNull() },
+            // Each entry gets its own saved state and ViewModels, cleared when it leaves the back stack.
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
             entryProvider = entryProvider {
-                entry<HomeRoute> { HomeScreen() }
+                val back: () -> Unit = { backStack.removeLastOrNull() }
+                entry<HomeRoute> {
+                    HomeScreen(
+                        onSetBudget = { backStack.add(BudgetRoute) },
+                        onAddIncome = { backStack.add(AddTransactionRoute(startAsIncome = true)) },
+                        onOpenTransaction = { backStack.add(TransactionDetailsRoute(it)) },
+                        onSeeAll = { backStack.add(TransactionListRoute) },
+                    )
+                }
                 entry<CalendarRoute> { CalendarScreen() }
                 entry<GoalsRoute> { GoalsScreen() }
                 entry<RewardsRoute> { RewardsScreen() }
-                entry<ProfileRoute> { ProfileScreen() }
-                entry<AddTransactionRoute> { AddTransactionScreen(onClose = { backStack.removeLastOrNull() }) }
+                entry<ProfileRoute> {
+                    ProfileScreen(
+                        onBudget = { backStack.add(BudgetRoute) },
+                        onCategories = { backStack.add(CategoriesRoute) },
+                        onTransactions = { backStack.add(TransactionListRoute) },
+                    )
+                }
+                entry<AddTransactionRoute> { key -> AddEditTransactionScreen(transactionId = key.transactionId, startAsIncome = key.startAsIncome, onClose = back) }
+                entry<TransactionDetailsRoute> { key ->
+                    TransactionDetailsScreen(
+                        transactionId = key.transactionId,
+                        onEdit = { backStack.add(AddTransactionRoute(it)) },
+                        onClose = back,
+                    )
+                }
+                entry<TransactionListRoute> { TransactionListScreen(onOpen = { backStack.add(TransactionDetailsRoute(it)) }, onClose = back) }
+                entry<CategoriesRoute> { CategoriesScreen(onClose = back) }
+                entry<BudgetRoute> { BudgetScreen(onClose = back) }
             },
         )
     }
