@@ -7,7 +7,7 @@ Each milestone ends with: build, lint and tests run for real; docs updated; a re
 | Milestone | Status | Date |
 | --- | --- | --- |
 | M0 Requirements & architecture | **Done, approved** | 2026-11-23 |
-| M1 Android foundation | Not started | |
+| M1 Android foundation | **Approved by owner** (2026-11-23) | 2026-11-23 |
 | M2 Transactions & budget | Not started | |
 | M3 Calendar & weekly planning | Not started | |
 | M4 Vision Board | Not started | |
@@ -23,7 +23,9 @@ Dependencies: M1 → M2 → (M3, M4) → M5 → M6. M3 and M4 both need M2. M5 n
 Deliverables: [FINANCIAL_RULES.md](FINANCIAL_RULES.md), [DATA_MODEL.md](DATA_MODEL.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), this plan, [TEST_PLAN.md](TEST_PLAN.md), [TEST_REPORT.md](TEST_REPORT.md), [CHANGELOG.md](CHANGELOG.md).
 Acceptance: the owner approves the docs or answers the open questions Q1–Q10.
 
-## M1 — Android foundation
+## M1 — Android foundation ✅ (approved 2026-11-23)
+
+**Result (2026-11-23):** all acceptance criteria met locally: build, 38 unit tests, lint, permission check, 9 emulator tests, APK launched on the emulator. CI workflows are written but have not run on GitHub yet (branch not pushed). The launcher icon was revised to v2 at the owner's request (clearer coin, zipper instead of the stitching) and was approved by the owner. Details: TEST_REPORT.md.
 
 **Prerequisites (owner's machine):** Android Studio installed and opened once (it brings the Android SDK and a JDK). For the agent to build from the terminal, `ANDROID_HOME` and a JDK must be available.
 

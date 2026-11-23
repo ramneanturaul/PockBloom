@@ -4,9 +4,9 @@
 
 PockBloom is an Android budgeting and saving app for teens and young adults. It makes managing money visual, quick and motivating: users log what they earn and spend in a few seconds, see their month on a calendar, and save toward goals they actually care about, such as a new phone, a trip or clothes. The app does this without shaming, pressure or social comparison.
 
-![PockBloom brand guidelines: logo, app icon, color palette and brand feel](docs/a_clean_modern_brand_guideline_poster_on_a_warm_o.png)
+![PockBloom brand guidelines: logo, app icon, color palette and brand feel](design/brand_guideline_poster.png)
 
-> **Status: planning (milestone M0), no app code yet.** The tech stack is set: native Android with Kotlin and Jetpack Compose. Development will follow the milestones in [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md). The full product plan is in [docs/PockBloom_Product_Plan.md](docs/PockBloom_Product_Plan.md) (in Romanian). Build, run and test instructions will be added here once the Android project exists (milestone M1).
+> **Status: milestone M1 (Android foundation) approved; M2 (transactions and budget) is next.** The app opens, shows the PockBloom brand and navigates between its five tabs. Feature screens are honest placeholders until M2–M6. Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ---
 
@@ -146,8 +146,8 @@ The prototype will be tested with **10–15 teens**, with proper consent and pro
 - [ ] Test the six-screen visual prototype
 - [ ] Write full user flows and MVP acceptance criteria
 - [x] Choose the tech stack: native Android with Kotlin and Jetpack Compose, local-only storage
-- [ ] **M0:** requirements, architecture, data model, financial rules, implementation and test plans
-- [ ] **M1:** Android foundation: project setup, theme, navigation, Room and DataStore, CI, first debug APK
+- [x] **M0:** requirements, architecture, data model, financial rules, implementation and test plans
+- [ ] **M1:** Android foundation: project setup, theme, navigation, Room and DataStore, CI, first debug APK *(built and tested locally, awaiting approval)*
 - [ ] **M2:** transactions, categories, budget calculations and dashboard
 - [ ] **M3:** monthly calendar and weekly savings targets
 - [ ] **M4:** Vision Board: goals, images and savings allocations
@@ -155,14 +155,66 @@ The prototype will be tested with **10–15 teens**, with proper consent and pro
 - [ ] **M6:** onboarding and settings polish, accessibility and privacy checks, final debug APK
 - [ ] Usability tests with teens and legal checks before publishing
 
+## Build and run
+
+### Requirements
+
+- **Android Studio** (2026.2 or newer). It includes the Java runtime (JDK) and downloads the Android SDK.
+- An Android emulator (created in Android Studio's Device Manager) or an Android phone with Android 8.0 or newer.
+- No accounts, API keys or paid services are needed.
+
+### Open the project in Android Studio
+
+1. Start Android Studio and choose **File → Open**.
+2. Select the `PockBloom` folder (the one containing `settings.gradle.kts`) and click **Open**.
+3. Wait until the progress bar at the bottom ("Gradle sync") finishes. The first time takes a few minutes because Android Studio downloads the libraries. If it asks to install a missing SDK platform (Android API 37.1), accept.
+
+### Run the app on an emulator
+
+1. In the toolbar at the top, open the device drop-down and pick an emulator (for example *Medium Phone API 37*). If the list is empty, open **Tools → Device Manager → Create Virtual Device**, choose a phone and a recent system image, and click **Finish**.
+2. Make sure the run configuration next to it says **app**.
+3. Click the green **Run ▶** button. The emulator starts and PockBloom opens.
+
+### Install the debug APK on a phone
+
+1. Get the APK: build it with `./gradlew assembleDebug` (it appears in `app/build/outputs/apk/debug/app-debug.apk`), or download the `pockbloom-debug-apk` artifact from a successful **CI** run in the repository's **Actions** tab on GitHub.
+2. Copy the file to the phone and open it. Android asks you to allow installing apps from that source; allow it for the app you used to open the file (Files, Drive...).
+3. Debug builds are for testing only and are not signed for Google Play.
+
+### Command line
+
+The commands below run from the project folder. On a Mac without a separate JDK, point `JAVA_HOME` to Android Studio's bundled runtime first:
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+
+./gradlew assembleDebug                 # build the debug APK
+./gradlew testDebugUnitTest             # JVM unit tests (fast, no emulator)
+./gradlew lintDebug                     # Android lint
+./scripts/check-permissions.sh          # confirm the APK requests no permissions
+./gradlew connectedDebugAndroidTest     # database + UI tests; needs a running emulator or connected phone
+```
+
+### Continuous integration (GitHub Actions)
+
+- **CI** (`.github/workflows/ci.yml`) runs on every push and pull request: build, unit tests, lint, permission check, and uploads the debug APK and reports.
+- **Android tests** (`.github/workflows/android-tests.yml`) runs the emulator tests on pull requests to `main`, or manually from the **Actions** tab.
+
 ## Repository contents
 
 | File | Description |
 | --- | --- |
 | [docs/PockBloom_Product_Plan.md](docs/PockBloom_Product_Plan.md) | Full product plan and brand guidelines v1.0 (Romanian) |
 | [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md) | Engineering spec: V1 requirements, stack, testing, milestones |
-| [docs/a_clean_modern_brand_guideline_poster_on_a_warm_o.png](docs/a_clean_modern_brand_guideline_poster_on_a_warm_o.png) | Brand guideline poster: logo, app icon, palette, brand feel |
-| [docs/a_polished_marketing_mockup_ui_concept_image_for.png](docs/a_polished_marketing_mockup_ui_concept_image_for.png) | Six-screen UI concept mockup. It's a visual reference only and includes some V2 features. |
+| [design/brand_guideline_poster.png](design/brand_guideline_poster.png) | Brand guideline poster: logo, app icon, palette, brand feel |
+| [design/ui_mockup_six_screens.png](design/ui_mockup_six_screens.png) | Six-screen UI concept mockup. It's a visual reference only and includes some V2 features. |
+| [docs/](docs/) | Planning and project docs: financial rules, architecture, data model, decisions, implementation and test plans, test report, changelog |
+| [design/PockBloom_Logo.png](design/PockBloom_Logo.png) | Original logo (raster) |
+| [design/PockBloom_Logo_v2.png](design/PockBloom_Logo_v2.png) | Logo v2: the original with a clearer coin and a zipper instead of the stitching; used in the app |
+| [design/PockBloom_Icon_v2.svg](design/PockBloom_Icon_v2.svg) | Vector source of the v2 app icon |
+| [app/](app/) | The Android app (Kotlin, Jetpack Compose) |
+| [licenses/](licenses/) | Licenses of bundled fonts (SIL Open Font License) |
+| [AGENTS.md](AGENTS.md) | Rules and workflow for AI agents and contributors |
 | [CLAUDE.md](CLAUDE.md) | Guidance for Claude Code working in this repo |
 
 ---

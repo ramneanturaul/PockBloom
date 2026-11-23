@@ -4,15 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-PockBloom is a native Android budgeting and savings app for teens and young adults. **No app code exists yet.** The repository holds only planning documents and design images:
+PockBloom is a native Android budgeting and savings app for teens and young adults. A single `app` module (Kotlin, Jetpack Compose) exists since M1. See [AGENTS.md](AGENTS.md) for conventions and required checks.
 
 - [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md) sets the engineering, testing and delivery standards, the milestone plan (M0–M6) and the V1 functional spec. Read it before doing any work here.
-- [docs/PockBloom_Product_Plan.md](docs/PockBloom_Product_Plan.md) is the approved product plan and brand guidelines (in Romanian). It is the primary source of truth for scope. MASTER_PROMPT governs how the work gets done.
-- `docs/*.png` holds the brand guideline poster and a six-screen UI mockup. They are design references, not proof of how the app behaves.
-
-Some files that MASTER_PROMPT names do not exist yet: `docs/PRODUCT_PLAN.md`, `docs/BRAND_GUIDELINES.md`, `docs/DECISIONS.md` and `design/`. Their content currently lives in `docs/PockBloom_Product_Plan.md` and the PNGs. If something is missing, say so; never claim to have reviewed a file that isn't there.
-
-**M0 (planning) is approved (2026-11-23). Its documents:** `docs/FINANCIAL_RULES.md` (rules R1–R13, the contract for all money logic), `DATA_MODEL.md`, `ARCHITECTURE.md`, `DECISIONS.md` (versions, conflicts, open questions Q1–Q10), `IMPLEMENTATION_PLAN.md`, `TEST_PLAN.md`, `TEST_REPORT.md`, `CHANGELOG.md`. Next is M1 (Android foundation). After every milestone, stop, report, and wait for approval.
+- [docs/PockBloom_Product_Plan.md](docs/PockBloom_Product_Plan.md) is the approved product plan and brand guidelines (in Romanian). It is the primary source of truth for scope. It stands in for the `PRODUCT_PLAN.md` / `BRAND_GUIDELINES.md` that MASTER_PROMPT names (DECISIONS D1).
+- `design/` holds the logo (`PockBloom_Logo.png`), the brand poster and the six-screen UI mockup. They are design references, not proof of how the app behaves.
+- [docs/FINANCIAL_RULES.md](docs/FINANCIAL_RULES.md) (rules R1–R13) is the approved contract for all money logic. Other M0 docs: `ARCHITECTURE.md`, `DATA_MODEL.md`, `DECISIONS.md`, `TEST_PLAN.md`.
+- Progress lives in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md). Real test results live in `docs/TEST_REPORT.md`. After every milestone, stop, report, and wait for approval.
 
 ## Working with the project owner
 
@@ -23,15 +21,19 @@ Some files that MASTER_PROMPT names do not exist yet: `docs/PRODUCT_PLAN.md`, `d
 
 ## Commands
 
-There is no Gradle project yet. Once M1 creates the Gradle wrapper, the standard tasks are:
+On macOS without a separate JDK, set `JAVA_HOME` to Android Studio's runtime first.
 
 ```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ./gradlew assembleDebug          # build the debug APK
 ./gradlew testDebugUnitTest      # JVM unit tests
 ./gradlew testDebugUnitTest --tests "*.ClassName.methodName"   # a single test
 ./gradlew lintDebug              # Android lint
+./scripts/check-permissions.sh   # APK must request no Android permissions
 ./gradlew connectedDebugAndroidTest   # Room + Compose UI tests; needs an emulator or device
 ```
+
+Notes: `compileSdk` is 37.1 (Compose 1.13 requires it), set with AGP 9's `compileSdk { version = release(37) { minorApiLevel = 1 } }`. AGP 9 has built-in Kotlin, so the app module does not apply `org.jetbrains.kotlin.android`. UI tests use the `junit4.v2` Compose rule (queued dispatcher): call `waitForIdle()` before dispatching back presses.
 
 When this section's commands change, update it with the real commands and modules.
 

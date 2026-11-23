@@ -6,14 +6,15 @@ Status of each entry: **Proposed** (M0, awaiting owner approval), **Approved**, 
 
 MASTER_PROMPT names `docs/PRODUCT_PLAN.md`, `docs/BRAND_GUIDELINES.md` and a `design/` folder. **None of them exist.** Their content currently lives in:
 - [PockBloom_Product_Plan.md](PockBloom_Product_Plan.md) (Romanian), which covers the product plan **and** the brand guidelines (section 6)
-- `docs/a_clean_modern_brand_guideline_poster_on_a_warm_o.png`, the brand poster (logo, icon, palette)
-- `docs/a_polished_marketing_mockup_ui_concept_image_for.png`, the six-screen UI mockup (labelled "visual prototype, not a functioning app")
+- `design/brand_guideline_poster.png`, the brand poster (logo, icon, palette)
+- `design/ui_mockup_six_screens.png`, the six-screen UI mockup (labelled "visual prototype, not a functioning app")
 
-Decision: treat `PockBloom_Product_Plan.md` as both PRODUCT_PLAN and BRAND_GUIDELINES. Don't duplicate it. The owner created `design/` on 2026-11-23. In M1 the two reference PNGs move there with clear names.
+Decision: treat `PockBloom_Product_Plan.md` as both PRODUCT_PLAN and BRAND_GUIDELINES. Don't duplicate it. The owner created `design/` on 2026-11-23. In M1 the two reference PNGs moved there as `design/brand_guideline_poster.png` and `design/ui_mockup_six_screens.png`. The in-app copy of the logo (`res/drawable-nodpi/pockbloom_logo.png`) has a transparent background.
 
 **Logo asset (added 2026-11-23):** `design/PockBloom_Logo.png`, 915×320 px, RGB on a cream background (no transparency). Decision:
 - The in-app logo (onboarding, splash) uses this PNG, with the background made transparent or matched to Warm Cream.
 - The pocket symbol in the file is only about 270 px wide. That is too small for a sharp adaptive launcher icon (432 px foreground) and the Play Store icon (512 px). M1 therefore redraws the **symbol as a vector drawable** (pocket, sprout, coin, sparks) in the brand colors, on a Deep Plum background as on the poster, and shows it to the owner for approval. A vector source file from the designer would still be welcome later.
+- **Logo v2 (owner request, 2026-11-23):** `design/PockBloom_Logo_v2.png` is the original PNG with only two changes: the coin is raised slightly and has a rim, an inner ring, a star stamp and a shine, so it reads clearly as a coin; and the dashed stitching on the pocket is replaced by a **zipper** (interlocking teeth along the same U-shaped route, with a slider and pull tab at the top right). Everything else (pocket shape, sprout, sparks, wordmark) is unchanged, at the owner's request. The original `design/PockBloom_Logo.png` is kept. The in-app logo is a transparent copy of v2, and the launcher icon applies the same two changes to the M1 vector pocket (source: `design/PockBloom_Icon_v2.svg`).
 
 ## D2. Conflicts between documents and how they are resolved — Approved 2026-11-23
 
@@ -29,32 +30,36 @@ Decision: treat `PockBloom_Product_Plan.md` as both PRODUCT_PLAN and BRAND_GUIDE
 | C8 | Product plan: "granular control over what is shared." | V1 shares nothing, so Privacy is an information screen plus export and delete. Sharing controls arrive with social features in V2. |
 | C9 | The product plan mentions legal review for minors. | Outside engineering scope. V1 collects no account, no legal name and no data off-device, which keeps the risk low. **Legal review is still required before any Google Play release.** |
 
-## D3. Technology versions — Proposed (to be confirmed by a real build in M1)
+## D3. Technology versions — Confirmed by a real build in M1 (2026-11-23)
 
-Checked on **2026-11-23** against official release pages. These are candidates: M1 pins them in `gradle/libs.versions.toml` only after a successful build. If a combination fails, M1 drops to the previous stable version and records it here.
+Checked on **2026-11-23** against official release pages and Google Maven / Maven Central metadata, then pinned in `gradle/libs.versions.toml` after a successful build and test run in M1. The table below lists what is actually used.
 
-| Component | Version | Source / note |
+| Component | Version | Note |
 | --- | --- | --- |
-| Android Gradle Plugin | 9.5.x | developer.android.com/build/releases/gradle-plugin. Needs Gradle ≥ 9.6.0, JDK ≥ 17, supports up to API 37. AGP 9 has built-in Kotlin support |
-| Gradle (wrapper) | 9.6.0 (AGP's documented default); newer 9.x if verified | gradle.org/releases (latest 9.9.2) |
-| JDK | 17 (CI: Temurin 17) | AGP minimum |
-| Kotlin + Compose compiler plugin | 2.4.21 | kotlinlang.org releases. The Compose compiler plugin ships with Kotlin and uses the same version |
-| KSP (for Room) | 2.3.14 | github.com/google/ksp. **Risk:** the release page doesn't state Kotlin 2.4 compatibility. KSP 2.3+ versions independently of Kotlin; M1 verifies. Fallback: Kotlin 2.3.x |
-| Compose BOM | 2026.11.01 (UI 1.13.0, Material3 1.5.0) | developer.android.com BOM mapping |
-| Activity Compose | 1.13.0 | androidx releases |
-| Lifecycle (ViewModel, runtime-compose) | 2.11.1 | androidx releases |
-| Navigation 3 | 1.2.2 | androidx releases |
-| Room | 2.8.5 | androidx releases (minSdk 23) |
-| DataStore Preferences | 1.3.0 | androidx releases |
-| kotlinx.serialization | 1.13.0 | GitHub releases (built on Kotlin 2.4.10) |
-| Coroutines, AndroidX Test, JUnit | to be looked up in M1 | not checked in M0 |
+| Android Gradle Plugin | 9.5.2 | Built-in Kotlin support; app module doesn't apply the Kotlin Android plugin |
+| Gradle (wrapper) | 9.9.2 | Latest stable; distribution checksum pinned in `gradle-wrapper.properties` |
+| JDK | Local: Android Studio's bundled JDK 25. CI: Temurin 17 | Java/Kotlin bytecode targets 17 |
+| Kotlin + Compose compiler plugin | 2.4.21 | |
+| KSP | 2.3.14 | Works with Kotlin 2.4.21 (the M0 risk did not materialize) |
+| Compose BOM | 2026.11.01 | UI 1.13.0, Material3 1.5.0 |
+| core-ktx | 1.19.1 | |
+| Activity Compose | 1.13.0 | |
+| Lifecycle | 2.11.1 | Including `lifecycle-viewmodel-navigation3` |
+| Navigation 3 | 1.2.2 | |
+| Room | 2.8.5 | Schema exported to `app/schemas/` |
+| DataStore Preferences | 1.3.0 | |
+| kotlinx.serialization | 1.13.0 | |
+| kotlinx.coroutines | 1.11.0 | |
+| JUnit | 4.13.2 | |
+| AndroidX Test (ext-junit / runner / core) | 1.3.0 / 1.7.0 / 1.7.0 | |
+| GitHub Actions | checkout v7, setup-java v6, gradle/actions v6, upload-artifact v7, android-emulator-runner v2 | Latest major tags on 2026-11-23 |
 
 ## D4. SDK levels — Approved 2026-11-23
 
 | Setting | Value | Rationale |
 | --- | --- | --- |
 | `minSdk` | **26** (Android 8.0) | AndroidX now needs at least 24. 26 adds native `java.time` without desugaring and native adaptive icons, and still covers the very large majority of active devices. |
-| `compileSdk` | **37** | Latest stable API. Compose 1.13 libraries are built against 37.1. |
+| `compileSdk` | **37.1** | Latest stable API. Changed from 37 in M1: Compose 1.13 libraries refuse to build against anything older than 37.1. Only affects which APIs the code may use, not which phones it runs on. |
 | `targetSdk` | **36** | Meets Google Play's requirement for new apps (API 36+ since 31 Aug 2026). Can move to 37 after its behavior changes are tested. |
 
 ## D5. Architecture choices — Approved 2026-11-23
@@ -96,7 +101,7 @@ All questions are settled: Q1, Q5, Q6 and Q10 were answered by the owner; the ot
 | Q2 | When the currency changes and records exist: keep old records unconverted and exclude them from totals (R11.5)? | Yes, as written |
 | Q3 | Coins in V1: earned-only, no spending, no shop? (C1) | Yes |
 | Q4 | No notifications in V1? (C3) | No notifications |
-| Q5 | Do you have the logo/icon as a **vector file** (SVG/AI/Figma) or high-resolution PNG? | ✅ **Answered 2026-11-23:** `design/PockBloom_Logo.png` (see D1) |
+| Q5 | Do you have the logo/icon as a **vector file** (SVG/AI/Figma) or high-resolution PNG? | ✅ **Answered 2026-11-23:** `design/PockBloom_Logo.png` (see D1). Logo v2 and launcher icon approved by the owner (2026-11-23) |
 | Q6 | App package name (`applicationId`), which can't be changed after a Play Store release. Do you own a domain? | ✅ **Answered 2026-11-23:** `com.pockbloom.app`, no own domain |
 | Q7 | Streak qualifying actions: transaction, allocation, or tapping "Daily check-in" (R10.1)? | Yes, as written |
 | Q8 | Calendar "on track" threshold: up to 85% of the prorated budget (R9)? | 85% |
