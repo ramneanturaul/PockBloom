@@ -42,7 +42,7 @@ Package root and `applicationId`: `com.pockbloom.app` (confirmed by the owner, Q
 app/src/main/java/com/pockbloom/app/
 ├── PockBloomApplication.kt      // creates AppContainer
 ├── MainActivity.kt              // single activity, hosts Compose
-├── di/AppContainer.kt           // manual dependency wiring
+├── di/AppContainer.kt           // manual dependency wiring; DataGraph = everything bound to one database file
 ├── core/
 │   ├── designsystem/            // PockBloomTheme, Color, Type, Shape, components (cards, buttons, progress, empty state)
 │   ├── navigation/              // route keys, NavDisplay host, bottom bar
@@ -53,6 +53,7 @@ app/src/main/java/com/pockbloom/app/
 │   ├── preferences/             // UserPreferencesDataSource (DataStore)
 │   ├── files/                   // GoalImageStore
 │   ├── export/                  // JSON export (M6)
+│   ├── demo/                    // sample data for the separate demo database (M6)
 │   └── repository/              // *RepositoryImpl
 ├── domain/
 │   ├── model/                   // Money, Transaction, Category, Goal, Allocation, Streak...

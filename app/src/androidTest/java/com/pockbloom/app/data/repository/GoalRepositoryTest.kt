@@ -63,6 +63,9 @@ class GoalRepositoryTest {
     private val settings = object : UserSettingsRepository {
         override val settings = MutableStateFlow(UserSettings())
         override suspend fun setLastCategory(type: TransactionType, categoryId: Long) = Unit
+        override suspend fun setNickname(nickname: String) = Unit
+        override suspend fun setActiveCurrency(currency: com.pockbloom.app.domain.money.SupportedCurrency) = Unit
+        override suspend fun setOnboardingCompleted(completed: Boolean) = Unit
     }
     private val noImages = object : GoalImageStore {
         override suspend fun import(sourceUri: String): String? = null

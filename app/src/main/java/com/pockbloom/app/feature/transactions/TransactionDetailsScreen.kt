@@ -1,5 +1,6 @@
 package com.pockbloom.app.feature.transactions
 
+import com.pockbloom.app.core.designsystem.component.PockTextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +12,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -99,12 +99,12 @@ fun TransactionDetailsScreen(transactionId: String, onEdit: (String) -> Unit, on
                         title = { Text(stringResource(R.string.delete_transaction_title)) },
                         text = { Text(stringResource(R.string.delete_transaction_message, amount)) },
                         confirmButton = {
-                            TextButton(
+                            PockTextButton(
                                 onClick = { confirmDelete = false; viewModel.delete() },
                                 modifier = Modifier.testTag("confirm_delete"),
                             ) { Text(stringResource(R.string.action_delete)) }
                         },
-                        dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
+                        dismissButton = { PockTextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
                     )
                 }
             }

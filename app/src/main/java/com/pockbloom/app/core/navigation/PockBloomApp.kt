@@ -28,6 +28,8 @@ import com.pockbloom.app.feature.goals.GoalEditorScreen
 import com.pockbloom.app.feature.goals.GoalMoneyScreen
 import com.pockbloom.app.feature.goals.GoalsScreen
 import com.pockbloom.app.feature.rewards.RewardsScreen
+import com.pockbloom.app.feature.settings.CurrencyScreen
+import com.pockbloom.app.feature.settings.PrivacyScreen
 import com.pockbloom.app.feature.settings.ProfileScreen
 import com.pockbloom.app.feature.budget.AffordabilityScreen
 import com.pockbloom.app.feature.budget.BudgetScreen
@@ -105,6 +107,8 @@ fun PockBloomApp() {
                         onBudget = { backStack.add(BudgetRoute) },
                         onCategories = { backStack.add(CategoriesRoute) },
                         onTransactions = { backStack.add(TransactionListRoute) },
+                        onCurrency = { backStack.add(CurrencyRoute) },
+                        onPrivacy = { backStack.add(PrivacyRoute) },
                     )
                 }
                 entry<AddTransactionRoute> { key ->
@@ -136,6 +140,8 @@ fun PockBloomApp() {
                 entry<TransactionListRoute> { TransactionListScreen(onOpen = { backStack.add(TransactionDetailsRoute(it)) }, onClose = back) }
                 entry<CategoriesRoute> { CategoriesScreen(onClose = back) }
                 entry<BudgetRoute> { BudgetScreen(onClose = back) }
+                entry<CurrencyRoute> { CurrencyScreen(onClose = back) }
+                entry<PrivacyRoute> { PrivacyScreen(onClose = back) }
                 entry<WeeklyTargetRoute> { WeeklyTargetScreen(onClose = back) }
                 entry<GoalEditorRoute> { key ->
                     GoalEditorScreen(

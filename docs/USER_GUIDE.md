@@ -1,8 +1,18 @@
 # PockBloom — User Guide
 
-**Applies to:** the current development build (milestone M5). Features from later milestones are marked as coming.
+**Applies to:** PockBloom 1.0.0 (milestone M6).
 
 PockBloom helps you plan your money. Everything you see is based only on what you log yourself. The app never connects to a bank and never moves real money.
+
+## First start
+
+The first time you open PockBloom, a short setup appears. Only the currency is needed; everything else can be skipped.
+1. **Welcome**: your data stays on this phone. Tap **Let's start**.
+2. **About you**: a nickname for greetings (not your real name) and your currency (RON, EUR, USD or GBP).
+3. **Your plan**: your monthly budget and how much money you have right now. The second one is saved as your *starting balance*: it counts in your tracked balance, but not as income this month.
+4. **Your first goal**: what you're saving for and how much it costs, or **Skip for now**.
+
+Tap **Finish** and Home opens. The setup doesn't come back unless you use **Delete all data**.
 
 ## The Home screen
 
@@ -122,6 +132,17 @@ On Home, tap **Can I afford it?**. Type the price (and, if you like, what it is)
 - It also shows your free balance after the purchase and whether you'd still reach this week's savings target.
 - It's guidance, not a rule. Nothing is recorded. **Not now** closes it. **Record this expense** opens the add-expense form with the price and name filled in; pick a category and tap **Save expense** if you bought it.
 
-## Coming in later updates
+## Profile and settings
 
-- Onboarding, nickname, currency, privacy, export, delete all data and demo mode (M6)
+Tap **Profile** in the bottom bar.
+- **Nickname**: change or remove the name Home greets you with (up to 20 characters).
+- **Monthly budget**, **Categories** and **All transactions**: as described above.
+- **Currency**: pick the currency for new records and totals. If you already have records, PockBloom asks first: your old records stay in their currency and are never converted; totals only count the new currency. Switch back and they count again.
+- **Privacy**: what PockBloom does (and doesn't do) with your data.
+- **Export my data**: Android's "save file" screen opens; choose a folder (for example Downloads) and tap **Save**. You get a `.json` file with all your records. Photos are not included.
+- **Demo mode**: shows sample data so you can explore without touching your own. A red "Demo mode · sample data" banner reminds you. Turn it off in Profile to get your own data back, exactly as it was. Sample data is fresh each time you turn demo mode on.
+- **Delete all data**: removes all your records, photos, streaks, coins and settings from this phone. You'll be asked twice. Afterwards the first-start setup appears again. Export first if you want a copy.
+
+## Privacy in short
+
+Your data is stored only on this phone. There's no account, no internet connection, no ads and no tracking. PockBloom doesn't copy your data to cloud backups; use **Export my data** if you want a copy. Uninstalling the app also removes everything.

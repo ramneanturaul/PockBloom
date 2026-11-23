@@ -25,6 +25,7 @@ import com.pockbloom.app.domain.repository.CategoryRemoval
 import com.pockbloom.app.domain.repository.CategoryRepository
 import com.pockbloom.app.domain.repository.GamificationRepository
 import com.pockbloom.app.domain.repository.RecordOutcome
+import com.pockbloom.app.domain.repository.RecordsRepository
 import com.pockbloom.app.domain.repository.GoalLedgerRepository
 import com.pockbloom.app.domain.repository.GoalRepository
 import com.pockbloom.app.domain.repository.TransactionRepository
@@ -170,4 +171,9 @@ class RoomGamificationRepository(private val db: PockBloomDatabase) : Gamificati
         }
         RecordOutcome(isNewDay, granted)
     }
+}
+
+class RoomRecordsRepository(db: PockBloomDatabase) : RecordsRepository {
+    private val dao = db.recordsDao()
+    override suspend fun hasFinancialRecords(): Boolean = dao.financialRecordCount() > 0
 }

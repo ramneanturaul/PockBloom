@@ -1,5 +1,6 @@
 package com.pockbloom.app.feature.goals
 
+import com.pockbloom.app.core.designsystem.component.PockTextButton
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -25,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -120,11 +120,11 @@ fun GoalDetailsScreen(
                 )
             },
             confirmButton = {
-                TextButton(onClick = { confirmDelete = false; viewModel.delete() }, modifier = Modifier.testTag("confirm_delete_goal")) {
+                PockTextButton(onClick = { confirmDelete = false; viewModel.delete() }, modifier = Modifier.testTag("confirm_delete_goal")) {
                     Text(stringResource(R.string.action_delete))
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { PockTextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 
@@ -135,11 +135,11 @@ fun GoalDetailsScreen(
             title = { Text(stringResource(R.string.goal_undo_title)) },
             text = { Text(stringResource(R.string.goal_undo_message, MoneyFormatter.format(undoEntry.allocation.amount, undoEntry.allocation.currencyCode))) },
             confirmButton = {
-                TextButton(onClick = { viewModel.undo(undoEntry.allocation.id); confirmUndo = null }, modifier = Modifier.testTag("confirm_undo")) {
+                PockTextButton(onClick = { viewModel.undo(undoEntry.allocation.id); confirmUndo = null }, modifier = Modifier.testTag("confirm_undo")) {
                     Text(stringResource(R.string.action_undo))
                 }
             },
-            dismissButton = { TextButton(onClick = { confirmUndo = null }) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { PockTextButton(onClick = { confirmUndo = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 
@@ -148,7 +148,7 @@ fun GoalDetailsScreen(
         AlertDialog(
             onDismissRequest = viewModel::dismissUndoError,
             text = { Text(undoError?.let { ledgerErrorText(it) } ?: stringResource(R.string.error_save_failed)) },
-            confirmButton = { TextButton(onClick = viewModel::dismissUndoError) { Text(stringResource(R.string.action_done)) } },
+            confirmButton = { PockTextButton(onClick = viewModel::dismissUndoError) { Text(stringResource(R.string.action_done)) } },
         )
     }
 
@@ -269,7 +269,7 @@ private fun HistoryRow(entry: LedgerEntry, enabled: Boolean, onUndo: () -> Unit)
         }
         if (entry.canReverse && enabled) {
             val description = stringResource(R.string.goal_undo_cd, amount)
-            TextButton(
+            PockTextButton(
                 onClick = onUndo,
                 modifier = Modifier.testTag("undo_${a.id}").semantics { this.contentDescription = description },
             ) { Text(stringResource(R.string.action_undo)) }
@@ -292,10 +292,9 @@ private fun Celebration(title: String, onDismiss: () -> Unit) {
         title = { Text(stringResource(R.string.goal_celebration_title), textAlign = TextAlign.Center) },
         text = { Text(stringResource(R.string.goal_celebration_message, title), textAlign = TextAlign.Center) },
         confirmButton = {
-            // Deep Plum text: lilac on mint would be too faint to read.
-            TextButton(
+            // PockTextButton is Deep Plum: lilac on mint would be too faint to read.
+            PockTextButton(
                 onClick = onDismiss,
-                colors = ButtonDefaults.textButtonColors(contentColor = PockColors.DeepPlum),
                 modifier = Modifier.testTag("celebration_ok"),
             ) { Text(stringResource(R.string.action_yay)) }
         },

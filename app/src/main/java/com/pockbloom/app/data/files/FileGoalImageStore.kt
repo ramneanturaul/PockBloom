@@ -44,6 +44,11 @@ class FileGoalImageStore(context: Context) : GoalImageStore {
         resolve(path)?.delete()
     }
 
+    /** R13.1 "Delete all data": removes the whole image folder. */
+    fun deleteAll() {
+        File(filesDir, DIRECTORY).deleteRecursively()
+    }
+
     /** The stored file, or null if it is missing (the UI then shows a placeholder). */
     fun fileFor(path: String): File? = resolve(path)?.takeIf { it.isFile }
 

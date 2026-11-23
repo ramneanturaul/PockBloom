@@ -342,3 +342,63 @@ The price field at first showed the currency only after the first check; it now 
 | Real phone, TalkBack | NOT RUN | No device connected; TalkBack is planned for M6 (MT-23). Labels are checked by UI tests through their content descriptions |
 | Streaks over several real days, 7/30-day milestones in the app | NOT RUN manually | Covered by unit tests with a fixed clock; the emulator run covered day 1 only |
 | MT-15 "fits"/"tight"/"over plan" on the emulator | NOT RUN manually | Covered by unit tests and the worked example; on the emulator only "more than free balance" and "no budget" (UI test) were seen |
+
+## M6 — 2026-11-23
+
+**Environment:** same as M5 (macOS arm64, Android Studio JDK 25.0.4, Gradle 9.9.2, AGP 9.5.2, Kotlin 2.4.21). Emulator `Medium_Phone_API_37.0` (Android 17). Branch `m6-stabilization` (M5 was merged into `main` and pushed before starting). App version 1.0.0.
+**Final run:** `./gradlew clean assembleDebug testDebugUnitTest lintDebug connectedDebugAndroidTest` and `./scripts/check-permissions.sh`, finished 20:40 EET; then the emulator suite a second time: 73/73 both times.
+
+### Build, lint and static checks
+
+| Test | Result | Status |
+| --- | --- | --- |
+| `assembleDebug` | `app-debug.apk` produced (≈23 MB), version 1.0.0 | PASS |
+| `lintDebug` | 0 errors; 1 warning `OldTargetApi` (intentional, D4). `PluralsCandidate` and `UseKtx` warnings found during M6 were fixed | PASS |
+| `check-permissions.sh` | No Android permissions (export uses Android's file picker) | PASS |
+| Room schema | Unchanged (version 1); no migration needed | PASS |
+
+### JVM unit tests: 283 run, 283 passed, 0 failed
+
+| Suite | Tests | Covers | Status |
+| --- | --- | --- | --- |
+| `SettingsUseCasesTest` | 9 | Onboarding with nothing filled in; full onboarding (nickname trimmed, EUR, budget for this month in EUR, starting balance in the system category dated today, first goal); **R6.4 starting balance in T but not in income this month**; invalid fields reported and **nothing written**; goal validated only when started; **R11.4** change without records; **R11.5** confirmation needed with records; **R11.3/R11.5 no amount changes, totals only in the active currency, switching back restores them**; nickname rules | PASS |
+| `SettingsViewModelsTest` | 7 | Onboarding steps, per-step validation, back keeps input, finish; skip goal; nickname too long refused; export done/failed; demo and delete call the data controls, failures shown; currency direct change; confirmation, cancel and confirm | PASS |
+| `JsonExportFormatTest` | 4 | Every record encoded and decoded unchanged; amounts as integer minor units; format name and version; **no derived totals**; file name | PASS |
+| M1–M5 suites | 263 | unchanged | PASS |
+
+### Instrumented tests on emulator: 73 run, 73 passed, 0 failed (twice)
+
+| Suite | Tests | Covers | Status |
+| --- | --- | --- | --- |
+| `DataLifecycleTest` (real app container and database files) | 5 | **R13.2** export to a file contains exactly the stored records and settings; **R13.3** demo uses a separate database, sample data conserves money (F + Σ saved = T, F ≥ 0), 4-day streak, turning it off returns the real data unchanged; demo data is fresh every time; **R13.1** delete all empties both databases, preferences and photos, fresh default categories; **regression: data saved right after a reset and demo switches is still there 6 seconds later** | PASS |
+| `OnboardingFlowTest` (real app) | 3 | **U2** onboarding with validation, Home "Hi, Ana!", EUR, starting balance in tracked balance not income, recreated activity goes straight to Home; rotation keeps the nickname on step 2; skipping everything finishes | PASS |
+| `SettingsFlowTest` (real app) | 5 | Nickname too long refused, saved one shown on Home; currency change with records asks, cancel keeps RON, confirm changes to EUR and the stored RON amount is unchanged; demo on shows banner and sample goals, off brings the real 77.00 back; delete all needs two confirmations then shows onboarding with no data; privacy screen | PASS |
+| M1–M5 suites | 60 | unchanged; they now start with onboarding marked as done, and the navigation test waits for Home (the app first opens its database) | PASS |
+
+**Failures found and fixed during M6:**
+1. **Real defect:** in the first design the old database was closed a few seconds after "Delete all data" or a demo switch. The emulator tests showed that closing it after the file had been deleted and recreated could make SQLite remove the new file's journal, so data saved right after a reset disappeared. Fixed by keeping both databases open and emptying them instead of deleting files (DECISIONS D12.2); a regression test covers it.
+2. `DataLifecycleTest` didn't start because JUnit test methods must return nothing (`runBlocking<Unit>`).
+3. The onboarding "skip" test checked the budget card before Home had finished loading; it now waits for it.
+4. `GoalRepositoryTest`'s hand-written settings fake needed the three new settings methods.
+
+### Manual checks on emulator (performed by the agent, via screenshots)
+
+| Check | Result | Status |
+| --- | --- | --- |
+| MT-02 fresh install | Uninstalled, installed the APK: onboarding welcome with the privacy card; steps 2–4 with "Step x of 4", currency radio buttons, RON suffix; after **Finish**: "Hi, Ana! 👋", available 350.00 RON, about 43.75 RON per day (8 days left), income this month 0.00 | PASS |
+| Profile | Nickname, Your money (budget, categories, transactions, currency "RON · Romanian leu"), Your data (privacy, export, demo switch, delete all) | PASS |
+| MT-19 demo mode | Banner, available 150.00 RON, budget 600, income 400, expenses 180, 4-day streak; off → Ana's 350.00 RON back | PASS |
+| MT-17 export | Android's save screen in Downloads, **Save** → "Your data was saved. ✓"; `pockbloom-export-2026-11-23.json` (12.8 KB) with `"isDemoData": true` (exported while demo was on) | PASS |
+| Landscape | Home readable, content scrolls under the bottom bar | PASS |
+| MT-22 small screen (720×1280, 320 dpi) | Profile and bottom bar fit; long subtitles wrap | PASS |
+
+### Not run
+
+| Test | Status | Reason |
+| --- | --- | --- |
+| GitHub Actions for `m6-stabilization` | NOT RUN | Branch not pushed yet (pushed on approval) |
+| Real phone | NOT RUN | No device connected; instructions are in README ("Install the debug APK on a phone") |
+| MT-23 TalkBack | NOT RUN | TalkBack wasn't turned on; labels are checked by UI tests through content descriptions only |
+| MT-18 and MT-16 by hand | NOT RUN manually | Covered by `SettingsFlowTest` and `DataLifecycleTest` on the emulator |
+| "Remove animations" with the goal celebration | NOT RUN | Carried over from M4 |
+| Import | NOT BUILT | Stretch goal (D5.12) |

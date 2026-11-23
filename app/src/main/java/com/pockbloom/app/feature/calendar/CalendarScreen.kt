@@ -1,5 +1,6 @@
 package com.pockbloom.app.feature.calendar
 
+import com.pockbloom.app.core.designsystem.component.PockTextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -20,7 +21,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -151,7 +151,7 @@ private fun ColumnScope.MonthHeader(state: CalendarUiState.Content, onPrevious: 
         }
     }
     if (!state.isShowingToday) {
-        TextButton(onClick = onToday, modifier = Modifier.align(Alignment.CenterHorizontally).testTag(CalendarTags.TODAY)) {
+        PockTextButton(onClick = onToday, modifier = Modifier.align(Alignment.CenterHorizontally).testTag(CalendarTags.TODAY)) {
             Text(stringResource(R.string.calendar_go_to_today))
         }
     }

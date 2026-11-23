@@ -8,7 +8,11 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.pockbloom.app.MainActivity
 import com.pockbloom.app.core.common.TestTags
+import com.pockbloom.app.testing.ResetAppDataRule
+import androidx.compose.ui.test.hasTestTag
+import org.junit.Before
 import org.junit.Rule
+import org.junit.rules.RuleChain
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -16,8 +20,16 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class NavigationTest {
 
+    private val reset = ResetAppDataRule()
+    private val compose = createAndroidComposeRule<MainActivity>()
+
     @get:Rule
-    val compose = createAndroidComposeRule<MainActivity>()
+    val rules: RuleChain = RuleChain.outerRule(reset).around(compose)
+
+    /** The app first opens its database and reads the settings (M6), then shows Home. */
+    @Before fun waitForHome() {
+        compose.waitUntilExactlyOneExists(hasTestTag(TestTags.screen("home")), 10_000)
+    }
 
     @Test
     fun appOpensOnHome() {

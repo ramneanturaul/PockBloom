@@ -1,5 +1,6 @@
 package com.pockbloom.app.feature.transactions
 
+import com.pockbloom.app.core.designsystem.component.PockTextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -26,7 +27,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -255,11 +255,11 @@ private fun TransactionDatePicker(
     DatePickerDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = { pickerState.selectedDateMillis?.let { onPick(utcMillisToDate(it)) } ?: onDismiss() }) {
+            PockTextButton(onClick = { pickerState.selectedDateMillis?.let { onPick(utcMillisToDate(it)) } ?: onDismiss() }) {
                 Text(stringResource(R.string.action_save))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+        dismissButton = { PockTextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     ) {
         DatePicker(state = pickerState)
     }

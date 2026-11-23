@@ -1,5 +1,6 @@
 package com.pockbloom.app.feature.dashboard
 
+import com.pockbloom.app.core.designsystem.component.PockTextButton
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,7 +23,6 @@ import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -39,6 +39,7 @@ import com.pockbloom.app.R
 import com.pockbloom.app.core.common.TestTags
 import com.pockbloom.app.core.designsystem.PockColors
 import com.pockbloom.app.core.designsystem.PockSpacing
+import com.pockbloom.app.core.designsystem.component.DemoModeBanner
 import com.pockbloom.app.core.designsystem.component.EmptyState
 import com.pockbloom.app.core.designsystem.component.ErrorState
 import com.pockbloom.app.core.designsystem.component.LoadingState
@@ -80,6 +81,7 @@ fun HomeScreen(
     val rewardsViewModel: RewardsViewModel = viewModel { RewardsViewModel(container.observeRewards, container.gamification) }
     val rewards by rewardsViewModel.uiState.collectAsStateWithLifecycle()
     val checkIn by rewardsViewModel.checkIn.collectAsStateWithLifecycle()
+    val settings by container.userSettingsRepository.settings.collectAsStateWithLifecycle(initialValue = null)
 
     Column(
         modifier = modifier
@@ -90,8 +92,9 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(PockSpacing.md),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            val nickname = settings?.nickname.orEmpty()
             Text(
-                stringResource(R.string.home_greeting),
+                if (nickname.isEmpty()) stringResource(R.string.home_greeting) else stringResource(R.string.home_greeting_name, nickname),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
@@ -101,6 +104,7 @@ fun HomeScreen(
                 modifier = Modifier.widthIn(max = 130.dp),
             )
         }
+        if (settings?.demoModeEnabled == true) DemoModeBanner()
         when (val s = state) {
             HomeUiState.Loading -> LoadingState(Modifier.height(240.dp))
             HomeUiState.Error -> ErrorState(stringResource(R.string.state_error_message), onRetry = viewModel::retry)
@@ -190,7 +194,7 @@ private fun DashboardContent(
             modifier = Modifier.weight(1f).semantics { heading() },
         )
         if (dashboard.hasAnyTransaction) {
-            TextButton(onClick = onSeeAll, modifier = Modifier.testTag("see_all_transactions")) {
+            PockTextButton(onClick = onSeeAll, modifier = Modifier.testTag("see_all_transactions")) {
                 Text(stringResource(R.string.action_see_all))
             }
         }
@@ -284,7 +288,7 @@ private fun GoalsCard(dashboard: Dashboard, onOpenGoal: (String) -> Unit, onCrea
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             if (dashboard.goals.isNotEmpty()) {
-                TextButton(onClick = onSeeGoals, modifier = Modifier.testTag("see_all_goals")) { Text(stringResource(R.string.action_see_all)) }
+                PockTextButton(onClick = onSeeGoals, modifier = Modifier.testTag("see_all_goals")) { Text(stringResource(R.string.action_see_all)) }
             }
         }
         Text(

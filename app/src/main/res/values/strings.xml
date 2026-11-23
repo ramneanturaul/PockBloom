@@ -33,6 +33,7 @@
 
     <!-- Home / dashboard (FINANCIAL_RULES R6) -->
     <string name="home_greeting">Hi there! 👋</string>
+    <string name="home_greeting_name">Hi, %1$s! 👋</string>
     <string name="home_available_to_spend">Available to spend</string>
     <string name="home_daily_guide">About %1$s per day for the rest of the month</string>
     <string name="home_budget_label">Monthly budget</string>
@@ -371,7 +372,92 @@
     <string name="afford_status_no_budget">No budget</string>
     <string name="afford_failed">Something went wrong while checking. Please try again.</string>
 
-    <!-- Placeholders for later milestones -->
+    <!-- Onboarding (M6) -->
+    <string name="onboarding_step">Step %1$d of %2$d</string>
+    <string name="onboarding_welcome_title">Grow your money. Grow your world.</string>
+    <string name="onboarding_welcome_message">Plan your budget, save for things you love and build good money habits, one small step at a time.</string>
+    <string name="onboarding_privacy_title">Your data stays on this phone</string>
+    <string name="onboarding_privacy_message">PockBloom has no account and no internet connection. Everything you enter is stored only on this device. It never connects to a bank and never moves real money.</string>
+    <string name="onboarding_start">Let\'s start</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_finish">Finish</string>
+    <string name="onboarding_skip_goal">Skip for now</string>
+    <string name="onboarding_about_title">About you</string>
+    <string name="onboarding_nickname">Nickname (optional)</string>
+    <string name="onboarding_nickname_hint">Just a name for greetings. No need for your real name.</string>
+    <string name="onboarding_currency">Your currency</string>
+    <string name="onboarding_currency_hint">You can change it later in Profile.</string>
+    <string name="onboarding_plan_title">Your plan</string>
+    <string name="onboarding_budget">Monthly budget (optional)</string>
+    <string name="onboarding_budget_hint">How much you plan to spend this month. You can set it later.</string>
+    <string name="onboarding_starting_balance">How much money do you have right now? (optional)</string>
+    <string name="onboarding_starting_balance_hint">Saved as your starting balance. It doesn\'t count as income this month.</string>
+    <string name="onboarding_goal_title">Your first goal</string>
+    <string name="onboarding_goal_message">What would you love to save for? You can add a photo later.</string>
+    <string name="onboarding_goal_name">What are you saving for?</string>
+    <string name="onboarding_goal_amount">How much does it cost?</string>
+    <plurals name="error_nickname_too_long">
+        <item quantity="one">Please keep it to %1$d character or fewer.</item>
+        <item quantity="other">Please keep it to %1$d characters or fewer.</item>
+    </plurals>
+    <string name="currency_ron">RON · Romanian leu</string>
+    <string name="currency_eur">EUR · Euro</string>
+    <string name="currency_usd">USD · US dollar</string>
+    <string name="currency_gbp">GBP · British pound</string>
+
+    <!-- Profile and settings (M6) -->
+    <string name="profile_nickname">Nickname</string>
+    <string name="profile_nickname_empty">Not set. Tap to add one.</string>
+    <string name="profile_section_money">Your money</string>
+    <string name="profile_section_data">Your data</string>
+    <string name="profile_currency">Currency</string>
+    <string name="profile_privacy">Privacy</string>
+    <string name="profile_privacy_subtitle">What PockBloom does with your data</string>
+    <string name="profile_export">Export my data</string>
+    <string name="profile_export_subtitle">Save all your records as a JSON file</string>
+    <string name="profile_demo">Demo mode</string>
+    <string name="profile_demo_on">On · showing sample data</string>
+    <string name="profile_demo_off">Off · try the app with sample data</string>
+    <string name="profile_delete_all">Delete all data</string>
+    <string name="profile_delete_all_subtitle">Start again from the beginning</string>
+    <string name="profile_working">Just a moment…</string>
+    <string name="profile_version">PockBloom version %1$s</string>
+    <string name="export_working">Saving your file…</string>
+    <string name="export_done">Your data was saved. ✓</string>
+    <string name="export_failed">The file couldn\'t be saved. Please try again.</string>
+    <string name="demo_on_title">Turn on demo mode?</string>
+    <string name="demo_on_message">PockBloom will show sample data so you can explore. Your real data stays safe and untouched, and comes back when you turn demo mode off.</string>
+    <string name="demo_on_confirm">Show sample data</string>
+    <string name="demo_off_title">Turn off demo mode?</string>
+    <string name="demo_off_message">The sample data will be removed and your own data will come back.</string>
+    <string name="demo_off_confirm">Back to my data</string>
+    <string name="demo_banner_title">Demo mode · sample data</string>
+    <string name="demo_banner_message">Nothing here is yours. Your real data is safe. Turn demo mode off in Profile.</string>
+    <string name="delete_all_title">Delete all data?</string>
+    <string name="delete_all_message">This removes all your transactions, budgets, goals, photos, streaks, coins and settings from this phone.</string>
+    <string name="delete_all_continue">Continue</string>
+    <string name="delete_all_final_title">Are you sure?</string>
+    <string name="delete_all_final_message">This can\'t be undone. If you want a copy, export your data first.</string>
+    <string name="delete_all_confirm">Delete everything</string>
+    <string name="currency_intro">Choose the currency for new records and totals.</string>
+    <string name="currency_note">PockBloom never converts amounts. Records keep the currency they were created in.</string>
+    <string name="currency_changed">Done! Totals now use %1$s.</string>
+    <string name="currency_confirm_title">Switch to %1$s?</string>
+    <string name="currency_confirm_message">Your existing records stay in %1$s and won\'t be converted. Totals will only include records in %2$s. Switching back makes them count again.</string>
+    <string name="currency_confirm_action">Switch to %1$s</string>
+    <string name="privacy_local_title">Stored only on this phone</string>
+    <string name="privacy_local">Your records live in PockBloom\'s private storage on this device. There is no account, no cloud and no internet permission.</string>
+    <string name="privacy_no_bank_title">No bank, no real money</string>
+    <string name="privacy_no_bank">PockBloom never connects to a bank and never moves money. Budgets, savings and coins are plans and points inside the app.</string>
+    <string name="privacy_no_tracking_title">No ads, no tracking</string>
+    <string name="privacy_no_tracking">There are no ads, no analytics and nothing is shared with anyone.</string>
+    <string name="privacy_photos_title">Goal photos</string>
+    <string name="privacy_photos">When you pick a photo, Android shows only that photo to PockBloom. A smaller copy is kept inside the app.</string>
+    <string name="privacy_backup_title">Backups</string>
+    <string name="privacy_backup">PockBloom doesn\'t copy your data to cloud backups. To keep a copy, use Export my data and choose where to save the file.</string>
+    <string name="privacy_delete_title">Deleting your data</string>
+    <string name="privacy_delete">Delete all data in Profile removes everything from this phone. Uninstalling the app does the same.</string>
+
+    <!-- Vision Board -->
     <string name="vision_board_title">Vision Board</string>
-    <string name="coming_soon_profile_more">Nickname, currency, privacy, data export and demo mode are coming in M6.</string>
 </resources>

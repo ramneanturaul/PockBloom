@@ -1,7 +1,6 @@
 package com.pockbloom.app
 
 import android.app.Application
-import com.pockbloom.app.data.local.DefaultCategories
 import com.pockbloom.app.di.AppContainer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,8 +18,7 @@ class PockBloomApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
-        applicationScope.launch {
-            DefaultCategories.seedIfEmpty(container.database.categoryDao(), container.clock.nowMillis())
-        }
+        // Opens the real or demo database (R13.3) and seeds the default categories; the UI waits for it.
+        applicationScope.launch { container.start() }
     }
 }

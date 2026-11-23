@@ -136,6 +136,17 @@ All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R1
 7. **"Record this expense"** closes the check and opens the add-expense form with the price and the product name (as description) filled in. No category is chosen and nothing is saved until the user taps **Save expense**.
 8. **No change to the database schema** (still version 1): the three gamification tables were already created in M1.
 
+## D12. M6 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M6)
+
+1. **Onboarding** has four steps: welcome with the "your data stays on this phone" explanation; nickname (optional, up to 20 characters) and currency; monthly budget and starting balance (both optional); first goal (optional, "Skip for now"). Nothing is saved until **Finish**; onboarding is marked complete last, so if anything fails it shows again. The starting balance is not a streak action and doesn't earn "First Step" (it isn't something the user logged in the app).
+2. **Databases stay open.** The real and the demo database are each opened once and stay open while the app runs. "Delete all data" and turning demo mode off **empty** the tables (Room also compacts the file) instead of deleting the files. Found during M6 testing: closing an old connection after a file had been deleted and recreated could remove the new file's journal and lose data saved right after a reset. A regression test covers it.
+3. **After "Delete all data" or a demo switch** the app rebuilds all screens (fresh screens and ViewModels), so nothing from the previous data stays visible.
+4. **Demo mode** fills the demo database with fresh sample data every time it is turned on, in the active currency (two months of income and expenses, a 600 budget, three goals with one completed, a weekly target, a 4-day streak). A red "Demo mode · sample data" banner shows on Home and Profile. Nickname and currency are shared with the real data (they are settings, not records). Photos added to demo goals stay in the app's photo folder until "Delete all data".
+5. **Export** writes one JSON file (format `pockbloom-export`, version 1) with the settings (nickname, currency), every table as stored, and a flag for demo data. Photos are not included; a goal keeps only its internal file name. Import was not built (D5.12).
+6. **Currency change** with existing records asks first (R11.5) and never converts. "Records" means any transaction, goal, budget or weekly target.
+7. **Accessibility:** text-only buttons are now Deep Plum instead of lilac (the contrast issue carried over from M2). Counted texts use plurals ("1 day", "5 coins").
+8. **Version 1.0.0** (version code 1), shown at the bottom of Profile.
+
 ## Open questions for the owner
 
 All questions are settled: Q1, Q5, Q6 and Q10 were answered by the owner; the others use their default, accepted with the M0 approval on 2026-11-23.

@@ -151,6 +151,37 @@ Each item will be expanded in M2–M6 with the format below. Example:
 > **Then:** check `100` again and tap **Record this expense**. **Expect:** the add form opens with 100.00 and "Sneakers" filled in; nothing is saved until you choose a category and tap **Save expense**.
 > **Failure looks like:** a transaction appears without pressing Save, the message sounds like a verdict ("you can't afford this"), or the numbers don't match Home.
 
+### M6 manual checks (written 2026-11-23)
+
+> **MT-02 Onboarding**
+> **Start:** app just installed (or after MT-18). **Do:** open PockBloom → **Let's start** → nickname `Ana`, keep **RON** → **Next** → budget `500`, money right now `350` → **Next** → goal `Headphones`, `200` → **Finish**.
+> **Expect:** Home says "Hi, Ana! 👋", available to spend 350.00 RON, income this month 0.00 RON, tracked balance 350.00 RON; Goals shows Headphones. Close the app from Recents and open it again: Home opens directly, no setup. Also try: rotate the phone on step 2 (the nickname stays), type `0` as budget (a message appears and you stay on the step), **Skip for now** on step 4 (no goal is created).
+> **Failure looks like:** the setup appears again after restarting, the starting balance shows as income this month, or a goal is created after skipping.
+
+> **MT-16 Currency change**
+> **Start:** at least one transaction in RON. **Do:** Profile → **Currency** → **EUR**.
+> **Expect:** "Switch to EUR?" with "Your existing records stay in RON and won't be converted…". **Cancel** keeps RON. **Switch to EUR**: "Done! Totals now use EUR."; Home shows 0.00 EUR totals; All transactions still lists the RON entries with their own amounts and "not included in totals". Switch back to RON: the totals return.
+> **Failure looks like:** any amount changes, or RON records are added into EUR totals.
+
+> **MT-17 Export**
+> **Do:** Profile → **Export my data** → Android's save screen opens (no permission question) → **Save**.
+> **Expect:** "Your data was saved. ✓". The file `pockbloom-export-<date>.json` is in the chosen folder; opened in a text app it lists your transactions with amounts in bani/cents (`"amountMinor": 1250` for 12.50).
+> **Failure looks like:** a permission request, an error message, or an empty file.
+
+> **MT-18 Delete all data**
+> **Do:** Profile → **Delete all data** → **Cancel** (nothing happens); again → **Continue** → "Are you sure?" → **Delete everything**.
+> **Expect:** the first-start setup appears; after finishing it, there are no transactions, goals, coins or badges.
+> **Failure looks like:** anything from before is still there, or only one confirmation is asked.
+
+> **MT-19 Demo mode**
+> **Start:** some of your own data (note the tracked balance on Home). **Do:** Profile → **Demo mode** → **Show sample data**.
+> **Expect:** a red "Demo mode · sample data" banner; Home shows sample numbers (for example 670.00 tracked, 150.00 available), a 4-day streak, Goals shows New headphones, Summer trip and Concert ticket (completed). Add an expense in demo mode. Then Profile → **Demo mode** → **Back to my data**.
+> **Expect:** the banner disappears and your own numbers are back exactly as noted; the demo expense isn't in your data. Turning demo on again shows fresh sample data without your demo expense.
+> **Failure looks like:** sample data mixed into your own data, or your data changed.
+
+> **MT-22 Small screen** — Android Settings → Display → Display size → largest (or a small phone). **Expect:** every screen scrolls, nothing is cut off, the bottom bar labels fit.
+> **MT-23 TalkBack** — Android Settings → Accessibility → TalkBack on. Move through Home, Calendar, Goals and Rewards. **Expect:** amounts, statuses ("On track", "Over plan", "Saved"), badges ("First Step badge, earned") and buttons are read out; nothing is announced only as "button" without a name.
+
 Planned items: MT-01 install & open, MT-02 onboarding, MT-03 add expense, MT-04 add income, MT-05 edit/delete, MT-06 categories, MT-07 over budget message, MT-08 calendar & day details, MT-09 weekly target, MT-10 create goal with photo, MT-11 photo deleted from gallery afterwards, MT-12 allocate/withdraw, MT-13 goal completion animation (and with "Remove animations" on), MT-14 streak & check-in, MT-15 Can I afford it, MT-16 currency change, MT-17 export, MT-18 delete all data, MT-19 demo mode, MT-20 rotation, MT-21 largest font size, MT-22 small screen, MT-23 TalkBack reads statuses, MT-24 restart keeps data.
 
 ## 6. Error-handling coverage (from MASTER_PROMPT §11.E)

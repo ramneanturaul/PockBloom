@@ -89,3 +89,15 @@ fun ErrorState(
         modifier = modifier,
     )
 }
+
+/** R13.3: always visible in demo mode, so sample data is never mistaken for real data. */
+@Composable
+fun DemoModeBanner(modifier: Modifier = Modifier) {
+    com.pockbloom.app.core.designsystem.component.PockCard(
+        modifier.fillMaxWidth().testTag("demo_banner"),
+        containerColor = com.pockbloom.app.core.designsystem.PockColors.CoralSoft,
+    ) {
+        Text(text = stringResource(R.string.demo_banner_title), style = MaterialTheme.typography.titleSmall)
+        Text(text = stringResource(R.string.demo_banner_message), style = MaterialTheme.typography.bodyMedium)
+    }
+}

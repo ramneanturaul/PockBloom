@@ -1,5 +1,6 @@
 package com.pockbloom.app.feature.goals
 
+import com.pockbloom.app.core.designsystem.component.PockTextButton
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -24,7 +25,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -132,7 +132,7 @@ private fun GoalForm(state: GoalEditorUiState, viewModel: GoalEditorViewModel) {
                     Text(stringResource(R.string.action_set_date))
                 }
                 if (state.targetDate != null) {
-                    TextButton(onClick = { viewModel.onDateChange(null) }, modifier = Modifier.testTag("goal_remove_date")) {
+                    PockTextButton(onClick = { viewModel.onDateChange(null) }, modifier = Modifier.testTag("goal_remove_date")) {
                         Text(stringResource(R.string.action_remove_date))
                     }
                 }
@@ -167,7 +167,7 @@ private fun GoalForm(state: GoalEditorUiState, viewModel: GoalEditorViewModel) {
                     Text(stringResource(if (state.imagePath == null) R.string.action_choose_photo else R.string.action_change_photo))
                 }
                 if (state.imagePath != null) {
-                    TextButton(onClick = viewModel::removePhoto, modifier = Modifier.testTag("goal_remove_photo")) {
+                    PockTextButton(onClick = viewModel::removePhoto, modifier = Modifier.testTag("goal_remove_photo")) {
                         Text(stringResource(R.string.action_remove_photo))
                     }
                 }
@@ -214,11 +214,11 @@ private fun GoalDatePicker(selected: LocalDate, today: LocalDate, onPick: (Local
     DatePickerDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = { pickerState.selectedDateMillis?.let { onPick(utcMillisToDate(it)) } ?: onDismiss() }) {
+            PockTextButton(onClick = { pickerState.selectedDateMillis?.let { onPick(utcMillisToDate(it)) } ?: onDismiss() }) {
                 Text(stringResource(R.string.action_save))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+        dismissButton = { PockTextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     ) {
         DatePicker(state = pickerState)
     }

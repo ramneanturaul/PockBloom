@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+### M6 — Onboarding, settings and final stabilization, version 1.0.0 (2026-11-23)
+- Onboarding on first launch only: welcome with "Your data stays on this phone", nickname (optional) and currency, monthly budget and starting balance (optional), first goal (optional). Rotation keeps what you typed.
+- Home greets you by nickname ("Hi, Ana! 👋").
+- Profile: nickname, monthly budget, categories, all transactions, currency, privacy, export, demo mode, delete all data, app version.
+- Currency: changes right away when there are no records; otherwise asks first and explains that old records stay in their currency and aren't converted (R11.4, R11.5).
+- Privacy screen: stored only on this phone, no bank, no ads or tracking, photos, backups, deleting data.
+- Export my data: JSON file of every record through Android's file picker, no permission (R13.2).
+- Demo mode: separate demo database with fresh sample data and a "Demo mode · sample data" banner; turning it off brings your own data back untouched (R13.3).
+- Delete all data: two confirmations, then everything is removed and onboarding starts again (R13.1).
+- Accessibility: text buttons in Deep Plum for contrast; singular/plural texts.
+- Fix found during M6: data saved right after "Delete all data" could be lost when the old database connection closed. Databases now stay open and are emptied instead (DECISIONS D12.2).
+- Version 1.0.0. Tests: 283 JVM unit tests, 73 emulator tests.
+- Docs: DECISIONS D12; TEST_PLAN M6 manual checks; USER_GUIDE complete; README phone instructions.
+
 ### M5 — Streaks, rewards and "Can I afford it?" (2026-11-23)
 - Rewards tab: current and longest streak, daily check-in, virtual coin total with a "no real-money value" note, the seven V1 badges (earned / not yet, as text) and the 15 most recent rewards.
 - Home: "Your streak" card with **Daily check-in** ("I reviewed my budget today"); once the day counts it shows "Checked in today ✓". A broken streak shows "A fresh start is always possible. Your progress still counts." (R10.7).

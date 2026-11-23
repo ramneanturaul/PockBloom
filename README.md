@@ -6,7 +6,7 @@ PockBloom is an Android budgeting and saving app for teens and young adults. It 
 
 ![PockBloom brand guidelines: logo, app icon, color palette and brand feel](design/brand_guideline_poster.png)
 
-> **Status: milestone M5 (streaks, rewards and "Can I afford it?") approved by the owner.** You can log income and expenses, manage categories, set a monthly budget, see a dashboard calculated from your own records, browse a monthly calendar with day statuses, set a weekly savings target, create goals with photos and set money aside for them, keep a daily streak, earn virtual coins and badges, and check whether a purchase fits your plan. Onboarding and full settings are honest placeholders until M6. How to use it: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+> **Status: milestone M6 (onboarding, settings and final stabilization, version 1.0.0) built and tested locally, awaiting owner approval.** All V1 features are in: onboarding, income and expenses with categories, a monthly budget and a dashboard calculated from your own records, a monthly calendar, weekly savings targets, goals with photos, streaks, virtual coins and badges, "Can I afford it?", currency choice, privacy information, JSON export, demo mode and "Delete all data". How to use it: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ---
 
@@ -152,7 +152,7 @@ The prototype will be tested with **10–15 teens**, with proper consent and pro
 - [x] **M3:** monthly calendar and weekly savings targets
 - [x] **M4:** Vision Board: goals, images and savings allocations
 - [x] **M5:** streaks, badges, virtual rewards and "Can I afford it?"
-- [ ] **M6:** onboarding and settings polish, accessibility and privacy checks, final debug APK
+- [ ] **M6:** onboarding and settings polish, accessibility and privacy checks, final debug APK *(built and tested locally, awaiting approval)*
 - [ ] Usability tests with teens and legal checks before publishing
 
 ## Build and run
@@ -180,6 +180,12 @@ The prototype will be tested with **10–15 teens**, with proper consent and pro
 1. Get the APK: build it with `./gradlew assembleDebug` (it appears in `app/build/outputs/apk/debug/app-debug.apk`), or download the `pockbloom-debug-apk` artifact from a successful **CI** run in the repository's **Actions** tab on GitHub.
 2. Copy the file to the phone and open it. Android asks you to allow installing apps from that source; allow it for the app you used to open the file (Files, Drive...).
 3. Debug builds are for testing only and are not signed for Google Play.
+
+**Or, with a USB cable from Android Studio:**
+1. On the phone: **Settings → About phone**, tap **Build number** seven times (this turns on *Developer options*). Then **Settings → System → Developer options → USB debugging** on.
+2. Connect the phone to the Mac with a cable and accept the "Allow USB debugging?" question on the phone.
+3. In Android Studio, pick the phone in the device drop-down at the top and click the green **Run ▶** button.
+4. When you're done testing, you can turn **USB debugging** off again.
 
 ### Command line
 

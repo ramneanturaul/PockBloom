@@ -7,7 +7,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.pockbloom.app.core.designsystem.PockBloomTheme
-import com.pockbloom.app.core.navigation.PockBloomApp
+import com.pockbloom.app.core.navigation.PockBloomRoot
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             PockBloomTheme {
-                PockBloomApp()
+                PockBloomRoot()
             }
         }
     }

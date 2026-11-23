@@ -1,5 +1,6 @@
 package com.pockbloom.app.feature.transactions
 
+import com.pockbloom.app.core.designsystem.component.PockTextButton
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,7 +25,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -121,12 +121,12 @@ fun CategoriesScreen(onClose: () -> Unit) {
                                 title = { Text(stringResource(R.string.category_delete_title, category.name)) },
                                 text = { Text(stringResource(R.string.category_delete_message)) },
                                 confirmButton = {
-                                    TextButton(
+                                    PockTextButton(
                                         onClick = { viewModel.remove(id); pendingRemoval = null },
                                         modifier = Modifier.testTag("confirm_remove_category"),
                                     ) { Text(stringResource(R.string.action_delete)) }
                                 },
-                                dismissButton = { TextButton(onClick = { pendingRemoval = null }) { Text(stringResource(R.string.action_cancel)) } },
+                                dismissButton = { PockTextButton(onClick = { pendingRemoval = null }) { Text(stringResource(R.string.action_cancel)) } },
                             )
                         }
                     }
@@ -211,11 +211,11 @@ private fun CategoryEditorDialog(editor: CategoryEditor, viewModel: CategoriesVi
             }
         },
         confirmButton = {
-            TextButton(onClick = viewModel::saveEditor, modifier = Modifier.testTag("save_category")) {
+            PockTextButton(onClick = viewModel::saveEditor, modifier = Modifier.testTag("save_category")) {
                 Text(stringResource(R.string.action_save))
             }
         },
-        dismissButton = { TextButton(onClick = viewModel::dismissEditor) { Text(stringResource(R.string.action_cancel)) } },
+        dismissButton = { PockTextButton(onClick = viewModel::dismissEditor) { Text(stringResource(R.string.action_cancel)) } },
     )
 }
 

@@ -15,6 +15,7 @@ import com.pockbloom.app.domain.model.TransactionType
 import com.pockbloom.app.domain.model.UserSettings
 import com.pockbloom.app.domain.model.WeeklySavingsTarget
 import com.pockbloom.app.domain.money.Money
+import com.pockbloom.app.domain.money.SupportedCurrency
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
@@ -99,6 +100,13 @@ interface UserSettingsRepository {
 
     /** R4.4: remember the last used category per type. */
     suspend fun setLastCategory(type: TransactionType, categoryId: Long)
+
+    suspend fun setNickname(nickname: String)
+
+    /** R11: never converts anything; the caller decides when a change is allowed (R11.4, R11.5). */
+    suspend fun setActiveCurrency(currency: SupportedCurrency)
+
+    suspend fun setOnboardingCompleted(completed: Boolean)
 }
 
 /** Goal photos in app-private storage (DATA_MODEL "Files", DECISIONS D5.7). */
@@ -139,4 +147,10 @@ interface GamificationRepository {
         now: Long,
         grants: (days: Set<LocalDate>) -> List<RewardGrant>,
     ): RecordOutcome
+}
+
+/** Questions about the records as a whole. */
+interface RecordsRepository {
+    /** R11.4: any transaction, goal, budget or weekly target exists (in any currency). */
+    suspend fun hasFinancialRecords(): Boolean
 }

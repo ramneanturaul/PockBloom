@@ -8,6 +8,7 @@ import com.pockbloom.app.domain.model.Reward
 import com.pockbloom.app.domain.model.RewardGrant
 import com.pockbloom.app.domain.repository.GamificationRepository
 import com.pockbloom.app.domain.repository.RecordOutcome
+import com.pockbloom.app.domain.repository.RecordsRepository
 import com.pockbloom.app.domain.calculation.BudgetCalculator
 import com.pockbloom.app.domain.calculation.LedgerDecision
 import com.pockbloom.app.domain.calculation.LedgerError
@@ -21,6 +22,7 @@ import com.pockbloom.app.domain.model.TransactionType
 import com.pockbloom.app.domain.model.UserSettings
 import com.pockbloom.app.domain.model.WeeklySavingsTarget
 import com.pockbloom.app.domain.money.Money
+import com.pockbloom.app.domain.money.SupportedCurrency
 import com.pockbloom.app.domain.repository.BudgetRepository
 import com.pockbloom.app.domain.repository.CategoryRemoval
 import com.pockbloom.app.domain.repository.CategoryRepository
@@ -225,6 +227,9 @@ class FakeUserSettingsRepository(initial: UserSettings = UserSettings()) : UserS
             TransactionType.INCOME -> it.copy(lastIncomeCategoryId = categoryId)
         }
     }
+    override suspend fun setNickname(nickname: String) = state.update { it.copy(nickname = nickname.trim()) }
+    override suspend fun setActiveCurrency(currency: SupportedCurrency) = state.update { it.copy(activeCurrency = currency) }
+    override suspend fun setOnboardingCompleted(completed: Boolean) = state.update { it.copy(onboardingCompleted = completed) }
 }
 
 /** In-memory streaks, rewards and badges with the same insert-or-ignore behavior as Room (R10.2, R10.9). */
@@ -260,4 +265,16 @@ class FakeGamificationRepository : GamificationRepository {
 
     val coins: Long get() = rewards.value.sumOf { it.coins.toLong() }
     fun keys(): List<String> = rewards.value.map { it.key }
+}
+
+/** R11.4 over the other fakes. */
+class FakeRecordsRepository(
+    private val transactions: FakeTransactionRepository,
+    private val goals: FakeGoalRepository? = null,
+    private val budgets: FakeBudgetRepository? = null,
+    private val targets: FakeWeeklyTargetRepository? = null,
+) : RecordsRepository {
+    override suspend fun hasFinancialRecords(): Boolean =
+        transactions.items.value.isNotEmpty() || goals?.items?.value.orEmpty().isNotEmpty() ||
+            budgets?.items?.value.orEmpty().isNotEmpty() || targets?.items?.value.orEmpty().isNotEmpty()
 }

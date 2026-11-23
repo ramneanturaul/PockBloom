@@ -32,3 +32,7 @@ import kotlinx.serialization.Serializable
 
 /** "Can I afford it?" (R12). */
 @Serializable data object AffordabilityRoute : NavKey
+
+/** Settings (M6). */
+@Serializable data object CurrencyRoute : NavKey
+@Serializable data object PrivacyRoute : NavKey

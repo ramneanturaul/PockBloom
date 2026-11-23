@@ -70,3 +70,23 @@ fun PockSecondaryButton(
         Text(text = text, style = MaterialTheme.typography.labelLarge)
     }
 }
+
+/**
+ * Text-only button in Deep Plum. Material's default text button uses the lilac primary color, which is too
+ * light on cream and white for small text (accessibility pass, M6).
+ */
+@Composable
+fun PockTextButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
+) {
+    androidx.compose.material3.TextButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier,
+        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+        content = content,
+    )
+}

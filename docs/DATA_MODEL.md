@@ -1,6 +1,6 @@
 # PockBloom — Data Model (V1)
 
-**Status:** Approved (M0, 2026-11-23). Not implemented yet. Field names are the planned Room/Kotlin names.
+**Status:** Approved (M0, 2026-11-23). Implemented as Room schema version 1 (M1–M6, no schema change since M1).
 
 Structured data lives in a **Room** (SQLite) database in app-private storage. Simple settings live in **Preferences DataStore**. Goal images are copied into app-private files. Business rules referenced as `Rx.y` are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md).
 
