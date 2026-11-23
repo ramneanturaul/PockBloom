@@ -9,7 +9,7 @@ Each milestone ends with: build, lint and tests run for real; docs updated; a re
 | M0 Requirements & architecture | **Done, approved** | 2026-11-23 |
 | M1 Android foundation | **Approved by owner** (2026-11-23) | 2026-11-23 |
 | M2 Transactions & budget | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
-| M3 Calendar & weekly planning | **Done locally, awaiting approval** | 2026-11-23 |
+| M3 Calendar & weekly planning | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
 | M4 Vision Board | Not started | |
 | M5 Gamification & "Can I afford it?" | Not started | |
 | M6 Onboarding, settings, stabilization | Not started | |
@@ -55,7 +55,7 @@ Acceptance: add an expense → dashboard totals change and equal FINANCIAL_RULES
 
 **Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 109 unit tests, 27 emulator tests (U3, U4, U5, U9, U12 included), manual screenshots. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D8; Q11 answered (R6.7 changed, R6.11 added). Details: TEST_REPORT.md.
 
-## M3 — Calendar and weekly planning ✅ (awaiting approval)
+## M3 — Calendar and weekly planning ✅ (approved 2026-11-23)
 
 Tasks: month grid with navigation; day status (R9) with icon + text + accessibility labels; day details list and daily totals; weekly target set/edit with carry-forward (R8); weekly progress card.
 

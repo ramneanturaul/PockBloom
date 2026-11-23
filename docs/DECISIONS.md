@@ -101,7 +101,7 @@ All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R1
 6. **Dashboard items that belong to later milestones** (savings progress, active goal, streak) are not shown yet; they arrive with M4 and M5.
 7. A `domain/validation` package holds the R4/R5 validators (ARCHITECTURE §3 updated).
 
-## D9. M3 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M3)
+## D9. M3 implementation choices — Approved 2026-11-23 (with M3)
 
 1. **Calendar range:** from January 2000 to the current month. Records can't be dated before 2000 or in the future (R4.2, R4.3), so other months would always be empty. A "Today" button jumps back.
 2. **Opening a month** selects today in the current month and the 1st in any other month.
