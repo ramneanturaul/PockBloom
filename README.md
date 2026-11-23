@@ -6,7 +6,7 @@ PockBloom is an Android budgeting and saving app for teens and young adults. It 
 
 ![PockBloom brand guidelines: logo, app icon, color palette and brand feel](design/brand_guideline_poster.png)
 
-> **Status: milestone M2 (transactions and budget) built and tested locally, awaiting owner approval.** You can log income and expenses, manage categories, set a monthly budget and see a dashboard calculated from your own records. Calendar, goals, rewards and full settings are honest placeholders until M3–M6. How to use it: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+> **Status: milestone M3 (calendar and weekly planning) built and tested locally, awaiting owner approval.** You can log income and expenses, manage categories, set a monthly budget, see a dashboard calculated from your own records, browse a monthly calendar with day statuses and set a weekly savings target. Goals, rewards and full settings are honest placeholders until M4–M6. How to use it: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Planning documents are in [docs/](docs/); progress is tracked in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) and real test results in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ---
 
@@ -147,9 +147,9 @@ The prototype will be tested with **10–15 teens**, with proper consent and pro
 - [ ] Write full user flows and MVP acceptance criteria
 - [x] Choose the tech stack: native Android with Kotlin and Jetpack Compose, local-only storage
 - [x] **M0:** requirements, architecture, data model, financial rules, implementation and test plans
-- [ ] **M1:** Android foundation: project setup, theme, navigation, Room and DataStore, CI, first debug APK *(built and tested locally, awaiting approval)*
-- [ ] **M2:** transactions, categories, budget calculations and dashboard
-- [ ] **M3:** monthly calendar and weekly savings targets
+- [x] **M1:** Android foundation: project setup, theme, navigation, Room and DataStore, CI, first debug APK
+- [x] **M2:** transactions, categories, budget calculations and dashboard
+- [ ] **M3:** monthly calendar and weekly savings targets *(built and tested locally, awaiting approval)*
 - [ ] **M4:** Vision Board: goals, images and savings allocations
 - [ ] **M5:** streaks, badges, virtual rewards and "Can I afford it?"
 - [ ] **M6:** onboarding and settings polish, accessibility and privacy checks, final debug APK

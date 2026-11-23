@@ -2,9 +2,10 @@ package com.pockbloom.app.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Query
+import com.pockbloom.app.data.local.entity.GoalAllocationEntity
 import kotlinx.coroutines.flow.Flow
 
-/** Read-only in M2 (needed for the free balance, R6.5). Writes arrive with goals in M4. */
+/** Read-only until goals arrive in M4 (free balance R6.5, weekly savings R8.2, calendar R9). */
 @Dao
 interface GoalAllocationDao {
 
@@ -16,4 +17,8 @@ interface GoalAllocationDao {
         """,
     )
     fun observeNetSetAside(currencyCode: String): Flow<Long>
+
+    /** Every ledger row, in date order (weekly savings R8.2, calendar "Saved" R9). */
+    @Query("SELECT * FROM goal_allocations ORDER BY occurredDate, occurredAt")
+    fun observeAll(): Flow<List<GoalAllocationEntity>>
 }

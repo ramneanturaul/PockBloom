@@ -1,10 +1,13 @@
 package com.pockbloom.app.testing
 
+import com.pockbloom.app.domain.model.AllocationKind
 import com.pockbloom.app.domain.model.Category
+import com.pockbloom.app.domain.model.GoalAllocation
 import com.pockbloom.app.domain.model.MonthlyBudget
 import com.pockbloom.app.domain.model.Transaction
 import com.pockbloom.app.domain.model.TransactionType
 import com.pockbloom.app.domain.model.UserSettings
+import com.pockbloom.app.domain.model.WeeklySavingsTarget
 import com.pockbloom.app.domain.money.Money
 import com.pockbloom.app.domain.repository.BudgetRepository
 import com.pockbloom.app.domain.repository.CategoryRemoval
@@ -12,6 +15,7 @@ import com.pockbloom.app.domain.repository.CategoryRepository
 import com.pockbloom.app.domain.repository.GoalLedgerRepository
 import com.pockbloom.app.domain.repository.TransactionRepository
 import com.pockbloom.app.domain.repository.UserSettingsRepository
+import com.pockbloom.app.domain.repository.WeeklyTargetRepository
 import com.pockbloom.app.domain.validation.CategoryRemovalDecision
 import com.pockbloom.app.domain.validation.CategoryRemovalPolicy
 import kotlinx.coroutines.flow.Flow
@@ -94,8 +98,35 @@ class FakeBudgetRepository(initial: List<MonthlyBudget> = emptyList()) : BudgetR
         items.update { list -> list.filterNot { it.yearMonth == budget.yearMonth } + budget }
 }
 
-class FakeGoalLedgerRepository(var net: MutableStateFlow<Money> = MutableStateFlow(Money.ZERO)) : GoalLedgerRepository {
+class FakeGoalLedgerRepository(
+    var net: MutableStateFlow<Money> = MutableStateFlow(Money.ZERO),
+    val allocations: MutableStateFlow<List<GoalAllocation>> = MutableStateFlow(emptyList()),
+) : GoalLedgerRepository {
     override fun observeNetSetAside(currencyCode: String): Flow<Money> = net
+    override fun observeAllocations(): Flow<List<GoalAllocation>> = allocations
+}
+
+fun allocation(
+    id: String,
+    kind: AllocationKind,
+    minor: Long,
+    date: LocalDate,
+    currency: String = "RON",
+    goalId: String = "g1",
+) = GoalAllocation(
+    id = id, goalId = goalId, kind = kind, amount = Money(minor), currencyCode = currency,
+    occurredAt = date.atStartOfDay(ZoneId.of("UTC")).toInstant().toEpochMilli(), occurredDate = date,
+    reversesAllocationId = null, note = null, createdAt = 0,
+)
+
+fun weeklyTarget(weekStart: LocalDate, minor: Long, currency: String = "RON") =
+    WeeklySavingsTarget(weekStart, Money(minor), currency, 0)
+
+class FakeWeeklyTargetRepository(initial: List<WeeklySavingsTarget> = emptyList()) : WeeklyTargetRepository {
+    val items = MutableStateFlow(initial)
+    override fun observeAll(): Flow<List<WeeklySavingsTarget>> = items
+    override suspend fun setTarget(target: WeeklySavingsTarget) =
+        items.update { list -> list.filterNot { it.weekStart == target.weekStart } + target }
 }
 
 class FakeUserSettingsRepository(initial: UserSettings = UserSettings()) : UserSettingsRepository {

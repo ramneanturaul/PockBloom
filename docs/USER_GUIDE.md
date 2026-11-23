@@ -63,9 +63,29 @@ Go to **Profile → Categories**. Switch between **Expense** and **Income** at t
 - **Remove (bin):** if no transaction uses the category, it is deleted. If transactions use it, it is **archived**: it disappears from the list for new entries, but past transactions keep it.
 - "Other" can't be removed, so there is always a category to use.
 
+## The Calendar
+
+Tap **Calendar** in the bottom bar.
+- Use **‹** and **›** to change the month; **Today** brings you back. You can go back to January 2000, but not past the current month.
+- Tap a day to see its income, expenses and transactions underneath. Tap a transaction to open it.
+- Small markers show how your spending is going compared with your monthly plan so far (the budget spread evenly over the month):
+  - ✓ **On track**: you've spent up to 85% of the plan for that point of the month.
+  - **!** **Near your limit**: between 85% and 100%.
+  - ↑ **Over plan**: above the plan so far. You can still adjust!
+  - 🌱 **Saved**: you set money aside for a goal that day (from M4).
+  - • **Activity**: something was logged, but no monthly budget is set.
+- Days with nothing logged and days that haven't happened yet have no marker. "What the markers mean" at the bottom repeats this in the app.
+
+## Weekly savings target
+
+On the Calendar, the green card shows the savings target for the week (Monday to Sunday) of the day you selected.
+- Tap **Set a weekly target**, type an amount and tap **Save target**. It applies to this week and the next ones; past weeks keep the target they had.
+- **Edit target** changes it, **Remove target** turns it off from this week on.
+- Progress counts the money you set aside for your goals during that week. Setting money aside arrives with goals in M4, so until then progress stays at 0%.
+- A target is a plan, not money moving anywhere.
+
 ## Coming in later updates
 
-- Monthly calendar and weekly savings target (M3)
 - Goals with photos and setting money aside (M4)
 - Streaks, badges and "Can I afford it?" (M5)
 - Onboarding, nickname, currency, privacy, export, delete all data and demo mode (M6)

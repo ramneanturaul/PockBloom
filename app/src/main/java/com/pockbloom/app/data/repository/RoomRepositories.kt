@@ -3,14 +3,17 @@ package com.pockbloom.app.data.repository
 import androidx.room.withTransaction
 import com.pockbloom.app.data.local.PockBloomDatabase
 import com.pockbloom.app.domain.model.Category
+import com.pockbloom.app.domain.model.GoalAllocation
 import com.pockbloom.app.domain.model.MonthlyBudget
 import com.pockbloom.app.domain.model.Transaction
+import com.pockbloom.app.domain.model.WeeklySavingsTarget
 import com.pockbloom.app.domain.money.Money
 import com.pockbloom.app.domain.repository.BudgetRepository
 import com.pockbloom.app.domain.repository.CategoryRemoval
 import com.pockbloom.app.domain.repository.CategoryRepository
 import com.pockbloom.app.domain.repository.GoalLedgerRepository
 import com.pockbloom.app.domain.repository.TransactionRepository
+import com.pockbloom.app.domain.repository.WeeklyTargetRepository
 import com.pockbloom.app.domain.validation.CategoryRemovalDecision
 import com.pockbloom.app.domain.validation.CategoryRemovalPolicy
 import kotlinx.coroutines.flow.Flow
@@ -73,4 +76,14 @@ class RoomGoalLedgerRepository(db: PockBloomDatabase) : GoalLedgerRepository {
 
     override fun observeNetSetAside(currencyCode: String): Flow<Money> =
         dao.observeNetSetAside(currencyCode).map { Money(it) }
+
+    override fun observeAllocations(): Flow<List<GoalAllocation>> =
+        dao.observeAll().map { list -> list.map { it.toDomain() } }
+}
+
+class RoomWeeklyTargetRepository(db: PockBloomDatabase) : WeeklyTargetRepository {
+    private val dao = db.weeklySavingsTargetDao()
+
+    override fun observeAll(): Flow<List<WeeklySavingsTarget>> = dao.observeAll().map { list -> list.map { it.toDomain() } }
+    override suspend fun setTarget(target: WeeklySavingsTarget) = dao.upsert(target.toEntity())
 }

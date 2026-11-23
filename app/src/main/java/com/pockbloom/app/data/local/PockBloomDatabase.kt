@@ -9,6 +9,7 @@ import com.pockbloom.app.data.local.dao.CategoryDao
 import com.pockbloom.app.data.local.dao.GoalAllocationDao
 import com.pockbloom.app.data.local.dao.MonthlyBudgetDao
 import com.pockbloom.app.data.local.dao.TransactionDao
+import com.pockbloom.app.data.local.dao.WeeklySavingsTargetDao
 import com.pockbloom.app.data.local.entity.AchievementEntity
 import com.pockbloom.app.data.local.entity.ActivityDayEntity
 import com.pockbloom.app.data.local.entity.CategoryEntity
@@ -45,6 +46,7 @@ abstract class PockBloomDatabase : RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
     abstract fun monthlyBudgetDao(): MonthlyBudgetDao
     abstract fun goalAllocationDao(): GoalAllocationDao
+    abstract fun weeklySavingsTargetDao(): WeeklySavingsTargetDao
 
     companion object {
         const val FILE_NAME = "pockbloom.db"

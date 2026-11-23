@@ -12,15 +12,19 @@ import com.pockbloom.app.data.repository.RoomBudgetRepository
 import com.pockbloom.app.data.repository.RoomCategoryRepository
 import com.pockbloom.app.data.repository.RoomGoalLedgerRepository
 import com.pockbloom.app.data.repository.RoomTransactionRepository
+import com.pockbloom.app.data.repository.RoomWeeklyTargetRepository
 import com.pockbloom.app.domain.repository.BudgetRepository
 import com.pockbloom.app.domain.repository.CategoryRepository
 import com.pockbloom.app.domain.repository.GoalLedgerRepository
 import com.pockbloom.app.domain.repository.TransactionRepository
 import com.pockbloom.app.domain.repository.UserSettingsRepository
+import com.pockbloom.app.domain.repository.WeeklyTargetRepository
+import com.pockbloom.app.domain.usecase.ObserveCalendarUseCase
 import com.pockbloom.app.domain.usecase.ObserveDashboardUseCase
 import com.pockbloom.app.domain.usecase.SaveCategoryUseCase
 import com.pockbloom.app.domain.usecase.SaveTransactionUseCase
 import com.pockbloom.app.domain.usecase.SetMonthlyBudgetUseCase
+import com.pockbloom.app.domain.usecase.SetWeeklyTargetUseCase
 
 /**
  * Manual dependency wiring (DECISIONS D5.2). Created once by [PockBloomApplication].
@@ -34,6 +38,7 @@ class AppContainer(context: Context) {
     val categoryRepository: CategoryRepository by lazy { RoomCategoryRepository(database, clock.clock) }
     val budgetRepository: BudgetRepository by lazy { RoomBudgetRepository(database) }
     val goalLedgerRepository: GoalLedgerRepository by lazy { RoomGoalLedgerRepository(database) }
+    val weeklyTargetRepository: WeeklyTargetRepository by lazy { RoomWeeklyTargetRepository(database) }
     val userSettingsRepository: UserSettingsRepository by lazy { DataStoreUserSettingsRepository(userPreferences) }
 
     val saveTransaction by lazy {
@@ -41,6 +46,13 @@ class AppContainer(context: Context) {
     }
     val saveCategory by lazy { SaveCategoryUseCase(categoryRepository, clock.clock) }
     val setMonthlyBudget by lazy { SetMonthlyBudgetUseCase(budgetRepository, userSettingsRepository, clock.clock) }
+    val setWeeklyTarget by lazy { SetWeeklyTargetUseCase(weeklyTargetRepository, userSettingsRepository, clock.clock) }
+    val observeCalendar by lazy {
+        ObserveCalendarUseCase(
+            transactionRepository, categoryRepository, budgetRepository,
+            goalLedgerRepository, weeklyTargetRepository, userSettingsRepository, clock.clock,
+        )
+    }
     val observeDashboard by lazy {
         ObserveDashboardUseCase(
             transactionRepository, categoryRepository, budgetRepository,

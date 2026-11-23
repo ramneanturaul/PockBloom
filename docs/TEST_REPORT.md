@@ -159,3 +159,57 @@ R6.7 changed (daily guide from available-to-spend) and R6.11 added (explain a 0.
 | `connectedDebugAndroidTest` | 27 run, 27 passed (`u3` now also checks the hint and that "Add income" opens the form as Income; `u4` checks the hint disappears once income is logged) | PASS |
 | Manual (screenshots) | Budget 500, Food 12.50: 0.00 RON with the hint and **Add income**; button opens the form on Income; after 300 income: 287.50 RON available and "About 35.93 RON per day" | PASS |
 
+
+## M3 — 2026-11-23
+
+**Environment:** same as M2 (macOS arm64, Android Studio JDK 25.0.4, Gradle 9.9.2, AGP 9.5.2, Kotlin 2.4.21). Emulator `Medium_Phone_API_37.0` (Android 17), headless. Branch `m3-calendar` (M2 was merged into `main` before starting).
+**Final run:** `./gradlew clean assembleDebug testDebugUnitTest lintDebug connectedDebugAndroidTest` and `./scripts/check-permissions.sh`, finished 18:44 EET.
+
+### Build, lint and static checks
+
+| Test | Result | Status |
+| --- | --- | --- |
+| `assembleDebug` | `app-debug.apk` produced (≈22 MB) | PASS |
+| `lintDebug` | 0 errors; 1 warning `OldTargetApi` (intentional, D4) | PASS |
+| `check-permissions.sh` | No Android permissions | PASS |
+| Room schema | Unchanged (version 1); no migration needed | PASS |
+
+### JVM unit tests: 161 run, 161 passed, 0 failed
+
+| Suite | Tests | Covers | Status |
+| --- | --- | --- | --- |
+| `CalendarCalculatorTest` | 21 | R9: every status; exactly 85% and exactly 100% and one bani above; non-whole prorated budget; cumulative pace; income-only day; no budget; carried-forward budget; Saved overrides pace and no budget; withdrawals cancelling allocations; daily totals per currency; February 28 and 29; Dec and Jan separate; Monday-first grid for Nov 2026, Feb 2027, Feb 2028 | PASS |
+| `WeeklySavingsCalculatorTest` | 16 | R3.4 weeks Mon–Sun, across months, Dec→Jan and a leap day; R8.1 carry-forward, past weeks unchanged, 0 = no target, other currency; R8.2 week boundaries; R8.3 floor and cap; R8.4 reached exactly at target; R8.5 negative actual → 0% | PASS |
+| `CalendarUseCasesTest` | 8 | Selected day lists only its transactions; calendar recalculates after add/edit/delete; R8.6 week of the selected day (incl. a week starting in the previous month); R8.1 target written for this Monday, past weeks kept, remove stores 0; invalid amounts rejected | PASS |
+| `CalendarViewModelTest` | 7 | Opens on today; Jan → Dec of the previous year and back; leap February; limit at January 2000 and at the current month; day selection; "Today"; month and day survive recreation | PASS |
+| M1/M2 suites | 109 | unchanged | PASS |
+
+### Instrumented tests on emulator: 34 run, 34 passed, 0 failed
+
+| Suite | Tests | Covers | Status |
+| --- | --- | --- | --- |
+| `CalendarFlowTest` (real app) | 4 | **U6**: expense added with quick-add is found on today in the Calendar, with "Expenses: 12.50 RON", "On track" label, and its row opens the details; a backdated expense is found in the previous month with the "Activity" label (no budget) and **›** disabled on the current month; empty-day state; weekly target: 0 rejected, 70 saved and shown as "0.00 RON of 70.00 RON", then removed | PASS |
+| `CalendarRepositoriesTest` (in-memory Room) | 3 | Weekly target one row per week, replaced in place, carry-forward on stored rows; 0 stored and read as no target; goal ledger rows read with their local date and kind | PASS |
+| M1/M2 suites | 27 | unchanged | PASS |
+
+### Manual checks on emulator (performed by the agent, via screenshots)
+
+Sample data (budget 500 RON, expenses on the 2nd, 5th, 10th and today, income on the 18th, two allocations written directly into the database for the 14th and today, weekly target 70) was loaded with a temporary script that was deleted afterwards.
+
+| Check | Result | Status |
+| --- | --- | --- |
+| Month grid | November 2026, Monday first, 1 Nov under Sunday; › greyed out | PASS |
+| Day statuses | 2 Nov ✓ on track, 5 Nov ! near limit, 10 Nov ↑ over plan, 14 Nov and today 🌱 saved, 18 Nov ✓; empty and future days unmarked | PASS |
+| Weekly card | "Mon 23 Nov – Sun 29 Nov", 28%, "20.00 RON of 70.00 RON", "50.00 RON to go this week", Edit target | PASS |
+| Day details and legend | Full date, "🌱 Saved", income/expenses, "Set aside for goals: 20.00 RON", Food row; legend explains all five markers in words | PASS |
+| Font size 200% | First attempt: "Wed" wrapped onto two lines, "23" overflowed its circle and the 🌱 was clipped. Fixed (one-letter weekday names, circles grow with the text, fixed-size marker); re-checked: everything fits | PASS (after fix) |
+
+The weekly card first showed "Weekly savings target" twice (card title and bar label); the bar label was changed to "Set aside this week".
+
+### Not run
+
+| Test | Status | Reason |
+| --- | --- | --- |
+| GitHub Actions for `m3-calendar` | NOT RUN | Branch not pushed yet (needs owner's OK) |
+| Real phone, TalkBack | NOT RUN | No device connected; TalkBack is planned for M6 (MT-23). Day labels are checked by UI tests through their content descriptions |
+| Saving into goals from the app | NOT RUN | Arrives in M4; the weekly progress and "Saved" status were checked only with sample ledger data |

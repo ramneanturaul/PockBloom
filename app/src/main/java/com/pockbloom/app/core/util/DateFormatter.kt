@@ -16,6 +16,14 @@ object DateFormatter {
         DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(locale)
             .format(Instant.ofEpochMilli(epochMillis).atZone(zone))
 
+    /** e.g. "Friday, November 20, 2026", for accessibility labels and the day details title. */
+    fun fullDate(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale).format(date)
+
+    /** e.g. "Mon 16 Nov", for week ranges. */
+    fun shortDayMonth(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+        DateTimeFormatter.ofPattern("EEE d MMM", locale).format(date)
+
     fun monthYear(year: Int, month: Int, locale: Locale = Locale.getDefault()): String =
         DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(LocalDate.of(year, month, 1))
 }

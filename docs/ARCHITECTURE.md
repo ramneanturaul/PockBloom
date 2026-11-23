@@ -58,7 +58,7 @@ app/src/main/java/com/pockbloom/app/
 │   ├── model/                   // Money, Transaction, Category, Goal, Allocation, Streak...
 │   ├── money/                   // Money parsing & validation (R1)
 │   ├── calculation/             // BudgetCalculator, GoalCalculator, WeeklySavingsCalculator,
-│   │                            // CalendarStatusCalculator, AffordabilityCalculator, StreakCalculator
+│   │                            // CalendarCalculator (M3), AffordabilityCalculator, StreakCalculator
 │   ├── repository/              // repository interfaces
 │   ├── validation/              // input validators for R4/R5 (added in M2)
 │   └── usecase/                 // AddTransaction, AllocateToGoal, RecordActivity, GrantRewards...

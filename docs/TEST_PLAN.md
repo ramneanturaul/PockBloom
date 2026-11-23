@@ -97,6 +97,22 @@ Each item will be expanded in M2–M6 with the format below. Example:
 > **MT-21 Largest font** — Android Settings → Display → Font size → largest. **Expect:** Home and the add form remain readable and scrollable; nothing is cut off.
 > **MT-24 Restart keeps data** — add a transaction, close the app from Recents, open it again. **Expect:** the transaction and totals are still there.
 
+### M3 manual checks (written 2026-11-23)
+
+> **MT-08 Calendar and day details**
+> **Start:** budget 500 RON, one Food expense of 12.50 today (MT-03). **Do:** tap **Calendar**. Tap today's date.
+> **Expect:** the current month, Monday first; today is filled lilac with a green ✓ under it. Below: today's full date, "✓ On track", "Expenses: 12.50 RON", and the Food row. Tapping the row opens its details.
+> **Then:** tap **+** → `120` → **🥂 Outings** → tap the date → pick the 1st of this month → **Save expense**. Back on the Calendar, tap the 1st.
+> **Expect:** the 1st shows a coral ↑ and "Over plan" (120 is more than the plan for the 1st). Tap **‹**: the previous month opens on its 1st and **Today** appears; tap **Today** to come back. **›** is greyed out on the current month.
+> **Failure looks like:** the transaction is missing, the wrong day is marked, a marker without a label, or the app closes.
+
+> **MT-09 Weekly target**
+> **Do:** on the Calendar, scroll to **Weekly savings target** → **Set a weekly target** → type `0` → **Save target**; then `70` → **Save target**.
+> **Expect:** `0` shows "The amount needs to be more than 0." and stays on the screen; after `70`, the card shows "0.00 RON of 70.00 RON", 0% and "70.00 RON to go this week". Tap a day of a previous week: its card shows no target and no buttons. Back on today: **Edit target** → **Remove target** shows "No weekly target yet" again.
+> **Failure looks like:** the target doesn't appear, shows on past weeks after being set this week, or 0 is accepted.
+
+> **MT-21 (M3) Largest font** — with the largest font size, the Calendar shows one-letter weekday names, every day number fits its circle and markers stay visible.
+
 Planned items: MT-01 install & open, MT-02 onboarding, MT-03 add expense, MT-04 add income, MT-05 edit/delete, MT-06 categories, MT-07 over budget message, MT-08 calendar & day details, MT-09 weekly target, MT-10 create goal with photo, MT-11 photo deleted from gallery afterwards, MT-12 allocate/withdraw, MT-13 goal completion animation (and with "Remove animations" on), MT-14 streak & check-in, MT-15 Can I afford it, MT-16 currency change, MT-17 export, MT-18 delete all data, MT-19 demo mode, MT-20 rotation, MT-21 largest font size, MT-22 small screen, MT-23 TalkBack reads statuses, MT-24 restart keeps data.
 
 ## 6. Error-handling coverage (from MASTER_PROMPT §11.E)

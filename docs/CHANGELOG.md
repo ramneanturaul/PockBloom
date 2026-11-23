@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### M3 — Calendar and weekly planning (2026-11-23)
+- Calendar tab: Monday-first month grid with previous/next month (January 2000 up to the current month) and a "Today" shortcut. Today is outlined, the selected day is filled.
+- Day status per R9: On track ✓ (mint), Near your limit ! (lilac), Over plan ↑ (coral), Saved 🌱, Activity dot when no budget is set. Every marker has an icon and a spoken label, and a legend explains them in words.
+- Day details: full date, status, daily income and expense totals, money set aside for goals, and the day's transactions (tap to open). Friendly empty and future-day states.
+- Weekly savings target (R8): card for the week of the selected day with progress bar, "X of Y", "X to go" or "Weekly target reached!", and a neutral note when more was withdrawn than set aside. Set, edit or remove the current week's target; it carries forward to later weeks, past weeks keep theirs.
+- Domain: `CalendarCalculator` (integer-only R9 comparisons), `WeeklySavingsCalculator`, `WeeklyTargetResolver`, `Weeks`, `ObserveCalendarUseCase`, `SetWeeklyTargetUseCase`.
+- Data: weekly target DAO and repository; the goal ledger can now be read row by row. No schema change (still version 1).
+- Large font sizes: day circles grow with the text and weekday names switch to one letter.
+- Tests: 161 JVM unit tests, 34 emulator tests.
+- Docs: DECISIONS D9; TEST_PLAN M3 manual checks (MT-08, MT-09).
+
 ### M2 — Transactions and budget (2026-11-23)
 - Add, edit, view and delete income and expenses (delete asks for confirmation). Quick-add form with a large amount field, Expense/Income switch, emoji category chips, date picker limited to 2000-01-01…today, optional description and inline validation (R1, R4).
 - The last used category per type is preselected (R4.4). Entered form data survives screen rotation.

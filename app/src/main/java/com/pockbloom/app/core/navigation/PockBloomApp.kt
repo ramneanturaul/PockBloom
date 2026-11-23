@@ -21,6 +21,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.pockbloom.app.R
 import com.pockbloom.app.core.common.TestTags
 import com.pockbloom.app.feature.calendar.CalendarScreen
+import com.pockbloom.app.feature.calendar.WeeklyTargetScreen
 import com.pockbloom.app.feature.dashboard.HomeScreen
 import com.pockbloom.app.feature.goals.GoalsScreen
 import com.pockbloom.app.feature.rewards.RewardsScreen
@@ -78,7 +79,12 @@ fun PockBloomApp() {
                         onSeeAll = { backStack.add(TransactionListRoute) },
                     )
                 }
-                entry<CalendarRoute> { CalendarScreen() }
+                entry<CalendarRoute> {
+                    CalendarScreen(
+                        onOpenTransaction = { backStack.add(TransactionDetailsRoute(it)) },
+                        onEditWeeklyTarget = { backStack.add(WeeklyTargetRoute) },
+                    )
+                }
                 entry<GoalsRoute> { GoalsScreen() }
                 entry<RewardsRoute> { RewardsScreen() }
                 entry<ProfileRoute> {
@@ -99,6 +105,7 @@ fun PockBloomApp() {
                 entry<TransactionListRoute> { TransactionListScreen(onOpen = { backStack.add(TransactionDetailsRoute(it)) }, onClose = back) }
                 entry<CategoriesRoute> { CategoriesScreen(onClose = back) }
                 entry<BudgetRoute> { BudgetScreen(onClose = back) }
+                entry<WeeklyTargetRoute> { WeeklyTargetScreen(onClose = back) }
             },
         )
     }

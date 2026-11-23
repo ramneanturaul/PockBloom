@@ -16,3 +16,4 @@ import kotlinx.serialization.Serializable
 @Serializable data object TransactionListRoute : NavKey
 @Serializable data object CategoriesRoute : NavKey
 @Serializable data object BudgetRoute : NavKey
+@Serializable data object WeeklyTargetRoute : NavKey

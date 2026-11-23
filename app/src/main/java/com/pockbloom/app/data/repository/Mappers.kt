@@ -1,11 +1,15 @@
 package com.pockbloom.app.data.repository
 
 import com.pockbloom.app.data.local.entity.CategoryEntity
+import com.pockbloom.app.data.local.entity.GoalAllocationEntity
 import com.pockbloom.app.data.local.entity.MonthlyBudgetEntity
 import com.pockbloom.app.data.local.entity.TransactionEntity
+import com.pockbloom.app.data.local.entity.WeeklySavingsTargetEntity
 import com.pockbloom.app.domain.model.Category
+import com.pockbloom.app.domain.model.GoalAllocation
 import com.pockbloom.app.domain.model.MonthlyBudget
 import com.pockbloom.app.domain.model.Transaction
+import com.pockbloom.app.domain.model.WeeklySavingsTarget
 import com.pockbloom.app.domain.money.Money
 
 /** Entity ↔ domain mapping. Keeps Room details out of the domain and UI (ARCHITECTURE §3). */
@@ -62,3 +66,20 @@ internal fun Category.toEntity() = CategoryEntity(
 internal fun MonthlyBudgetEntity.toDomain() = MonthlyBudget(yearMonth, Money(amountMinor), currencyCode, updatedAt)
 
 internal fun MonthlyBudget.toEntity() = MonthlyBudgetEntity(yearMonth, amount.minor, currencyCode, updatedAt)
+
+internal fun WeeklySavingsTargetEntity.toDomain() = WeeklySavingsTarget(weekStart, Money(amountMinor), currencyCode, updatedAt)
+
+internal fun WeeklySavingsTarget.toEntity() = WeeklySavingsTargetEntity(weekStart, amount.minor, currencyCode, updatedAt)
+
+internal fun GoalAllocationEntity.toDomain() = GoalAllocation(
+    id = id,
+    goalId = goalId,
+    kind = kind,
+    amount = Money(amountMinor),
+    currencyCode = currencyCode,
+    occurredAt = occurredAt,
+    occurredDate = occurredDate,
+    reversesAllocationId = reversesAllocationId,
+    note = note,
+    createdAt = createdAt,
+)

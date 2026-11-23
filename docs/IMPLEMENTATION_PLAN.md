@@ -8,8 +8,8 @@ Each milestone ends with: build, lint and tests run for real; docs updated; a re
 | --- | --- | --- |
 | M0 Requirements & architecture | **Done, approved** | 2026-11-23 |
 | M1 Android foundation | **Approved by owner** (2026-11-23) | 2026-11-23 |
-| M2 Transactions & budget | **Done locally, awaiting approval** | 2026-11-23 |
-| M3 Calendar & weekly planning | Not started | |
+| M2 Transactions & budget | **Approved by owner** (2026-11-23), merged into `main` | 2026-11-23 |
+| M3 Calendar & weekly planning | **Done locally, awaiting approval** | 2026-11-23 |
 | M4 Vision Board | Not started | |
 | M5 Gamification & "Can I afford it?" | Not started | |
 | M6 Onboarding, settings, stabilization | Not started | |
@@ -47,7 +47,7 @@ Acceptance criteria:
 - The DAO smoke test and the seed-categories test pass on an emulator.
 - CI workflow file is valid; it runs green once pushed to GitHub (reported as NOT RUN if there is no remote).
 
-## M2 — Transactions and budget ✅ (awaiting approval)
+## M2 — Transactions and budget ✅ (approved 2026-11-23)
 
 Tasks: Category CRUD + archive rule (R5); add/edit/delete/details transactions (R4) with quick-add sheet; transaction list with filters (type, category, date range); monthly budget storage + carry-forward (R6.2); `BudgetCalculator` (R6); Dashboard with real data, empty state, over-budget state, positive feedback copy; minimal temporary budget setup (until onboarding in M6).
 
@@ -55,11 +55,13 @@ Acceptance: add an expense → dashboard totals change and equal FINANCIAL_RULES
 
 **Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 109 unit tests, 27 emulator tests (U3, U4, U5, U9, U12 included), manual screenshots. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D8; Q11 answered (R6.7 changed, R6.11 added). Details: TEST_REPORT.md.
 
-## M3 — Calendar and weekly planning
+## M3 — Calendar and weekly planning ✅ (awaiting approval)
 
 Tasks: month grid with navigation; day status (R9) with icon + text + accessibility labels; day details list and daily totals; weekly target set/edit with carry-forward (R8); weekly progress card.
 
 Acceptance: statuses match R9 for prepared data; month/year transitions (Dec→Jan, leap February) tested; weeks spanning months tested; calendar UI test finds a transaction created in M2 flow.
+
+**Result (2026-11-23):** all acceptance criteria met locally: build, lint, permission check, 161 unit tests (52 new for R8/R9, the calendar use case and month navigation), 34 emulator tests (U6 and the weekly target flow included), manual screenshots at normal and 200% font size. Weekly actual savings stay at 0 until goals and allocations arrive in M4; the rule itself is tested with sample ledger data. Not yet run: GitHub CI for this branch, real phone. Implementation choices in DECISIONS D9. Details: TEST_REPORT.md.
 
 ## M4 — Vision Board
 

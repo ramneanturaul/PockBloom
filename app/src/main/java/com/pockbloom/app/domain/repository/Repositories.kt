@@ -1,10 +1,12 @@
 package com.pockbloom.app.domain.repository
 
 import com.pockbloom.app.domain.model.Category
+import com.pockbloom.app.domain.model.GoalAllocation
 import com.pockbloom.app.domain.model.MonthlyBudget
 import com.pockbloom.app.domain.model.Transaction
 import com.pockbloom.app.domain.model.TransactionType
 import com.pockbloom.app.domain.model.UserSettings
+import com.pockbloom.app.domain.model.WeeklySavingsTarget
 import com.pockbloom.app.domain.money.Money
 import kotlinx.coroutines.flow.Flow
 
@@ -43,9 +45,21 @@ interface BudgetRepository {
     suspend fun setBudget(budget: MonthlyBudget)
 }
 
-/** Net amount set aside into goals (allocations − withdrawals), A_all in R6. Goals arrive in M4. */
+/** Weekly savings targets, one row per week (R8.1). Carry-forward is resolved in domain code. */
+interface WeeklyTargetRepository {
+    fun observeAll(): Flow<List<WeeklySavingsTarget>>
+
+    /** Writes the target of one week (insert or replace). */
+    suspend fun setTarget(target: WeeklySavingsTarget)
+}
+
+/** The goal ledger, read-only until goals arrive in M4. */
 interface GoalLedgerRepository {
+    /** Net amount set aside into goals (allocations − withdrawals), A_all in R6. */
     fun observeNetSetAside(currencyCode: String): Flow<Money>
+
+    /** Every allocation and withdrawal, in all currencies (R8.2, R9 "Saved"). */
+    fun observeAllocations(): Flow<List<GoalAllocation>>
 }
 
 interface UserSettingsRepository {

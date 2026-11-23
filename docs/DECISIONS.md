@@ -91,7 +91,7 @@ GitHub Actions runs in the **same GitHub repository** as the code (`origin`). No
 
 All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R13). Approving that document approves those decisions.
 
-## D8. M2 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M2)
+## D8. M2 implementation choices — Approved 2026-11-23 (with M2)
 
 1. **Date, not time, is picked by the user.** New transactions get the current time of day; edits keep the original time. There is no time picker in V1, since grouping uses the local date only (R3.2).
 2. **Totals are calculated in Kotlin from the records**, not with SQL `SUM`. All R6 formulas live in one unit-tested place (`BudgetCalculator`). This is fast enough for the expected volume (thousands of records); revisit if it ever becomes slow.
@@ -100,6 +100,17 @@ All financial decisions are in [FINANCIAL_RULES.md](FINANCIAL_RULES.md) (R1–R1
 5. **Temporary settings entry points.** Until onboarding and settings arrive in M6, the monthly budget, categories and the full transaction list are reached from the Profile tab and from the dashboard.
 6. **Dashboard items that belong to later milestones** (savings progress, active goal, streak) are not shown yet; they arrive with M4 and M5.
 7. A `domain/validation` package holds the R4/R5 validators (ARCHITECTURE §3 updated).
+
+## D9. M3 implementation choices — Proposed 2026-11-23 (awaiting owner approval with M3)
+
+1. **Calendar range:** from January 2000 to the current month. Records can't be dated before 2000 or in the future (R4.2, R4.3), so other months would always be empty. A "Today" button jumps back.
+2. **Opening a month** selects today in the current month and the 1st in any other month.
+3. **Only the current week's target can be set or removed** (R8.1). Past and future weeks show their (carried-forward) target read-only. "Remove target" stores 0, which means "no target" from this week on.
+4. **Markers only on days with records** (R9 "No activity" row). A day with only income still shows the month's pace so far.
+5. **Other currencies:** a record in a non-active currency still marks the day as having activity, but its amount is not counted (R11).
+6. **Calendar and weekly figures are calculated in Kotlin** from the records, like D8.2.
+7. **Weekly actual savings are 0 until M4**, because allocations can only be created once goals exist. The rule and the "Saved" day status are already tested with sample ledger data.
+8. **Very large text (≥150%)**: weekday headers use one letter (M T W …) so they fit; each day still reads its full date and status to TalkBack.
 
 ## Open questions for the owner
 

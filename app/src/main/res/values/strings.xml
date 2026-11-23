@@ -138,6 +138,52 @@
     <string name="category_edit_cd">Edit %1$s</string>
     <string name="category_delete_cd">Remove %1$s</string>
 
+    <!-- Calendar (FINANCIAL_RULES R9) -->
+    <string name="calendar_previous_month">Previous month</string>
+    <string name="calendar_next_month">Next month</string>
+    <string name="calendar_go_to_today">Today</string>
+    <string name="calendar_today">Today</string>
+    <string name="status_on_track">On track</string>
+    <string name="status_near_limit">Near your limit</string>
+    <string name="status_over_plan">Over plan</string>
+    <string name="status_saved">Saved</string>
+    <string name="status_no_budget">Activity</string>
+    <string name="status_no_activity">Nothing logged</string>
+    <string name="status_future">Coming up</string>
+    <string name="calendar_legend_title">What the markers mean</string>
+    <string name="calendar_legend_on_track">On track: spending is within your plan so far this month</string>
+    <string name="calendar_legend_near_limit">Near your limit: close to your plan for this point of the month</string>
+    <string name="calendar_legend_over_plan">Over plan: a little above your plan so far. You can still adjust!</string>
+    <string name="calendar_legend_saved">Saved: you set money aside for a goal that day</string>
+    <string name="calendar_legend_no_budget">Activity: something was logged. Set a monthly budget to see your pace.</string>
+    <string name="calendar_day_income">Income: %1$s</string>
+    <string name="calendar_day_expenses">Expenses: %1$s</string>
+    <string name="calendar_day_set_aside">Set aside for goals: %1$s</string>
+    <string name="calendar_day_empty_title">Nothing logged this day</string>
+    <string name="calendar_day_empty_message">Tap the + button to add an expense or income. You can pick any past date.</string>
+    <string name="calendar_day_future">This day hasn\'t happened yet.</string>
+
+    <!-- Weekly savings target (FINANCIAL_RULES R8) -->
+    <string name="weekly_title">Weekly savings target</string>
+    <string name="weekly_progress_label">Set aside this week</string>
+    <string name="weekly_range">%1$s – %2$s</string>
+    <string name="weekly_progress_value">%1$s of %2$s</string>
+    <string name="weekly_reached">Weekly target reached! Your dream just got a little closer! 🌱</string>
+    <string name="weekly_to_go">%1$s to go this week</string>
+    <string name="weekly_negative_note">More was taken out of goals than set aside this week. That\'s okay, plans change.</string>
+    <string name="weekly_actual_note">Counts the money you set aside for your goals during this week.</string>
+    <string name="weekly_none_title">No weekly target yet</string>
+    <string name="weekly_none_message">Choose an amount you\'d like to set aside for your goals each week.</string>
+    <string name="weekly_none_other_week">No weekly target for this week.</string>
+    <string name="weekly_set_action">Set a weekly target</string>
+    <string name="weekly_edit_action">Edit target</string>
+    <string name="weekly_icon_reached">Target reached</string>
+    <string name="weekly_target_explanation">This is a plan, not money moving anywhere. It applies from this week on. Past weeks keep the target they had.</string>
+    <string name="weekly_target_current">This week (from %1$s): %2$s</string>
+    <string name="weekly_target_none">No weekly target set yet.</string>
+    <string name="action_save_target">Save target</string>
+    <string name="action_remove_target">Remove target</string>
+
     <!-- Profile (temporary until M6) -->
     <string name="profile_title">Profile</string>
     <string name="profile_budget">Monthly budget</string>
@@ -149,7 +195,6 @@
 
     <!-- Placeholders for later milestones -->
     <string name="vision_board_title">Vision Board</string>
-    <string name="coming_soon_calendar">Your monthly money calendar and weekly savings target are coming in M3.</string>
     <string name="coming_soon_goals">Your goals with photos and progress are coming in M4.</string>
     <string name="coming_soon_rewards">Streaks, badges and rewards are coming in M5.</string>
     <string name="coming_soon_profile_more">Nickname, currency, privacy, data export and demo mode are coming in M6.</string>
